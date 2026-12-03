@@ -1,0 +1,32 @@
+رَسا ملک — فایل‌های نصب‌پذیر PWA
+
+مهم:
+- این بسته سایت فعلی را حذف یا جایگزین نمی‌کند.
+- فایل‌ها باید در ریشه همان مخزن GitHub Pages قرار بگیرند؛ کنار index.html.
+- پوشه icons را کامل بارگذاری کنید.
+
+برای فعال شدن نصب روی گوشی، دو خط زیر باید داخل index.html در بخش <head> و پیش از </head> اضافه شوند:
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#6d28d9">
+
+و این کد باید پیش از </body> و بعد از اسکریپت‌های فعلی اضافه شود:
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(console.error);
+  });
+}
+</script>
+
+پس از ذخیره و انتشار GitHub Pages:
+1) سایت را با Chrome باز کنید.
+2) منوی سه‌نقطه Chrome را بزنید.
+3) «افزودن به صفحه اصلی» یا «Install app» را انتخاب کنید.
+
+آدرس سایت:
+https://aaq1wert.github.io/Amlak-divar/
+
+توجه:
+PWA پوسته نصب‌شدنی سایت است؛ برای ثبت آگهی، جست‌وجو، ورود مدیریت و ذخیره اطلاعات همچنان اتصال اینترنت لازم است.
