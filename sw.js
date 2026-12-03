@@ -1,9 +1,8 @@
-const CACHE_NAME = "rasa-melk-shell-v1";
+const CACHE_NAME = "rasa-melk-shell-v2";
 const APP_SHELL = [
   "./",
   "./manifest.webmanifest",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png"
+  "./icons/icon.svg"
 ];
 
 self.addEventListener("install", (event) => {
@@ -24,35 +23,21 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-// Keep the live site as the source of truth; use the cached shell only if offline.
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
-
   const url = new URL(request.url);
-  const sameOrigin = url.origin === self.location.origin;
+  if (url.origin !== self.location.origin) return;
 
-  if (request.mode === "navigate" && sameOrigin) {
+  if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put("./", copy));
-          }
-          return response;
-        })
-        .catch(async () => {
-          return (await caches.match("./")) || Response.error();
-        })
-    );
-    return;
-  }
-
-  if (sameOrigin && (url.pathname.endsWith("/manifest.webmanifest") ||
-      url.pathname.includes("/icons/"))) {
-    event.respondWith(
-      caches.match(request).then((cached) => cached || fetch(request))
+      fetch(request).then((response) => {
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put("./", copy));
+        }
+        return response;
+      }).catch(async () => (await caches.match("./")) || Response.error())
     );
   }
 });
