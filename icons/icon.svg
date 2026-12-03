@@ -1,26 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <defs>
- <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#eee9ff"/></linearGradient>
- <linearGradient id="purple" x2="1" y2="1"><stop stop-color="#a855f7"/><stop offset=".55" stop-color="#6d28d9"/><stop offset="1" stop-color="#3b0764"/></linearGradient>
- <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe58a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b5cf6"/><stop offset=".52" stop-color="#6d28d9"/><stop offset="1" stop-color="#3b0764"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1b8"/><stop offset="1" stop-color="#eab308"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#21064d" flood-opacity=".28"/></filter>
 </defs>
-<rect width="512" height="512" rx="112" fill="#4c1d95"/>
-<rect x="12" y="12" width="488" height="488" rx="102" fill="url(#bg)" stroke="#c084fc" stroke-width="8"/>
-<path d="M24 245V150l55-43 45 38v100z" fill="#64748b"/>
-<path d="M67 245V91l69-48 61 43v159z" fill="#334155"/>
-<path d="M88 115h13v20H88zm28-18h13v20h-13zm-28 48h13v20H88zm28-18h13v20h-13zm-28 48h13v20H88zm28-18h13v20h-13z" fill="#e0e7ff"/>
-<path d="M370 245V115l42-35 48 36v129z" fill="#94a3b8"/>
-<path d="M390 125h12v18h-12zm22-17h12v18h-12zm-22 48h12v18h-12zm22-17h12v18h-12z" fill="#f8fafc"/>
-<path d="M40 250q28-44 56-5 24-55 54 0 30-45 58 5" fill="#16a34a"/>
-<path d="M312 250q28-48 58-3 28-55 56 3" fill="#22c55e"/>
-<path d="M116 238 256 94l140 144H354v87H158v-87z" fill="url(#purple)" stroke="#4c1d95" stroke-width="7" stroke-linejoin="round"/>
-<path d="M159 235 256 135l97 100v90H159z" fill="#fff"/>
-<rect x="220" y="204" width="72" height="78" rx="7" fill="#7c2d12"/>
-<path d="M227 211h27v29h-27zm31 0h27v29h-27zm-31 36h27v28h-27zm31 0h27v28h-27z" fill="url(#gold)"/>
-<path d="M26 329q110-31 230-10 115 19 230-6v74H26z" fill="url(#purple)"/>
-<path d="M26 389q130 30 230 7 110-23 230 4v30H26z" fill="#fbbf24"/>
-<text x="256" y="373" text-anchor="middle" direction="rtl" font-family="Vazirmatn,Tahoma,sans-serif" font-size="63" font-weight="900" fill="#fff" stroke="#4c1d95" stroke-width="1">رَسا ملک</text>
-<text x="256" y="456" text-anchor="middle" direction="rtl" font-family="Vazirmatn,Tahoma,sans-serif" font-size="23" font-weight="700" fill="#3b0764">خرید • فروش • رهن و اجاره</text>
-<path d="M216 488v-17l40-30 40 30v17h-18v-24h-44v24z" fill="#fff"/>
-<circle cx="256" cy="472" r="7" fill="#7c3aed"/>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<circle cx="256" cy="220" r="165" fill="#ffffff" opacity=".07"/>
+<path d="M92 235 256 94l164 141" fill="none" stroke="url(#gold)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)"/>
+<path d="M132 220v174q0 18 18 18h212q18 0 18-18V220L256 104z" fill="#fff" filter="url(#shadow)"/>
+<path d="M215 412V284q0-15 15-15h52q15 0 15 15v128" fill="#6d28d9"/>
+<rect x="158" y="250" width="42" height="48" rx="8" fill="#ddd6fe"/>
+<rect x="312" y="250" width="42" height="48" rx="8" fill="#ddd6fe"/>
+<path d="M256 64v-22m0 0-13 13m13-13 13 13" stroke="url(#gold)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100 447h312" stroke="#ffffff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+<text x="256" y="482" text-anchor="middle" font-family="Tahoma,sans-serif" font-size="32" font-weight="800" fill="#fff">رَسا ملک</text>
 </svg>
