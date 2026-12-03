@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#167b70"><meta name="description" content="رَسا ملک؛ خرید، فروش، رهن و اجاره ملک">
+<meta name="theme-color" content="#6d28d9"><link rel="manifest" href="./manifest.webmanifest"><meta name="description" content="رَسا ملک؛ خرید، فروش، رهن و اجاره ملک">
 <title>رَسا ملک | خرید، فروش، رهن و اجاره</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -88,4 +88,12 @@ $('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!db)ret
 $('logoutBtn').onclick=async()=>{await db.auth.signOut();adminUser=null;$('adminArea').hidden=true;$('logoutBtn').hidden=true;$('adminMsg').textContent='از پنل خارج شدید.'};
 $('pendingList').addEventListener('click',async e=>{const b=e.target.closest('button[data-action]');if(!b)return;const status=b.dataset.action==='approve'?'approved':'rejected';if(status==='rejected'&&!confirm('این آگهی رد شود؟'))return;b.disabled=true;const {error}=await db.from(TABLE).update({approval_status:status}).eq('id',b.dataset.id);if(error){$('adminMsg').textContent='خطا: '+error.message;b.disabled=false;return}await loadPending();await loadAds()});
 if(db){updateVisitCounter();loadAds();checkAdmin();db.auth.onAuthStateChange(()=>{setTimeout(checkAdmin,0)})}else showConfig();
-</script></body></html>
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(console.error);
+  });
+}
+</script>
+</body></html>
