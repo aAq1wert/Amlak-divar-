@@ -20,12 +20,6 @@
       "purpose": "any"
     },
     {
-      "src": "./icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
       "src": "./icons/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
@@ -38,52 +32,28 @@
       "short_name": "ثبت آگهی",
       "description": "ثبت آگهی فروش یا اجاره ملک",
       "url": "./#submit",
-      "icons": [
-        {
-          "src": "./icons/icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
+      "icons": [{"src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]
     },
     {
       "name": "آگهی‌های اجاره",
       "short_name": "اجاره",
       "description": "مشاهده آگهی‌های اجاره و رهن",
       "url": "./#rentals",
-      "icons": [
-        {
-          "src": "./icons/icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
+      "icons": [{"src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]
     },
     {
       "name": "آگهی‌های فروش",
       "short_name": "فروش",
       "description": "مشاهده آگهی‌های فروش ملک",
       "url": "./#sales",
-      "icons": [
-        {
-          "src": "./icons/icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
+      "icons": [{"src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]
     },
     {
       "name": "تقاضای خرید",
       "short_name": "تقاضای خرید",
       "description": "مشاهده درخواست‌های خرید ملک",
       "url": "./#buy-requests",
-      "icons": [
-        {
-          "src": "./icons/icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
+      "icons": [{"src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]
     }
   ]
 }
