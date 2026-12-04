@@ -30,6 +30,24 @@ alter table public.properties add column if not exists image_urls jsonb not null
 alter table public.properties add column if not exists approval_status text not null default 'pending';
 alter table public.properties add column if not exists created_at timestamptz not null default now();
 
+
+create table if not exists public.rental_requests (
+  id uuid primary key default gen_random_uuid(),
+  requester_name text not null,
+  phone text not null,
+  property_type text not null,
+  city text not null,
+  area text,
+  area_size numeric,
+  rooms text,
+  max_deposit numeric,
+  max_rent numeric,
+  details text,
+  status text not null default 'new' check (status in ('new','contacted','visit','completed','closed')),
+  created_at timestamptz not null default now()
+);
+create index if not exists rental_requests_created_at_idx on public.rental_requests(created_at desc);
+
 create table if not exists public.admin_users (
   user_id uuid primary key references auth.users(id) on delete cascade,
   created_at timestamptz not null default now()
@@ -61,6 +79,25 @@ for delete to authenticated using (exists (select 1 from public.admin_users au w
 drop policy if exists "admins can read own admin row" on public.admin_users;
 create policy "admins can read own admin row" on public.admin_users
 for select to authenticated using (user_id = auth.uid());
+
+
+-- درخواست‌های اجاره خصوصی هستند: بازدیدکنندگان فقط اجازه ثبت دارند؛ فقط مدیر مجاز به خواندن و تغییر وضعیت است.
+alter table public.rental_requests enable row level security;
+grant insert on public.rental_requests to anon, authenticated;
+grant select, update on public.rental_requests to authenticated;
+
+drop policy if exists "public can submit rental requests" on public.rental_requests;
+create policy "public can submit rental requests" on public.rental_requests
+for insert to anon, authenticated with check (true);
+
+drop policy if exists "admins can read rental requests" on public.rental_requests;
+create policy "admins can read rental requests" on public.rental_requests
+for select to authenticated using (exists (select 1 from public.admin_users au where au.user_id = auth.uid()));
+
+drop policy if exists "admins can update rental requests" on public.rental_requests;
+create policy "admins can update rental requests" on public.rental_requests
+for update to authenticated using (exists (select 1 from public.admin_users au where au.user_id = auth.uid()))
+with check (exists (select 1 from public.admin_users au where au.user_id = auth.uid()));
 
 -- Storage: bucket عمومی برای نمایش عکس‌ها؛ آپلود برای بازدیدکننده مجاز است.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
