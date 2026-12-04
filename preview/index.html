@@ -411,6 +411,76 @@ footer{box-shadow:0 -10px 28px #0003}
 <section id="ads"><div class="section-head"><h2 class="section-title">آگهی‌های تأییدشده</h2><button class="btn light small" id="reload">تازه‌سازی</button></div><div class="msg" id="loadMsg">در حال دریافت آگهی‌ها…</div><div class="category-section" id="rentals"><div class="section-head"><h2>🏠 آگهی‌های اجاره و رهن</h2></div><div class="cards" id="rentalCards"></div></div><div class="category-section" id="buy-requests"><div class="section-head"><h2>🔎 تقاضای خرید</h2></div><div class="cards" id="buyCards"></div></div><div class="category-section" id="sales"><div class="section-head"><h2>🏡 آگهی‌های فروش</h2></div><div class="cards" id="saleCards"></div></div></section>
 <section class="panel admin" id="admin"><h2>پنل مدیریت و بررسی آگهی‌ها</h2><p class="muted">انتشار آگهی‌ها پس از بررسی و تأیید دستی مدیر انجام می‌شود. ورود فقط برای مدیر سایت است. برای فعال شدن مدیریت، ابتدا مدیر را طبق راهنمای فایل supabase-setup.sql معرفی کنید.</p>
 <form id="loginForm"><div class="filters"><div class="field"><label for="email">ایمیل مدیر</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" required></div></div><div class="actions"><button class="btn blue" id="loginBtn">ورود مدیر</button><button class="btn light" type="button" id="logoutBtn" hidden>خروج</button></div><div class="msg" id="adminMsg" role="status"></div></form><div id="adminArea" hidden><h3>آگهی‌های در انتظار بررسی</h3><div id="pendingList"></div><hr><h3>درخواست‌های اجاره مشتریان (خصوصی)</h3><p class="muted">این درخواست‌ها در آگهی‌های عمومی نمایش داده نمی‌شوند.</p><div id="rentalRequestsList"></div></div></section>
+
+<section class="panel" id="adStudio" style="margin-top:30px;border:1px solid #35b995;box-shadow:0 18px 45px #0005">
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+  <div><span class="chip">نسخه آزمایشی</span><h2 style="margin:8px 0 3px">📣 استودیو ساخت تبلیغ رَسا ملک</h2><div class="muted">متن را بنویسید و همان لحظه شکل تبلیغ را ببینید.</div></div>
+  <span class="chip">پیش‌نمایش زنده</span>
+ </div>
+ <div class="formgrid" style="margin-top:18px">
+  <div class="field span2"><label for="demoAdTitle">عنوان تبلیغ</label><input id="demoAdTitle" value="فرصت ویژه خرید و اجاره ملک" maxlength="90"></div>
+  <div class="field span2"><label for="demoAdBadge">برچسب تبلیغ</label><input id="demoAdBadge" value="تبلیغ ویژه" maxlength="30"></div>
+  <div class="field span4"><label for="demoAdText">متن تبلیغ</label><textarea id="demoAdText" rows="3" maxlength="500">برای خرید، فروش، رهن و اجاره ملک با مشاوران رَسا ملک تماس بگیرید. فرصت‌های ویژه منطقه را از دست ندهید.</textarea></div>
+  <div class="field"><label for="demoAdButton">متن دکمه</label><input id="demoAdButton" value="مشاهده جزئیات" maxlength="30"></div>
+  <div class="field"><label for="demoAdColor">رنگ تبلیغ</label><select id="demoAdColor"><option value="emerald">زمردی لوکس</option><option value="gold">مشکی و طلایی</option><option value="blue">آبی مدرن</option><option value="purple">بنفش خاص</option><option value="rose">رزگلد</option><option value="chocolate">شکلاتی</option></select></div>
+  <div class="field"><label for="demoAdSize">اندازه نمایش</label><select id="demoAdSize"><option value="wide">تمام‌عرض</option><option value="compact">جمع‌وجور</option></select></div>
+  <div class="field"><label for="demoAdPosition">محل نمایش (نمونه)</label><select id="demoAdPosition"><option value="top">بالای آگهی‌ها</option><option value="middle">بین آگهی‌ها</option><option value="bottom">پایین صفحه</option></select></div>
+  <div class="field span4"><label for="demoAdImage">آدرس عکس تبلیغ (اختیاری)</label><input id="demoAdImage" placeholder="https://example.com/photo.jpg" inputmode="url"></div>
+ </div>
+ <div class="actions"><button type="button" class="btn" id="demoAdReset">بازگشت به نمونه اولیه</button><button type="button" class="btn light" id="demoAdCopy">کپی متن تبلیغ</button></div>
+ <div class="note">این بخش فقط برای آزمایش ظاهر تبلیغ است. تغییرات در این صفحه واقعی منتشر نمی‌شوند و هنوز به پنل مدیریت یا پایگاه داده وصل نیستند.</div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:18px 0 10px"><strong style="color:var(--rasa-accent,#9ce2c8)">پیش‌نمایش تبلیغ شما</strong><span class="muted" id="demoAdPlacement">محل نمونه: بالای آگهی‌ها</span></div>
+ <div id="demoAdPreview" class="demo-ad-preview" data-size="wide" data-color="emerald">
+  <div class="demo-ad-inner"><div class="demo-ad-copy"><span class="demo-ad-badge" id="demoAdBadgeView">تبلیغ ویژه</span><h3 id="demoAdTitleView">فرصت ویژه خرید و اجاره ملک</h3><p id="demoAdTextView">برای خرید، فروش، رهن و اجاره ملک با مشاوران رَسا ملک تماس بگیرید. فرصت‌های ویژه منطقه را از دست ندهید.</p><button class="demo-ad-action" id="demoAdAction" type="button">مشاهده جزئیات ←</button><small>رَسا ملک · همراه مطمئن معاملات ملکی</small></div><img id="demoAdImageView" alt="تصویر تبلیغ" hidden></div>
+ </div>
+</section>
+<style>
+#demoAdPreview{--ad1:#0d3932;--ad2:#071a18;--ad3:#a7f5d7;--ad4:#f0fff8;position:relative;overflow:hidden;border:1px solid #35a98a;border-radius:20px;padding:22px;background:radial-gradient(circle at 85% 12%,#ffffff20,transparent 35%),linear-gradient(125deg,var(--ad1),var(--ad2));box-shadow:0 14px 30px #0006;color:var(--ad4);min-height:180px}
+#demoAdPreview:before{content:"";position:absolute;inset:auto -10% -90px;height:150px;border:1px solid #ffffff25;border-radius:50%;pointer-events:none}
+#demoAdPreview .demo-ad-inner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px}
+#demoAdPreview .demo-ad-copy{flex:1;min-width:0}
+#demoAdPreview .demo-ad-badge{display:inline-block;padding:4px 11px;border:1px solid var(--ad3);border-radius:30px;color:var(--ad3);font-size:12px}
+#demoAdPreview h3{margin:12px 0 6px;font-size:clamp(20px,3vw,29px);color:var(--ad4);line-height:1.6}
+#demoAdPreview p{margin:0 0 14px;color:var(--ad4);opacity:.88;white-space:pre-wrap;overflow-wrap:anywhere}
+#demoAdPreview .demo-ad-action{border:0;border-radius:11px;padding:10px 17px;background:var(--ad3);color:var(--ad2);font:inherit;font-weight:800;cursor:pointer;box-shadow:0 5px 14px #0004}
+#demoAdPreview small{display:block;margin-top:13px;color:var(--ad3)}
+#demoAdPreview img{width:34%;max-width:300px;max-height:210px;object-fit:cover;border-radius:15px;border:1px solid #ffffff55;box-shadow:0 10px 25px #0006}
+#demoAdPreview[data-size="compact"]{max-width:590px;margin-inline:auto;padding:17px}
+#demoAdPreview[data-size="compact"] .demo-ad-inner{display:block}
+#demoAdPreview[data-size="compact"] img{width:100%;max-width:none;max-height:180px;margin-top:15px}
+#demoAdPreview[data-color="gold"]{--ad1:#493515;--ad2:#100d08;--ad3:#f5d58b;--ad4:#fff8e9;border-color:#c99b38}
+#demoAdPreview[data-color="blue"]{--ad1:#16466b;--ad2:#091a2c;--ad3:#9bd7ff;--ad4:#f1f8ff;border-color:#478fbd}
+#demoAdPreview[data-color="purple"]{--ad1:#503477;--ad2:#1d1230;--ad3:#dfc0ff;--ad4:#fff7ff;border-color:#a47bd2}
+#demoAdPreview[data-color="rose"]{--ad1:#713e53;--ad2:#281720;--ad3:#ffc3d5;--ad4:#fff5f8;border-color:#d58aa7}
+#demoAdPreview[data-color="chocolate"]{--ad1:#68442e;--ad2:#24150f;--ad3:#f0c39b;--ad4:#fff5eb;border-color:#bd8a61}
+@media(max-width:600px){#demoAdPreview{padding:17px}#demoAdPreview .demo-ad-inner{display:block}#demoAdPreview img{width:100%;max-width:none;max-height:180px;margin-top:15px}}
+</style>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const ids=['demoAdTitle','demoAdBadge','demoAdText','demoAdButton','demoAdColor','demoAdSize','demoAdPosition','demoAdImage'];
+ const preview=$('demoAdPreview'), image=$('demoAdImageView');
+ const defaults={demoAdTitle:'فرصت ویژه خرید و اجاره ملک',demoAdBadge:'تبلیغ ویژه',demoAdText:'برای خرید، فروش، رهن و اجاره ملک با مشاوران رَسا ملک تماس بگیرید. فرصت‌های ویژه منطقه را از دست ندهید.',demoAdButton:'مشاهده جزئیات',demoAdColor:'emerald',demoAdSize:'wide',demoAdPosition:'top',demoAdImage:''};
+ const positions={top:'بالای آگهی‌ها',middle:'بین آگهی‌ها',bottom:'پایین صفحه'};
+ function paint(){
+  $('demoAdTitleView').textContent=$('demoAdTitle').value||'عنوان تبلیغ شما';
+  $('demoAdBadgeView').textContent=$('demoAdBadge').value||'تبلیغ';
+  $('demoAdTextView').textContent=$('demoAdText').value||'متن تبلیغ شما اینجا نمایش داده می‌شود.';
+  $('demoAdAction').textContent=($('demoAdButton').value||'مشاهده')+' ←';
+  preview.dataset.color=$('demoAdColor').value;
+  preview.dataset.size=$('demoAdSize').value;
+  $('demoAdPlacement').textContent='محل نمونه: '+positions[$('demoAdPosition').value];
+  const url=$('demoAdImage').value.trim();
+  if(/^https?:\/\//i.test(url)){image.src=url;image.hidden=false}else{image.removeAttribute('src');image.hidden=true}
+ }
+ ids.forEach(id=>$(id).addEventListener('input',paint));
+ $('demoAdReset').addEventListener('click',()=>{Object.keys(defaults).forEach(id=>$(id).value=defaults[id]);paint()});
+ $('demoAdCopy').addEventListener('click',async()=>{const t=$('demoAdTitle').value+'\n'+$('demoAdText').value;try{await navigator.clipboard.writeText(t);$('demoAdCopy').textContent='کپی شد ✓'}catch{$('demoAdCopy').textContent='کپی در این مرورگر در دسترس نیست'}});
+ $('demoAdAction').addEventListener('click',()=>alert('این فقط دکمه نمونه در نسخه آزمایشی است؛ هنوز به تماس یا صفحه مقصد وصل نشده است.'));
+ paint();
+})();
+</script>
+
 </main><footer>© رَسا ملک · بلوار فلسطین · تماس: <a href="tel:09922440413">09922440413</a> · <a href="https://wa.me/989922440413">واتساپ</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
