@@ -1,17 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b5cf6"/><stop offset=".52" stop-color="#6d28d9"/><stop offset="1" stop-color="#3b0764"/></linearGradient>
- <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1b8"/><stop offset="1" stop-color="#eab308"/></linearGradient>
- <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#21064d" flood-opacity=".28"/></filter>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#252525"/><stop offset="1" stop-color="#080808"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b3"/><stop offset=".48" stop-color="#d6ad52"/><stop offset="1" stop-color="#8d6420"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".5"/></filter>
 </defs>
 <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-<circle cx="256" cy="220" r="165" fill="#ffffff" opacity=".07"/>
-<path d="M92 235 256 94l164 141" fill="none" stroke="url(#gold)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)"/>
-<path d="M132 220v174q0 18 18 18h212q18 0 18-18V220L256 104z" fill="#fff" filter="url(#shadow)"/>
-<path d="M215 412V284q0-15 15-15h52q15 0 15 15v128" fill="#6d28d9"/>
-<rect x="158" y="250" width="42" height="48" rx="8" fill="#ddd6fe"/>
-<rect x="312" y="250" width="42" height="48" rx="8" fill="#ddd6fe"/>
-<path d="M256 64v-22m0 0-13 13m13-13 13 13" stroke="url(#gold)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M100 447h312" stroke="#ffffff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
-<text x="256" y="482" text-anchor="middle" font-family="Tahoma,sans-serif" font-size="32" font-weight="800" fill="#fff">رَسا ملک</text>
+<rect x="18" y="18" width="476" height="476" rx="98" fill="none" stroke="url(#gold)" stroke-width="5" opacity=".8"/>
+<path d="M92 242 256 104l164 138" fill="none" stroke="url(#gold)" stroke-width="27" stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)"/>
+<path d="M130 226v174q0 18 18 18h216q18 0 18-18V226L256 121z" fill="url(#gold)" filter="url(#shadow)"/>
+<path d="M214 418V292q0-16 16-16h52q16 0 16 16v126z" fill="#171717"/>
+<rect x="158" y="264" width="42" height="50" rx="7" fill="#242424"/>
+<rect x="312" y="264" width="42" height="50" rx="7" fill="#242424"/>
+<path d="M256 68v-25m0 0-14 14m14-14 14 14" stroke="url(#gold)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
