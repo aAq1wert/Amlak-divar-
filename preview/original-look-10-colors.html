@@ -125,7 +125,7 @@ hr{border:0;border-top:1px solid #554323}
 
 
 /* پیش‌نمایش: حفظ کامل ظاهر فعلی سایت و فقط تغییر پس‌زمینه */
-body{background:var(--rasa-demo-page,#101114)!important;transition:background-color .55s ease!important}
+html,body{background:var(--rasa-demo-page,#d8eee2)!important;transition:background-color .35s ease!important}
 .rasa-demo-ticker{height:50px;display:flex;align-items:stretch;overflow:hidden;position:relative;z-index:4;background:linear-gradient(100deg,#08090b,#2a2111 50%,#08090b);border-block:1px solid #d6a943;box-shadow:0 6px 20px #0008}
 .rasa-demo-ticker-label{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:0 15px;background:linear-gradient(135deg,#ffe8aa,#bd8c2c);color:#211708;font-weight:900;font-size:12px;white-space:nowrap;z-index:1}
 .rasa-demo-live{width:8px;height:8px;border-radius:50%;background:#c52d2d;box-shadow:0 0 0 4px #c52d2d30;animation:rasaDemoPulse 1.3s infinite}
@@ -350,12 +350,19 @@ if ("serviceWorker" in navigator) {
 <script id="rasa-demo-background-script">
 (function(){
  const colors=[
-  ['زمردی','#183d32'],['آبی اقیانوسی','#233d59'],['شامپاینی','#57452c'],
-  ['رزگلد','#563746'],['زیتونی','#3f4b31'],['یاسی','#493b5e'],
-  ['شکلاتی','#593b2b'],['آبی نفتی','#294b50'],['نقره‌ای','#44494f'],['مشکی طلایی','#17130c']
+  ['سبز زمردی روشن','#d8eee2'],['آبی اقیانوسی روشن','#dceafa'],['شامپاینی','#f1e4c9'],
+  ['رزگلد','#f2dce4'],['زیتونی روشن','#e5ebd4'],['یاسی','#e9def5'],
+  ['شکلاتی کرمی','#ead9ca'],['آبی نفتی روشن','#d6e9e9'],['نقره‌ای','#e1e4e8'],['مشکی طلایی','#e8dfc9']
  ];
  let i=0;
- function change(){document.body.style.setProperty('--rasa-demo-page',colors[i][1]);i=(i+1)%colors.length;}
+ function change(){
+  const color=colors[i][1];
+  document.documentElement.style.setProperty('--rasa-demo-page',color);
+  document.body.style.setProperty('--rasa-demo-page',color);
+  document.documentElement.style.backgroundColor=color;
+  document.body.style.backgroundColor=color;
+  i=(i+1)%colors.length;
+ }
  change();setInterval(change,1000);
  // نسخه آزمایشی: ارسال فرم و ورود مدیریتی به سرور انجام نمی‌شود.
  document.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation();const m=e.target.querySelector('.msg');if(m)m.textContent='این فقط نسخه آزمایشی است؛ اطلاعاتی ارسال یا ذخیره نشد.';},true);
