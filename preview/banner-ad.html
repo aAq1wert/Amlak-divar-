@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پیش‌نمایش تبلیغات نواری | رسا ملک</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--green:#176d61;--dark:#123c37;--gold:#e4bd70;--ink:#202a28;--muted:#75817d;--bg:#f2f5f3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#103c36,#1c7669);color:white;padding:22px max(18px,calc((100% - 1050px)/2));}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.logo{font-size:25px;font-weight:900}.logo small{display:block;font-size:11px;font-weight:500;opacity:.8}.pill{border:1px solid #ffffff55;border-radius:30px;padding:8px 14px;font-size:12px}
+main{max-width:1050px;margin:26px auto;padding:0 16px}.crumb{font-size:12px;color:var(--muted);margin-bottom:18px}.intro{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:15px}.intro h1{font-size:21px;margin:0}.intro p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.ad{position:relative;display:flex;align-items:center;gap:18px;min-height:145px;padding:17px 20px;border-radius:18px;overflow:hidden;color:white;background:linear-gradient(105deg,#102f2c 0%,#176b5d 58%,#b58a43 150%);box-shadow:0 12px 30px #153d3526;border:1px solid #d5bd85;margin:18px 0 24px}
+.ad:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff25;border-radius:50%;left:18%;top:-120px;box-shadow:0 0 0 22px #ffffff08,0 0 0 46px #ffffff06}
+.ad-img{width:128px;height:108px;flex:0 0 128px;border-radius:13px;object-fit:cover;border:2px solid #ffffff66;position:relative;z-index:1}
+.ad-copy{position:relative;z-index:1;flex:1}.sponsor{font-size:10px;color:#ffe1a1;font-weight:800;letter-spacing:.3px}.ad h2{font-size:20px;margin:4px 0 5px;font-weight:900}.ad p{font-size:12px;margin:0;color:#e8f4ef;line-height:1.9}.ad-btn{position:relative;z-index:1;background:linear-gradient(135deg,#ffe5a8,#d4a84e);color:#32240c;text-decoration:none;padding:11px 17px;border-radius:10px;font-size:12px;font-weight:900;white-space:nowrap;box-shadow:0 5px 13px #0003}
+.tag{position:absolute;top:10px;right:10px;background:#ffffff20;border:1px solid #ffffff45;padding:3px 8px;border-radius:5px;font-size:9px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:white;border:1px solid #e6ebe8;border-radius:15px;overflow:hidden;box-shadow:0 5px 18px #183d3509}.photo{height:125px;background:linear-gradient(135deg,#d9e3dd,#b7c8be);display:grid;place-items:center;color:#537166;font-size:34px}.info{padding:12px}.info b{font-size:13px}.info p{font-size:11px;color:var(--muted);margin:5px 0}.price{color:var(--green);font-weight:900;font-size:12px}
+.demo{background:white;border:1px solid #e3e9e5;border-radius:16px;padding:17px;margin:26px 0}.demo h3{margin:0 0 12px;font-size:15px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.controls label{font-size:11px;color:#56645e;display:block;margin-bottom:5px}.controls input,.controls select{width:100%;border:1px solid #dce5df;border-radius:9px;padding:10px;font:inherit;font-size:12px;background:#fbfdfb}.controls .wide{grid-column:1/-1}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.buttons button{border:0;border-radius:9px;padding:9px 13px;font:inherit;font-size:11px;font-weight:800;background:#e8f1ed;color:#185b50}.buttons button.active{background:#176d61;color:white}.note{font-size:11px;color:var(--muted);line-height:1.9;margin-top:12px}
+footer{text-align:center;color:#87938d;font-size:11px;padding:24px}
+@media(max-width:650px){main{margin:18px auto}.ad{gap:10px;padding:14px;min-height:125px}.ad-img{width:82px;height:90px;flex-basis:82px}.ad h2{font-size:15px}.ad p{font-size:10px}.ad-btn{padding:9px 10px;font-size:10px}.grid{grid-template-columns:1fr 1fr}.photo{height:95px}.intro h1{font-size:17px}}
+@media(max-width:430px){.ad{flex-wrap:wrap}.ad-img{width:74px;height:74px;flex-basis:74px}.ad-btn{margin-right:auto}.controls{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div class="top"><div class="logo">رَسا ملک<small>خرید، فروش، رهن و اجاره با اطمینان</small></div><div class="pill">نسخه آزمایشی نمایش تبلیغات</div></div></header>
+<main>
+<div class="crumb">خانه　›　آگهی‌های فروش</div>
+<div class="intro"><div><h1>آگهی‌های منتخب املاک</h1><p>نمونه‌ای از نمایش آگهی‌های ملکی در سایت</p></div></div>
+<section class="ad" id="banner">
+<span class="tag">تبلیغ</span>
+<img class="ad-img" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=500&auto=format&fit=crop" alt="نمای خانه مدرن">
+<div class="ad-copy"><div class="sponsor" id="sponsor">پیشنهاد ویژه رَسا ملک</div><h2 id="adTitle">خانه رویایی‌تان را در یزد پیدا کنید</h2><p id="adText">فایل‌های منتخب فروش و اجاره با مشاوره تخصصی؛ همین امروز برای بازدید هماهنگ کنید.</p></div>
+<a class="ad-btn" id="adCta" href="tel:">مشاهده فایل‌ها ←</a>
+</section>
+<div class="grid">
+<div class="card"><div class="photo">⌂</div><div class="info"><b>آپارتمان ۹۰ متری</b><p>یزد · صفائیه · ۲ خواب</p><div class="price">قیمت: توافقی</div></div></div>
+<div class="card"><div class="photo">⌂</div><div class="info"><b>خانه ویلایی نورگیر</b><p>یزد · بلوار فلسطین · ۳ خواب</p><div class="price">قیمت: تماس بگیرید</div></div></div>
+<div class="card"><div class="photo">⌂</div><div class="info"><b>زمین مسکونی</b><p>یزد · دسترسی عالی</p><div class="price">قیمت: توافقی</div></div></div>
+</div>
+<section class="demo">
+<h3>تنظیم نمونه تبلیغ (تغییرات فوری)</h3>
+<div class="controls">
+<div><label>عنوان تبلیغ</label><input id="titleInput" value="خانه رویایی‌تان را در یزد پیدا کنید"></div>
+<div><label>متن دکمه</label><input id="ctaInput" value="مشاهده فایل‌ها ←"></div>
+<div class="wide"><label>متن توضیحات</label><input id="textInput" value="فایل‌های منتخب فروش و اجاره با مشاوره تخصصی؛ همین امروز برای بازدید هماهنگ کنید."></div>
+<div><label>برچسب تبلیغ</label><input id="sponsorInput" value="پیشنهاد ویژه رَسا ملک"></div>
+<div><label>رنگ نوار</label><select id="themeInput"><option value="green">سبز و طلایی</option><option value="black">مشکی و طلایی</option><option value="blue">سرمه‌ای و نقره‌ای</option><option value="wine">زرشکی و کرم</option><option value="choco">شکلاتی و مسی</option></select></div>
+</div>
+<div class="buttons"><button id="pauseBtn">توقف نمایش</button><button id="resetBtn">بازگشت به نمونه اولیه</button></div>
+<p class="note">این فقط پیش‌نمایش ظاهری است؛ تبلیغ در سایت اصلی منتشر نمی‌شود و اطلاعات در سرور ذخیره نمی‌شود. در نسخه نهایی می‌توان جایگاه، لینک مقصد، زمان نمایش و تأیید مدیر را به پنل مدیریت متصل کرد.</p>
+</section>
+</main><footer>رَسا ملک · پیش‌نمایش آزمایشی تبلیغات نواری</footer>
+<script>
+const $=id=>document.getElementById(id), banner=$('banner');
+const original={title:$('titleInput').value,cta:$('ctaInput').value,text:$('textInput').value,sponsor:$('sponsorInput').value,theme:'green'};
+function paint(){ $('adTitle').textContent=$('titleInput').value||'عنوان تبلیغ';$('adCta').textContent=$('ctaInput').value||'مشاهده';$('adText').textContent=$('textInput').value||'توضیحات تبلیغ';$('sponsor').textContent=$('sponsorInput').value||'تبلیغ';const t=$('themeInput').value;const colors={green:'linear-gradient(105deg,#102f2c 0%,#176b5d 58%,#b58a43 150%)',black:'linear-gradient(105deg,#090a0d,#28231b 65%,#8d6a2c)',blue:'linear-gradient(105deg,#142238,#315477 65%,#a7b9c9)',wine:'linear-gradient(105deg,#321b27,#754052 65%,#c9a98c)',choco:'linear-gradient(105deg,#35231b,#755039 65%,#c48b5c)'};banner.style.background=colors[t];}
+['titleInput','ctaInput','textInput','sponsorInput','themeInput'].forEach(id=>$(id).addEventListener('input',paint));
+$('pauseBtn').addEventListener('click',()=>{$('pauseBtn').textContent='تبلیغ ثابت است';$('pauseBtn').disabled=true;});
+$('resetBtn').addEventListener('click',()=>{Object.keys(original).forEach(k=>{const id={title:'titleInput',cta:'ctaInput',text:'textInput',sponsor:'sponsorInput',theme:'themeInput'}[k];$(id).value=original[k]});$('pauseBtn').disabled=false;$('pauseBtn').textContent='توقف نمایش';paint();});
+</script></body></html>
