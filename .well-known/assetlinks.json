@@ -8,5 +8,15 @@
         "A7:50:3F:66:EB:0A:8E:03:E7:13:8B:7F:68:F2:15:75:7D:00:C8:23:2A:57:75:C1:8C:17:76:EC:54:E9:46:63"
       ]
     }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "cafebazaar_twa",
+      "package_name": "io.github.aaq1wert.twa",
+      "sha256_cert_fingerprints": [
+        "A7:50:3F:66:EB:0A:8E:03:E7:13:8B:7F:68:F2:15:75:7D:00:C8:23:2A:57:75:C1:8C:17:76:EC:54:E9:46:63"
+      ]
+    }
   }
 ]
