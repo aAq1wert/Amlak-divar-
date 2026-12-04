@@ -15,7 +15,104 @@ main{padding:20px 0 42px}.panel{background:white;border:1px solid var(--line);bo
 .category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.category-link{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;text-align:center;box-shadow:var(--shadow);color:var(--ink)}.category-link strong{display:block;font-size:17px;color:var(--g2)}.category-link span{font-size:12px;color:var(--muted)}.category-section{margin:24px 0}.category-section .section-head{margin:0 0 10px}.category-section h2{font-size:19px;margin:0}.admin{border-top:4px solid var(--b)}.adminrow{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);padding:12px;border-radius:12px;margin:9px 0}.adminrow h3{margin:0;font-size:15px}.adminactions{display:flex;gap:7px;flex-wrap:wrap}.small{font-size:12px;padding:6px 11px}footer{background:#eaf1f3;color:#52666e;text-align:center;padding:22px;font-size:12px}
 @media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.filters,.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.category-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.filters,.formgrid{grid-template-columns:1fr}.span2,.span4{grid-column:auto}.panel{padding:15px}.hero{padding-top:25px}.gallery img{height:220px}.brand{font-size:20px}.visit-counter{font-size:11px}}
-.listing-form{border:1px solid var(--line);border-radius:16px;padding:17px;margin-top:18px;background:#fbfefd}.listing-form h3{margin:0 0 14px}.form-choice{margin:14px 0}.listing-form .msg{min-height:20px}</style></head>
+.listing-form{border:1px solid var(--line);border-radius:16px;padding:17px;margin-top:18px;background:#fbfefd}.listing-form h3{margin:0 0 14px}.form-choice{margin:14px 0}.listing-form .msg{min-height:20px}
+/* ===== رَسا ملک | پوسته لوکس مشکی و طلایی ===== */
+:root{
+ --g:#d6a943;--g2:#a87518;--b:#c99b38;--pale:#2a2418;--blue:#302719;
+ --bg:#090a0d;--ink:#f7f1e4;--muted:#c0b59f;--line:#5b4826;--white:#151619;
+ --shadow:0 16px 38px #0009, inset 0 1px 0 #ffffff12;
+}
+html{background:#090a0d}
+body{background:radial-gradient(ellipse at 50% -15%,#3b2b13 0,#111114 38%,#08090b 78%);color:var(--ink)}
+header{
+ position:relative;isolation:isolate;overflow:hidden;padding:22px 0 54px;
+ background:linear-gradient(115deg,#07080b 0%,#17130d 48%,#08090c 100%);
+ border-bottom:1px solid #b88a35;box-shadow:0 12px 45px #000b
+}
+header:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 82% 18%,#d4a64224,transparent 35%),radial-gradient(ellipse at 12% 90%,#8d641c20,transparent 38%);pointer-events:none}
+header:after{content:"";position:absolute;z-index:-1;left:-8%;right:-8%;bottom:-75px;height:130px;border-radius:50%;border-top:1px solid #e4bd68;box-shadow:0 -8px 35px #d6a94318;pointer-events:none}
+.top{align-items:center}
+.brand{font-size:27px;gap:13px}
+.brand-name{color:#f4d58b;text-shadow:0 2px 0 #67430d,0 5px 16px #d6a94380;letter-spacing:-.5px}
+.logo{width:54px;height:54px;border-radius:17px;background:linear-gradient(145deg,#f8df9c,#9b6b18 52%,#3a280e);color:#17110a;border:1px solid #ffe4a0;box-shadow:0 7px 0 #4a310d,0 12px 24px #0009,inset 0 2px 5px #fff9;font-size:29px}
+.tag{color:#e6d6b7}
+.visit-counter{background:linear-gradient(135deg,#211a0d,#090a0c);border:1px solid #c99b38;color:#f1d99e;box-shadow:0 3px 14px #0008}
+.visit-counter span{color:#ffe7a8}
+.nav{gap:9px}
+.nav a{background:linear-gradient(145deg,#24201a,#0c0d10);border:1px solid #8e6a2b;color:#f8e9c7;border-radius:12px;padding:8px 14px;box-shadow:0 4px 0 #080808,0 7px 15px #0008;transition:.2s}
+.nav a:hover{transform:translateY(-2px);border-color:#f0ca70;color:#fff4d8;box-shadow:0 6px 0 #080808,0 10px 22px #b88a3533}
+.hero{max-width:760px;padding:42px 0 4px}
+.hero h1{color:#fff7e7;text-shadow:0 3px 0 #4b3515,0 8px 24px #000;letter-spacing:-.4px}
+.hero p{color:#e3d6bd;font-size:15px}
+.hero .cta{background:linear-gradient(145deg,#ffe9ad,#d5a744 48%,#956514);color:#171109;border:1px solid #ffdf91;box-shadow:0 5px 0 #6c4913,0 12px 25px #0009,inset 0 2px 4px #fff9;font-weight:800}
+.hero .cta:hover,.btn:hover{filter:brightness(1.09);transform:translateY(-1px)}
+main{padding-top:25px}
+.panel{background:linear-gradient(145deg,#1c1c1d,#111214 70%);border:1px solid #715523;border-radius:21px;color:var(--ink);box-shadow:0 15px 35px #0009,inset 0 1px 0 #ffffff12}
+.panel h2,.section-title,.category-section h2{color:#f5d894}
+.muted{color:#c4b99f}
+.filters,.formgrid{gap:13px}
+.field label{color:#ead9b8}
+.field input,.field select,.field textarea{background:#0d0e10;border:1px solid #65502b;color:#fff4dc;border-radius:12px;box-shadow:inset 0 2px 8px #0009}
+.field input::placeholder,.field textarea::placeholder{color:#918875}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#e1b957;box-shadow:0 0 0 3px #d6a94325, inset 0 2px 8px #0009}
+.btn{background:linear-gradient(145deg,#ffe7a1,#d4a33c 52%,#936313);color:#171108;border:1px solid #f5d27c;box-shadow:0 4px 0 #69480f,0 8px 17px #0008,inset 0 1px 3px #fff9;transition:transform .18s,filter .18s}
+.btn:hover{background:linear-gradient(145deg,#fff0bd,#e0b34e 52%,#a9791d)}
+.btn.blue{background:linear-gradient(145deg,#f5d78e,#b98729);color:#171108}
+.btn.light{background:linear-gradient(145deg,#29251c,#111214);color:#f1d99e;border:1px solid #8c6b31;box-shadow:0 4px 0 #050505,0 8px 15px #0008}
+.btn.red{background:linear-gradient(145deg,#a94439,#70251f);color:#fff;border-color:#c66c5f}
+.note{background:#211c12;border-color:#725827;color:#e8d5ad}
+.category-grid{gap:14px}
+.category-link{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(145deg,#292318,#121316 68%);border:1px solid #b58a3b;border-radius:18px;padding:20px 16px;color:#f8edda;box-shadow:0 6px 0 #070707,0 13px 25px #0009,inset 0 1px 0 #fff2;transition:transform .2s,box-shadow .2s}
+.category-link:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(120deg,#f3d48b18,transparent 42%,#0002)}
+.category-link:hover{transform:translateY(-4px);box-shadow:0 9px 0 #070707,0 20px 30px #000b,inset 0 1px 0 #fff3;border-color:#f3d48b}
+.category-link strong{color:#f4d58d;font-size:17px}
+.category-link span{color:#d1c3a7}
+.section-head{margin:28px 0 12px}
+.cards{gap:17px}
+.card{background:linear-gradient(150deg,#242322,#111214 75%);border:1px solid #8e6b30;border-radius:19px;box-shadow:0 6px 0 #070707,0 15px 30px #000a,inset 0 1px 0 #fff2;transition:transform .22s,box-shadow .22s}
+.card:hover{transform:translateY(-5px);box-shadow:0 9px 0 #070707,0 22px 38px #000c,0 0 22px #c99b3820}
+.gallery{background:#171614}
+.gallery img{object-fit:cover}
+.noimg{background:linear-gradient(145deg,#302719,#111214);color:#e5c779}
+.body h3{color:#fff0d0}
+.chip{background:#382b16;color:#f3d48a;border:1px solid #765821}
+.price{background:linear-gradient(135deg,#3b2c14,#20190f);color:#ffdf91;border:1px solid #82612a}
+.meta,.desc,.ad-location{color:#c9bea8}
+.ad-specs span{background:#211e18;border:1px solid #544326;color:#e6d5b5}
+.ad-call{background:linear-gradient(145deg,#f6d98e,#b98424);color:#171108}
+.ad-wa{background:#1b2b20;color:#bce5c5;border:1px solid #416b4b}
+.empty{background:#171719;border:1px dashed #80622e;color:#c9bea8}
+.category-section{margin:28px 0}
+.admin{border-top:4px solid #c99b38}
+.adminrow{background:#171719;border-color:#5b4826}
+.adminrow h3{color:#f5d894}
+.listing-form{background:linear-gradient(145deg,#1b1b1c,#101113);border-color:#66502b}
+.listing-form h3{color:#f4d58d}
+footer{background:#08090b;color:#c9bea8;border-top:1px solid #8b682d}
+footer a{color:#f2d18a}
+hr{border:0;border-top:1px solid #554323}
+::selection{background:#d6a943;color:#090909}
+@media(max-width:850px){header{padding-bottom:40px}.hero{max-width:100%}}
+@media(max-width:520px){
+ .wrap{width:min(100% - 22px,1120px)}
+ header{padding:16px 0 35px}
+ .brand{font-size:22px}
+ .logo{width:48px;height:48px}
+ .nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ .nav a{text-align:center;padding:7px 5px;font-size:12px}
+ .nav #installAppBtn{grid-column:1/-1}
+ .hero{padding-top:26px}
+ .hero h1{font-size:26px}
+ .category-grid{grid-template-columns:1fr}
+ .category-link{padding:15px}
+ .panel{padding:15px}
+ .cards{grid-template-columns:1fr}
+ .gallery img{height:225px}
+ .listing-form{padding:13px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+</style></head>
 <body>
 <header><div class="wrap"><div class="top"><div class="brand"><div class="logo">ر</div><div><span class="brand-name">رَسا ملک</span><div class="tag">بلوار فلسطین · همراه مطمئن معاملات ملکی</div><div class="visit-counter">بازدید سایت: <span id="visitCount">۲۴۴۰</span></div></div></div><nav class="nav"><button class="btn light small" id="installAppBtn" type="button" hidden>نصب اپلیکیشن رَسا ملک</button><a href="#rentals">آگهی‌های اجاره</a><a href="#buy-requests">تقاضای خرید</a><a href="#sales">آگهی‌های فروش</a><a href="#submit">ثبت آگهی</a><a href="#admin">مدیریت</a></nav></div><div class="hero"><h1>ملک مناسب خودت را با رَسا ملک پیدا کن</h1><p>آگهی‌های خرید، فروش، رهن و اجاره را ببین یا ملک خودت را برای بررسی ثبت کن.</p><a class="cta" href="#ads">مشاهده آگهی‌ها</a></div></div></header>
 <main class="wrap">
