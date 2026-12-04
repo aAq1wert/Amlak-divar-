@@ -265,6 +265,32 @@ hr{border:0;border-top:1px solid #285345}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+/* ===== پس‌زمینه آزمایشی ۱۰ رنگ متغیر، هر یک ثانیه ===== */
+html{
+ background:#123f65!important;
+ animation:rasaTenPageColors 10s steps(1,end) infinite!important;
+}
+body{
+ background:transparent!important;
+ min-height:100vh;
+}
+@keyframes rasaTenPageColors{
+ 0%,9.99%{background-color:#123f65}
+ 10%,19.99%{background-color:#176b63}
+ 20%,29.99%{background-color:#493778}
+ 30%,39.99%{background-color:#813d62}
+ 40%,49.99%{background-color:#86551f}
+ 50%,59.99%{background-color:#176f82}
+ 60%,69.99%{background-color:#456d35}
+ 70%,79.99%{background-color:#704b88}
+ 80%,89.99%{background-color:#31528b}
+ 90%,100%{background-color:#765b2c}
+}
+@media(prefers-reduced-motion:reduce){
+ html{animation:none!important;background:#123f65!important}
+}
+
 </style></head>
 <body>
 <header><div class="wrap"><div class="top"><div class="brand"><div class="logo">ر</div><div><span class="brand-name">رَسا ملک</span><div class="tag">بلوار فلسطین · همراه مطمئن معاملات ملکی</div><div class="visit-counter">بازدید سایت: <span id="visitCount">۲۴۴۰</span></div><div class="site-clock" aria-label="ساعت و تاریخ ایران"><span class="clock-time" id="tehranClock">۰۰:۰۰:۰۰</span><span class="clock-date" id="tehranDate">در حال دریافت تاریخ…</span></div></div></div><nav class="nav"><button class="btn light small" id="installAppBtn" type="button">⬇ نصب اپلیکیشن رَسا ملک</button><a href="#rentals">آگهی‌های اجاره</a><a href="#buy-requests">تقاضای خرید</a><a href="#sales">آگهی‌های فروش</a><a href="#submit">ثبت آگهی</a><a href="#admin">مدیریت</a></nav></div><div class="hero"><h1>ملک مناسب خودت را با رَسا ملک پیدا کن</h1><p>آگهی‌های خرید، فروش، رهن و اجاره را ببین یا ملک خودت را برای بررسی ثبت کن.</p><a class="cta" href="#ads">مشاهده آگهی‌ها</a></div></div></header>
