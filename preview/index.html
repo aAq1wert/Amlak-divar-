@@ -522,4 +522,37 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+
+<script>
+/* تغییر قطعی تم در پیش‌نمایش: هر ۱۰۰۰ میلی‌ثانیه یک پالت کامل */
+(function(){
+  const palettes=[
+    ['#101c35','#1b2b4a','#111d35','#4b78c2'],
+    ['#0d302d','#17463f','#0b2523','#31a58a'],
+    ['#292344','#3a315d','#211b39','#9275d4'],
+    ['#3a2034','#552d49','#2b1928','#c15b91'],
+    ['#382b1b','#574329','#2b2116','#c39243'],
+    ['#103440','#1a4a59','#0c2934','#39a4bd'],
+    ['#263522','#3a4b30','#1d291b','#8ba94c'],
+    ['#38243e','#50345a','#291d31','#ae79c4'],
+    ['#1b2d4b','#2c4367','#15233d','#6896df'],
+    ['#382c29','#55413a','#2b211e','#bd927b']
+  ];
+  const root=document.documentElement;
+  root.style.setProperty('animation','none','important');
+  let index=0;
+  function paint(){
+    const p=palettes[index];
+    root.style.setProperty('--rasa-page',p[0]);
+    root.style.setProperty('--rasa-surface',p[1]);
+    root.style.setProperty('--rasa-surface2',p[2]);
+    root.style.setProperty('--rasa-accent',p[3]);
+    const meta=document.querySelector('meta[name="theme-color"]');
+    if(meta)meta.setAttribute('content',p[0]);
+    index=(index+1)%palettes.length;
+  }
+  paint();
+  window.setInterval(paint,1000);
+})();
+</script>
 </body></html>
