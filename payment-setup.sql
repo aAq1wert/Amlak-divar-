@@ -1,0 +1,50 @@
+-- راه‌اندازی پرداخت کارت‌به‌کارت رَسا ملک
+-- این فایل را یک بار در Supabase > SQL Editor اجرا کنید.
+create table if not exists public.payment_submissions (
+ id uuid primary key default gen_random_uuid(),
+ property_id uuid not null references public.properties(id) on delete cascade,
+ amount integer not null check (amount = 30000),
+ receipt_path text not null,
+ reference text,
+ status text not null default 'pending' check (status in ('pending','approved','rejected')),
+ created_at timestamptz not null default now()
+);
+create index if not exists payment_submissions_status_created_idx on public.payment_submissions(status,created_at desc);
+alter table public.payment_submissions enable row level security;
+grant insert on public.payment_submissions to anon, authenticated;
+grant select on public.payment_submissions to authenticated;
+drop policy if exists "public can submit payment receipts" on public.payment_submissions;
+create policy "public can submit payment receipts" on public.payment_submissions
+ for insert to anon, authenticated
+ with check (amount=30000 and status='pending' and exists(select 1 from public.properties p where p.id=property_id and p.approval_status='pending'));
+drop policy if exists "admins can read payment submissions" on public.payment_submissions;
+create policy "admins can read payment submissions" on public.payment_submissions
+ for select to authenticated
+ using (exists(select 1 from public.admin_users au where au.user_id=auth.uid()));
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
+values('payment-receipts','payment-receipts',false,5242880,array['image/jpeg','image/png','image/webp','application/pdf'])
+on conflict(id) do update set public=false,file_size_limit=5242880,allowed_mime_types=array['image/jpeg','image/png','image/webp','application/pdf'];
+drop policy if exists "public can upload payment receipts" on storage.objects;
+create policy "public can upload payment receipts" on storage.objects
+ for insert to anon,authenticated with check(bucket_id='payment-receipts');
+drop policy if exists "admins can read payment receipts" on storage.objects;
+create policy "admins can read payment receipts" on storage.objects
+ for select to authenticated using(bucket_id='payment-receipts' and exists(select 1 from public.admin_users au where au.user_id=auth.uid()));
+create or replace function public.admin_review_property_payment(p_payment_id uuid,p_approve boolean)
+returns void language plpgsql security definer set search_path=public as $$
+declare v_property_id uuid;
+begin
+ if auth.uid() is null or not exists(select 1 from public.admin_users au where au.user_id=auth.uid()) then
+  raise exception 'اجازه انجام این عملیات را ندارید';
+ end if;
+ select property_id into v_property_id from public.payment_submissions where id=p_payment_id and status='pending' for update;
+ if v_property_id is null then raise exception 'پرداخت پیدا نشد یا قبلاً بررسی شده است'; end if;
+ if p_approve then
+  update public.payment_submissions set status='approved' where id=p_payment_id;
+  update public.properties set approval_status='approved' where id=v_property_id and approval_status='pending';
+ else
+  update public.payment_submissions set status='rejected' where id=p_payment_id;
+ end if;
+end; $$;
+revoke all on function public.admin_review_property_payment(uuid,boolean) from public;
+grant execute on function public.admin_review_property_payment(uuid,boolean) to authenticated;
