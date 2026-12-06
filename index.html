@@ -218,7 +218,7 @@ hr{border-color:var(--demo-line)!important}
 </form></section>
 <section id="ads"><div class="section-head"><h2 class="section-title">آگهی‌های تأییدشده</h2><button class="btn light small" id="reload">تازه‌سازی</button></div><div class="msg" id="loadMsg">در حال دریافت آگهی‌ها…</div><div class="category-section" id="rentals"><div class="section-head"><h2>🏠 آگهی‌های اجاره و رهن</h2></div><div class="cards" id="rentalCards"></div></div><div class="category-section" id="buy-requests"><div class="section-head"><h2>🔎 تقاضای خرید</h2></div><div class="cards" id="buyCards"></div></div><div class="category-section" id="sales"><div class="section-head"><h2>🏡 آگهی‌های فروش</h2></div><div class="cards" id="saleCards"></div></div></section>
 <section class="panel admin" id="admin"><h2>پنل مدیریت و بررسی آگهی‌ها</h2><p class="muted">انتشار آگهی‌ها پس از بررسی و تأیید دستی مدیر انجام می‌شود. ورود فقط برای مدیر سایت است. برای فعال شدن مدیریت، ابتدا مدیر را طبق راهنمای فایل supabase-setup.sql معرفی کنید.</p>
-<form id="loginForm"><div class="filters"><div class="field"><label for="email">ایمیل مدیر</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" required></div></div><div class="actions"><button class="btn blue" id="loginBtn">ورود مدیر</button><button class="btn light" type="button" id="logoutBtn" hidden>خروج</button></div><div class="msg" id="adminMsg" role="status"></div></form><div id="adminArea" hidden><h3>پرداخت‌های در انتظار بررسی (پس از کنترل واریز)</h3><p class="muted">رسید را بررسی کنید؛ فقط پس از مشاهده واریز واقعی در حساب بانکی، تأیید و انتشار را بزنید.</p><div id="pendingList"></div><hr><h3>درخواست‌های اجاره مشتریان (خصوصی)</h3><p class="muted">این درخواست‌ها در آگهی‌های عمومی نمایش داده نمی‌شوند.</p><div id="rentalRequestsList"></div></div></section>
+<form id="loginForm"><div class="filters"><div class="field"><label for="email">ایمیل مدیر</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" required></div></div><div class="actions"><button class="btn blue" id="loginBtn">ورود مدیر</button><button class="btn light" type="button" id="logoutBtn" hidden>خروج</button></div><div class="msg" id="adminMsg" role="status"></div></form><div id="adminArea" hidden><h3>پرداخت‌های در انتظار بررسی (پس از کنترل واریز)</h3><p class="muted">رسید را بررسی کنید؛ فقط پس از مشاهده واریز واقعی در حساب بانکی، تأیید و انتشار را بزنید.</p><div id="pendingList"></div><hr><h3>مدیریت و حذف آگهی‌ها</h3><p class="muted">آگهی موردنظر را با دقت انتخاب کنید. حذف آگهی برگشت‌پذیر نیست.</p><div id="managePropertiesList"></div><hr><h3>درخواست‌های اجاره مشتریان (خصوصی)</h3><p class="muted">این درخواست‌ها در آگهی‌های عمومی نمایش داده نمی‌شوند.</p><div id="rentalRequestsList"></div></div></section>
 </main><footer>© رَسا ملک · بلوار فلسطین · تماس: <a href="tel:09922440413">09922440413</a> · <a href="https://wa.me/989922440413">واتساپ</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -318,7 +318,25 @@ document.addEventListener('click',e=>{
 $('clearCompare').addEventListener('click',()=>{compareIds.clear();renderCompare();filterAds()});
 
 $('search').onclick=filterAds;$('clear').onclick=()=>{['q','fType','fCity','fMinPrice','fMaxPrice'].forEach(id=>$(id).value='');$('fSort').value='new';filterAds()};$('reload').onclick=loadAds;['q','fCity','fMinPrice','fMaxPrice'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')filterAds()}));$('fType').onchange=filterAds;$('fSort').onchange=filterAds;
-async function checkAdmin(){if(!db)return;const {data:{session}}=await db.auth.getSession();adminUser=session?.user||null;if(!adminUser){$('adminArea').hidden=true;$('logoutBtn').hidden=true;return}const {data,error}=await db.from('admin_users').select('user_id').eq('user_id',adminUser.id).maybeSingle();if(error||!data){$('adminMsg').textContent='این حساب در فهرست مدیران مجاز نیست.';await db.auth.signOut();adminUser=null;return}$('adminMsg').textContent='ورود مدیر با موفقیت انجام شد.';$('logoutBtn').hidden=false;$('adminArea').hidden=false;await loadPending();await loadRentalRequests()}
+async function loadManageProperties(){
+ const root=$('managePropertiesList');if(!root)return;
+ const {data,error}=await db.from('properties').select('id,title,type,city,approval_status,created_at').order('created_at',{ascending:false}).limit(200);
+ if(error){root.textContent='خطا در دریافت آگهی‌ها: '+error.message;return}
+ const labels={pending:'در انتظار پرداخت/تأیید',approved:'منتشرشده',rejected:'ردشده'};
+ root.innerHTML=(data||[]).length?(data||[]).map(p=>'<div class="adminrow"><div style="min-width:220px;flex:1"><h3>'+esc(p.title||'آگهی بدون عنوان')+'</h3><div class="meta">شناسه: '+esc(p.id)+' · '+esc(p.type||'')+' · '+esc(p.city||'')+' · وضعیت: '+esc(labels[p.approval_status]||p.approval_status)+'</div></div><div class="adminactions"><button type="button" class="btn red small" data-delete-property="'+esc(p.id)+'">حذف آگهی</button></div></div>').join(''):'<p class="muted">آگهی‌ای ثبت نشده است.</p>';
+}
+$('managePropertiesList').addEventListener('click',async e=>{
+ const b=e.target.closest('button[data-delete-property]');if(!b)return;
+ const id=b.dataset.deleteProperty;
+ if(!confirm('آیا مطمئن هستید آگهی شماره '+id+' برای همیشه حذف شود؟ اطلاعات پرداخت مرتبط نیز حذف خواهد شد.'))return;
+ if(!confirm('این کار قابل بازگشت نیست. برای تأیید نهایی حذف، OK را بزنید.'))return;
+ b.disabled=true;b.textContent='در حال حذف…';
+ const {error}=await db.rpc('admin_delete_property',{p_property_id:Number(id)});
+ if(error){$('adminMsg').textContent='حذف انجام نشد: '+error.message;b.disabled=false;b.textContent='حذف آگهی';return}
+ $('adminMsg').textContent='آگهی شماره '+id+' حذف شد.';
+ await loadManageProperties();await loadPending();await loadAds();
+});
+async function checkAdmin(){if(!db)return;const {data:{session}}=await db.auth.getSession();adminUser=session?.user||null;if(!adminUser){$('adminArea').hidden=true;$('logoutBtn').hidden=true;return}const {data,error}=await db.from('admin_users').select('user_id').eq('user_id',adminUser.id).maybeSingle();if(error||!data){$('adminMsg').textContent='این حساب در فهرست مدیران مجاز نیست.';await db.auth.signOut();adminUser=null;return}$('adminMsg').textContent='ورود مدیر با موفقیت انجام شد.';$('logoutBtn').hidden=false;$('adminArea').hidden=false;await loadPending();await loadManageProperties();await loadRentalRequests()}
 
 async function loadRentalRequests(){
  const root=$('rentalRequestsList');if(!root)return;
