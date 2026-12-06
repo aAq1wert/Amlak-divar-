@@ -2,7 +2,7 @@
 -- این فایل را یک بار در Supabase > SQL Editor اجرا کنید.
 create table if not exists public.payment_submissions (
  id uuid primary key default gen_random_uuid(),
- property_id uuid not null references public.properties(id) on delete cascade,
+ property_id bigint not null references public.properties(id) on delete cascade,
  amount integer not null check (amount = 30000),
  receipt_path text not null,
  reference text,
@@ -14,11 +14,11 @@ create unique index if not exists one_pending_payment_per_property on public.pay
 alter table public.payment_submissions enable row level security;
 grant insert on public.payment_submissions to anon, authenticated;
 grant select on public.payment_submissions to authenticated;
-create or replace function public.is_pending_property(p_property_id uuid)
+create or replace function public.is_pending_property(p_property_id bigint)
 returns boolean language sql stable security definer set search_path=public as $$
  select exists(select 1 from public.properties where id=p_property_id and approval_status='pending');
 $$;
-revoke all on function public.is_pending_property(uuid) from public;
+revoke all on function public.is_pending_property(bigint) from public;
 grant execute on function public.is_pending_property(uuid) to anon,authenticated;
 drop policy if exists "public can submit payment receipts" on public.payment_submissions;
 create policy "public can submit payment receipts" on public.payment_submissions
@@ -39,7 +39,7 @@ create policy "admins can read payment receipts" on storage.objects
  for select to authenticated using(bucket_id='payment-receipts' and exists(select 1 from public.admin_users au where au.user_id=auth.uid()));
 create or replace function public.admin_review_property_payment(p_payment_id uuid,p_approve boolean)
 returns void language plpgsql security definer set search_path=public as $$
-declare v_property_id uuid;
+declare v_property_id bigint;
 begin
  if auth.uid() is null or not exists(select 1 from public.admin_users au where au.user_id=auth.uid()) then
   raise exception 'اجازه انجام این عملیات را ندارید';
