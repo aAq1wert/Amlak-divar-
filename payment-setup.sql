@@ -10,13 +10,20 @@ create table if not exists public.payment_submissions (
  created_at timestamptz not null default now()
 );
 create index if not exists payment_submissions_status_created_idx on public.payment_submissions(status,created_at desc);
+create unique index if not exists one_pending_payment_per_property on public.payment_submissions(property_id) where status='pending';
 alter table public.payment_submissions enable row level security;
 grant insert on public.payment_submissions to anon, authenticated;
 grant select on public.payment_submissions to authenticated;
+create or replace function public.is_pending_property(p_property_id uuid)
+returns boolean language sql stable security definer set search_path=public as $
+ select exists(select 1 from public.properties where id=p_property_id and approval_status='pending');
+$;
+revoke all on function public.is_pending_property(uuid) from public;
+grant execute on function public.is_pending_property(uuid) to anon,authenticated;
 drop policy if exists "public can submit payment receipts" on public.payment_submissions;
 create policy "public can submit payment receipts" on public.payment_submissions
  for insert to anon, authenticated
- with check (amount=30000 and status='pending' and exists(select 1 from public.properties p where p.id=property_id and p.approval_status='pending'));
+ with check (amount=30000 and status='pending' and public.is_pending_property(property_id));
 drop policy if exists "admins can read payment submissions" on public.payment_submissions;
 create policy "admins can read payment submissions" on public.payment_submissions
  for select to authenticated
