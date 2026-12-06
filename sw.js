@@ -1,4 +1,4 @@
-const CACHE_NAME = "rasa-melk-shell-v10";
+const CACHE_NAME = "rasa-melk-shell-v11";
 const APP_SHELL = [
   "./",
   "./manifest.webmanifest",
@@ -34,7 +34,7 @@ self.addEventListener("fetch", (event) => {
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request).then((response) => {
-        if (response && response.ok) {
+        if (response && response.ok && (url.pathname.endsWith("/") || url.pathname.endsWith("/index.html"))) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put("./", copy));
         }
