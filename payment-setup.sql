@@ -38,6 +38,19 @@ create table if not exists public.payment_submissions (
  status text not null default 'pending' check (status in ('pending','approved','rejected')),
  created_at timestamptz not null default now()
 );
+do $fk$
+begin
+  if not exists (
+    select 1 from pg_constraint
+    where conname='payment_submissions_property_id_fkey'
+      and conrelid='public.payment_submissions'::regclass
+  ) then
+    alter table public.payment_submissions
+      add constraint payment_submissions_property_id_fkey
+      foreign key (property_id) references public.properties(id) on delete cascade;
+  end if;
+end;
+$fk$;
 create index if not exists payment_submissions_status_created_idx on public.payment_submissions(status,created_at desc);
 create unique index if not exists one_pending_payment_per_property on public.payment_submissions(property_id) where status='pending';
 alter table public.payment_submissions enable row level security;
