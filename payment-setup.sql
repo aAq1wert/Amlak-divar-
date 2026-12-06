@@ -61,7 +61,7 @@ returns boolean language sql stable security definer set search_path=public as $
  select exists(select 1 from public.properties where id=p_property_id and approval_status='pending');
 $$;
 revoke all on function public.is_pending_property(bigint) from public;
-grant execute on function public.is_pending_property(uuid) to anon,authenticated;
+grant execute on function public.is_pending_property(bigint) to anon,authenticated;
 drop policy if exists "public can submit payment receipts" on public.payment_submissions;
 create policy "public can submit payment receipts" on public.payment_submissions
  for insert to anon, authenticated
