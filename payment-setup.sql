@@ -1,4 +1,33 @@
 -- راه‌اندازی پرداخت کارت‌به‌کارت رَسا ملک
+-- اگر جدول از اجرای قبلی با property_id از نوع uuid باقی مانده باشد،
+-- فقط وقتی خالی است نوع ستون را به bigint تبدیل می‌کنیم.
+do $migration$
+declare
+  v_type text;
+  v_rows bigint;
+begin
+  if to_regclass('public.payment_submissions') is not null then
+    select data_type into v_type
+    from information_schema.columns
+    where table_schema='public'
+      and table_name='payment_submissions'
+      and column_name='property_id';
+
+    if v_type = 'uuid' then
+      execute 'select count(*) from public.payment_submissions' into v_rows;
+      if v_rows > 0 then
+        raise exception 'جدول payment_submissions دارای رکورد قدیمی است؛ قبل از تبدیل باید رکوردها بررسی شوند.';
+      end if;
+      alter table public.payment_submissions
+        drop constraint if exists payment_submissions_property_id_fkey;
+      alter table public.payment_submissions
+        alter column property_id type bigint
+        using property_id::text::bigint;
+    end if;
+  end if;
+end;
+$migration$;
+
 -- این فایل را یک بار در Supabase > SQL Editor اجرا کنید.
 create table if not exists public.payment_submissions (
  id uuid primary key default gen_random_uuid(),
