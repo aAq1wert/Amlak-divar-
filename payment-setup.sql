@@ -38,7 +38,8 @@ begin
   values (
     p_title, p_type, p_property_type, p_city, p_area, p_area_size, p_rooms,
     p_price, p_deposit, p_rent, p_phone, p_description,
-    coalesce(p_image_urls, '[]'), 'pending'
+    coalesce(p_image_urls, '[]'),
+    case when p_type = 'خرید' then 'approved' else 'pending' end
   )
   returning id into v_id;
 
