@@ -206,6 +206,33 @@ hr{border-color:var(--demo-line)!important}
 .viewer-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2}
 @media(max-width:600px){.detail-track img{height:48vh;min-height:230px}.detail-content{padding:16px 13px 28px}.detail-price-grid,.detail-spec-grid{grid-template-columns:1fr}.detail-topbar{padding:10px 12px}}
 .photo-selection{display:flex;flex-wrap:wrap;gap:9px;margin-top:9px;padding:10px;border:1px dashed var(--demo-line);border-radius:12px;background:var(--demo-soft);min-height:44px}.photo-selection-hint{font-size:12px;color:var(--demo-muted);align-self:center}.photo-thumb{position:relative;width:76px;height:76px;border-radius:10px;overflow:hidden;border:1px solid var(--demo-line);background:#111}.photo-thumb img{width:100%;height:100%;object-fit:cover;display:block}.photo-thumb button{position:absolute;top:3px;left:3px;width:23px;height:23px;border:0;border-radius:50%;background:#a83232;color:#fff;font-weight:900;line-height:1;cursor:pointer}.photo-selection-count{width:100%;font-size:12px;color:var(--demo-accent2);font-weight:700}
+
+/* طراحی نهایی گردونه و جدول جوایز */
+.rasa-wheel-stage{display:flex;flex-direction:column;align-items:center;position:relative;padding-top:22px}
+.rasa-wheel-wrap{padding:10px 0 20px}
+.rasa-pointer{position:relative;z-index:8;margin:0 0 -18px;width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-top:32px solid #fff0b5;filter:drop-shadow(0 3px 4px #000b)}
+#rasa-wheel{position:relative;isolation:isolate;width:min(78vw,390px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:10px solid #f4d58d;outline:2px solid #8e6828;outline-offset:4px;box-shadow:0 0 0 8px #d6a94324,0 0 36px #e4b84b66,0 18px 38px #000d,inset 0 0 0 3px #fff6;transition:transform 5.3s cubic-bezier(.10,.78,.12,1);will-change:transform;background:#282116}
+#rasa-wheel:before{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid #fff9;box-shadow:inset 0 0 24px #000a;pointer-events:none;z-index:2}
+#rasa-wheel:after{content:"رَسا";position:absolute;z-index:4;inset:39%;display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 35% 25%,#4b3b20,#111214 72%);border:4px solid #ffe6a0;outline:3px solid #8e6828;box-shadow:0 0 0 6px #171719,0 0 25px #f4d58d99,0 5px 13px #000d;color:#ffe8aa;font-size:clamp(17px,5vw,24px);font-weight:900;text-shadow:0 2px 8px #d6a94399}
+.rasa-wheel-label{position:absolute;z-index:3;width:29%;max-height:42px;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;text-align:center;padding:3px 5px;border-radius:9px;background:#120f0bd9;border:1px solid #ffe4a04d;color:#fff8e7;font-size:clamp(9px,2.4vw,12px);line-height:1.35;font-weight:900;text-shadow:0 1px 3px #000;white-space:normal;overflow:hidden;overflow-wrap:anywhere;pointer-events:none}
+.rasa-prize-board{margin:0 auto 17px;width:min(100%,560px);padding:14px;border:1px solid #a9853d;border-radius:17px;background:linear-gradient(145deg,#282116,#141416);box-shadow:inset 0 1px 0 #fff2,0 10px 25px #0006}
+.rasa-prize-board-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#ffe5a0}
+.rasa-prize-board-head strong{display:block;font-size:15px;font-weight:900}
+.rasa-prize-board-head small{display:block;color:#cbbd9e;font-size:11px;margin-top:2px}
+.rasa-prize-live{font-size:10px;color:#bce9c7;background:#173322;border:1px solid #356e49;border-radius:30px;padding:4px 9px;white-space:nowrap}
+.rasa-prize-table-wrap{overflow-x:auto;border:1px solid #594625;border-radius:11px}
+.rasa-prize-table{width:100%;border-collapse:collapse;font-size:12px;text-align:right}
+.rasa-prize-table th{background:#3a2c17;color:#ffe5a0;font-weight:900;padding:9px 10px;white-space:nowrap}
+.rasa-prize-table td{padding:9px 10px;color:#f5eddb;border-top:1px solid #554323}
+.rasa-prize-table tbody tr:nth-child(even){background:#ffffff08}
+.rasa-prize-table tbody tr:hover{background:#d6a94312}
+.rasa-prize-table .rasa-prize-name{font-weight:800;color:#ffe6a0}
+.rasa-prize-table .rasa-prize-percent{font-weight:900;color:#c5edce;white-space:nowrap}
+.rasa-prize-table .rasa-prize-stock{color:#d7c8a9;white-space:nowrap}
+.rasa-prize-empty{text-align:center!important;color:#d4c6a9!important;padding:16px!important}
+@media(max-width:520px){#rasa-wheel{width:min(78vw,350px);border-width:8px}.rasa-prize-board{padding:10px}.rasa-prize-table{font-size:11px}.rasa-prize-table th,.rasa-prize-table td{padding:8px 7px}.rasa-wheel-label{width:30%;font-size:9px}}
+@media(prefers-reduced-motion:reduce){#rasa-wheel{transition:none!important}}
+
 </style><style id="rasa-form-key-text-colors">
 /* محدوده اثر فقط چهار کلید فرم؛ رنگ عنوان‌ها با اسکریپت کنترل می‌شود */
 #submit .category-grid.form-choice > a.category-link{
@@ -425,7 +452,11 @@ hr{border-color:var(--demo-line)!important}
  <div class="rasa-modal-card">
   <div class="rasa-modal-head"><h2>گردونه شانس رَسا ملک</h2><button class="rasa-modal-close" type="button" data-rasa-close="wheel" aria-label="بستن">×</button></div>
   <p class="rasa-muted">هر حساب کاربری، هفته‌ای یک بار فرصت چرخاندن دارد. نتیجه توسط سرور ثبت می‌شود.</p>
-  <div class="rasa-wheel-wrap"><div style="display:flex;flex-direction:column;align-items:center"><div class="rasa-pointer"></div><div id="rasa-wheel"></div></div></div>
+  <div class="rasa-wheel-wrap"><div class="rasa-wheel-stage"><div class="rasa-pointer" aria-hidden="true"></div><div id="rasa-wheel" aria-label="گردونه جوایز رسا ملک"></div></div></div>
+  <div class="rasa-prize-board" aria-live="polite">
+   <div class="rasa-prize-board-head"><div><strong>جدول جوایز مسابقه</strong><small>جوایز فعال این دوره</small></div><span class="rasa-prize-live">● جوایز زنده</span></div>
+   <div class="rasa-prize-table-wrap"><table class="rasa-prize-table"><thead><tr><th>جایزه</th><th>شانس</th><th>موجودی</th></tr></thead><tbody id="rasa-wheel-prize-rows"><tr><td colspan="3">در حال دریافت جوایز…</td></tr></tbody></table></div>
+  </div>
   <button class="rasa-btn" id="rasa-spin-button" type="button">شروع شانس من</button>
   <div class="rasa-msg" id="rasa-wheel-result" role="status" aria-live="polite"></div>
   <div class="rasa-win-pop" id="rasa-win-pop" hidden role="dialog" aria-modal="true" aria-labelledby="rasa-win-title">
@@ -815,13 +846,35 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
  $('rasa-load-history').onclick=loadMemberHistory;
 
  async function loadWheel(){
-  const {data,error}=await client.from('rasa_wheel_prizes').select('id,title,description,probability_weight').eq('active',true).order('id');
+  const {data,error}=await client.from('rasa_wheel_prizes').select('id,title,description,probability_weight,stock').eq('active',true).order('id');
   if(error){msg('rasa-wheel-result','خطا در دریافت جوایز. ابتدا فایل SQL گردونه را در Supabase اجرا کنید. '+error.message);return false}
-  prizes=data||[];if(!prizes.length){msg('rasa-wheel-result','هنوز جایزه‌ای توسط مدیریت فعال نشده است.');return false}
-  const total=prizes.reduce((a,p)=>a+p.probability_weight,0);let cursor=0;const stops=[];
-  prizes.forEach(p=>{const span=p.probability_weight/total*360;stops.push({p,start:cursor,end:cursor+span,mid:cursor+span/2});cursor+=span});
-  $('rasa-wheel').style.background='conic-gradient('+stops.map((x,i)=>(i%2?'#9a742d':'#3b3324')+' '+x.start+'deg '+x.end+'deg').join(',')+')';
-  $('rasa-wheel').innerHTML=stops.map(x=>'<span class="rasa-wheel-label" style="transform:rotate('+(x.mid-90)+'deg) translateY(-'+Math.min(145,window.innerWidth*.34)+'px) rotate(90deg)">'+safe(x.p.title)+'</span>').join('');
+  prizes=(data||[]).filter(p=>Number(p.probability_weight)>0);
+  const rows=$('rasa-wheel-prize-rows');
+  if(!prizes.length){
+   if(rows)rows.innerHTML='<tr><td colspan="3" class="rasa-prize-empty">در حال حاضر جایزه فعالی وجود ندارد.</td></tr>';
+   msg('rasa-wheel-result','هنوز جایزه‌ای توسط مدیریت فعال نشده است.');return false;
+  }
+  const total=prizes.reduce((a,p)=>a+Number(p.probability_weight),0);
+  if(!Number.isFinite(total)||total<=0){msg('rasa-wheel-result','تنظیم احتمال جوایز معتبر نیست.');return false}
+  const palette=['#173f45','#9a742d','#3e315d','#a34f36','#23604b','#6d4b27','#28527a','#76502c','#7a354d','#49602b'];
+  let cursor=0;const stops=[];
+  prizes.forEach((p,i)=>{
+   const span=Number(p.probability_weight)/total*360;
+   stops.push({p,start:cursor,end:cursor+span,mid:cursor+span/2,color:palette[i%palette.length]});
+   cursor+=span;
+  });
+  const wheel=$('rasa-wheel');
+  wheel.style.background='conic-gradient('+stops.map(x=>x.color+' '+x.start+'deg '+x.end+'deg').join(',')+')';
+  wheel.innerHTML=stops.map(x=>{
+   const rad=(x.mid-90)*Math.PI/180, radius=34;
+   const left=50+Math.cos(rad)*radius,top=50+Math.sin(rad)*radius;
+   return '<span class="rasa-wheel-label" style="left:'+left.toFixed(3)+'%;top:'+top.toFixed(3)+'%">'+safe(x.p.title)+'</span>';
+  }).join('');
+  if(rows)rows.innerHTML=prizes.map(p=>{
+   const chance=(Number(p.probability_weight)/total*100);
+   const stock=p.stock===null||p.stock===undefined?'نامحدود':Number(p.stock).toLocaleString('fa-IR')+' عدد';
+   return '<tr><td class="rasa-prize-name">'+safe(p.title)+'</td><td class="rasa-prize-percent">'+chance.toLocaleString('fa-IR',{maximumFractionDigits:1})+'٪</td><td class="rasa-prize-stock">'+stock+'</td></tr>';
+  }).join('');
   return true;
  }
  $('rasa-open-wheel').onclick=async()=>{
@@ -838,9 +891,12 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
    const {data,error}=await client.rpc('rasa_spin_wheel');if(error)throw error;
    if(data?.already_spun){spinCompleted=true;msg('rasa-wheel-result','شما این هفته گردونه را چرخانده‌اید. جایزه ثبت‌شده: '+data.prize_title);return}
    if(!data?.ok)throw new Error('نتیجه معتبر از سرور دریافت نشد.');
-   const target=prizes.findIndex(p=>p.title===data.prize_title);const total=prizes.reduce((a,p)=>a+p.probability_weight,0);
-   let before=0;for(let i=0;i<Math.max(0,target);i++)before+=prizes[i].probability_weight;
-   const span=prizes[target]?.probability_weight||1;const mid=(before+span/2)/total*360;
+   const target=prizes.findIndex(p=>p.title===data.prize_title);
+   if(target<0)throw new Error('جایزه اعلام‌شده در فهرست همین دوره پیدا نشد؛ برای جلوگیری از نمایش نتیجه اشتباه، چرخش متوقف شد.');
+   const total=prizes.reduce((a,p)=>a+Number(p.probability_weight),0);
+   let before=0;for(let i=0;i<target;i++)before+=Number(prizes[i].probability_weight);
+   const span=Number(prizes[target].probability_weight);
+   const mid=(before+span/2)/total*360;
    const wheel=$('rasa-wheel');wheel.style.transform='rotate(0deg)';void wheel.offsetWidth;wheel.style.transform='rotate('+(360*6+(360-mid))+'deg)';
    await new Promise(resolve=>setTimeout(resolve,5300));
    spinCompleted=true;
