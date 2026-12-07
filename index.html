@@ -959,7 +959,9 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
  });
  client.auth.onAuthStateChange((event,session)=>{
   if(event==='PASSWORD_RECOVERY'){
-   $('rasa-auth-forms').hidden=false;$('rasa-signup-form').hidden=true;$('rasa-login-form').hidden=true;$('rasa-recovery-request-form').hidden=true;$('rasa-new-password-form').hidden=false;
+   $('rasa-member-modal').hidden=false;
+   $('rasa-auth-forms').hidden=false;
+   $('rasa-signup-form').hidden=true;$('rasa-login-form').hidden=true;$('rasa-recovery-request-form').hidden=true;$('rasa-new-password-form').hidden=false;
    msg('rasa-member-msg','لینک بازیابی تأیید شد. رمز جدید را وارد کنید.');
   }
  });
