@@ -797,7 +797,7 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
  $('rasa-open-wheel').onclick=async()=>{
   if(!member){msg('rasa-member-msg','ابتدا وارد حساب شوید.');return}
   show('rasa-wheel-modal');msg('rasa-wheel-result','');$('rasa-spin-button').disabled=true;
-  const ok=await loadWheel();if(ok){const {data,error}=await client.from('rasa_wheel_spins').select('id').eq('user_id',member.id).gte('week_start',new Date().toISOString().slice(0,10)).limit(1);/* authoritative weekly validation is always server-side */
+  const ok=await loadWheel();if(ok){/* محدودیت هفتگی فقط در تابع امن دیتابیس بررسی می‌شود. */
    $('rasa-spin-button').disabled=false;
   }
  };
