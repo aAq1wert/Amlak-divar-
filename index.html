@@ -206,7 +206,36 @@ hr{border-color:var(--demo-line)!important}
 .viewer-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2}
 @media(max-width:600px){.detail-track img{height:48vh;min-height:230px}.detail-content{padding:16px 13px 28px}.detail-price-grid,.detail-spec-grid{grid-template-columns:1fr}.detail-topbar{padding:10px 12px}}
 .photo-selection{display:flex;flex-wrap:wrap;gap:9px;margin-top:9px;padding:10px;border:1px dashed var(--demo-line);border-radius:12px;background:var(--demo-soft);min-height:44px}.photo-selection-hint{font-size:12px;color:var(--demo-muted);align-self:center}.photo-thumb{position:relative;width:76px;height:76px;border-radius:10px;overflow:hidden;border:1px solid var(--demo-line);background:#111}.photo-thumb img{width:100%;height:100%;object-fit:cover;display:block}.photo-thumb button{position:absolute;top:3px;left:3px;width:23px;height:23px;border:0;border-radius:50%;background:#a83232;color:#fff;font-weight:900;line-height:1;cursor:pointer}.photo-selection-count{width:100%;font-size:12px;color:var(--demo-accent2);font-weight:700}
-</style></head>
+</style><style id="rasa-form-key-text-colors">
+.form-choice .category-link{
+  background:#000!important;
+  background-color:#000!important;
+  color:#fff!important;
+  border:1px solid #222!important;
+}
+.form-choice .category-link strong,
+.form-choice .category-link span{
+  animation:rasaKeyTextRainbow 10s steps(10,end) infinite!important;
+  color:#fff!important;
+}
+@keyframes rasaKeyTextRainbow{
+  0%,9.99%{color:#ff3b30!important}
+  10%,19.99%{color:#ff9500!important}
+  20%,29.99%{color:#ffd60a!important}
+  30%,39.99%{color:#a8e000!important}
+  40%,49.99%{color:#34c759!important}
+  50%,59.99%{color:#00c7be!important}
+  60%,69.99%{color:#32ade6!important}
+  70%,79.99%{color:#0a84ff!important}
+  80%,89.99%{color:#bf5af2!important}
+  90%,100%{color:#ff2d9a!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .form-choice .category-link strong,
+  .form-choice .category-link span{animation:none!important;color:#fff!important}
+}
+</style>
+</head>
 <body>
 <header><div class="wrap"><div class="top"><div class="brand"><div class="logo">ر</div><div><span class="brand-name">رَسا ملک</span><div class="tag">بلوار فلسطین · همراه مطمئن معاملات ملکی</div><div class="visit-counter">بازدید سایت: <span id="visitCount">۲۴۴۰</span></div><div class="site-clock" aria-label="ساعت و تاریخ ایران"><span class="clock-time" id="tehranClock">۰۰:۰۰:۰۰</span><span class="clock-date" id="tehranDate">در حال دریافت تاریخ…</span></div></div></div><nav class="nav"><button class="btn light small" id="installAppBtn" type="button">⬇ نصب اپلیکیشن رَسا ملک</button><a class="support-link" href="https://wa.me/989922440413?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%BE%D8%B4%D8%AA%DB%8C%D8%A8%D8%A7%D9%86%DB%8C%20%D8%B1%D8%B3%D8%A7%20%D9%85%D9%84%DA%A9%20%D9%BE%DB%8C%D8%A7%D9%85%20%D8%AF%D8%A7%D8%B1%D9%85." target="_blank" rel="noopener noreferrer" aria-label="Rasa Malak Support - ارتباط با پشتیبانی رسا ملک">🟢 Rasa Malak Support</a><a href="#rentals">آگهی‌های اجاره</a><a href="#buy-requests">تقاضای خرید</a><a href="#sales">آگهی‌های فروش</a><a href="#submit">ثبت آگهی</a><a href="#admin">مدیریت</a></nav></div><div class="hero"><h1>ملک مناسب خودت را با رَسا ملک پیدا کن</h1><p>آگهی‌های خرید، فروش، رهن و اجاره را ببین یا ملک خودت را برای بررسی ثبت کن.</p><a class="cta" href="#ads">مشاهده آگهی‌ها</a></div></div></header>
 <div class="rasa-demo-ticker" aria-label="تبلیغات متحرک رَسا ملک">
