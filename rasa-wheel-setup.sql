@@ -216,6 +216,8 @@ where not exists (select 1 from public.rasa_wheel_prizes p where p.title = v.tit
 
 commit;
 
--- IMPORTANT: Supabase Dashboard > Authentication > Providers > Phone:
--- Enable Phone provider, disable "Confirm phone" for password sign-up without SMS.
--- The phone number is NOT verified in this no-SMS mode. Never describe it as verified.
+-- AUTH CONFIGURATION (password-only mobile login, no SMS):
+-- Authentication > Sign In / Providers: keep Email provider enabled and disable Confirm email.
+-- Keep Phone provider disabled; no Twilio credentials or SMS provider are required.
+-- The website maps each mobile number to an internal synthetic email address for Supabase Auth.
+-- The synthetic email is not a real mailbox. Mobile ownership is NOT verified in this mode.
