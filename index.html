@@ -207,6 +207,7 @@ hr{border-color:var(--demo-line)!important}
 @media(max-width:600px){.detail-track img{height:48vh;min-height:230px}.detail-content{padding:16px 13px 28px}.detail-price-grid,.detail-spec-grid{grid-template-columns:1fr}.detail-topbar{padding:10px 12px}}
 .photo-selection{display:flex;flex-wrap:wrap;gap:9px;margin-top:9px;padding:10px;border:1px dashed var(--demo-line);border-radius:12px;background:var(--demo-soft);min-height:44px}.photo-selection-hint{font-size:12px;color:var(--demo-muted);align-self:center}.photo-thumb{position:relative;width:76px;height:76px;border-radius:10px;overflow:hidden;border:1px solid var(--demo-line);background:#111}.photo-thumb img{width:100%;height:100%;object-fit:cover;display:block}.photo-thumb button{position:absolute;top:3px;left:3px;width:23px;height:23px;border:0;border-radius:50%;background:#a83232;color:#fff;font-weight:900;line-height:1;cursor:pointer}.photo-selection-count{width:100%;font-size:12px;color:var(--demo-accent2);font-weight:700}
 </style><style id="rasa-form-key-text-colors">
+/* فقط چهار گزینه داخل فرم ثبت درخواست/آگهی هدف قرار می‌گیرند */
 .form-choice .category-link{
   background:#000!important;
   background-color:#000!important;
@@ -214,27 +215,39 @@ hr{border-color:var(--demo-line)!important}
   border:1px solid #222!important;
 }
 .form-choice .category-link strong{
+  color:#ff1744!important;
+  font-weight:900!important;
   animation:rasaKeyTextRainbow 10s steps(1,end) infinite!important;
+  -webkit-animation:rasaKeyTextRainbow 10s steps(1,end) infinite!important;
 }
 .form-choice .category-link span{
   color:#fff!important;
   animation:none!important;
+  -webkit-animation:none!important;
 }
 @keyframes rasaKeyTextRainbow{
-  0%,9.99%{color:#ff3b30}
-  10%,19.99%{color:#ff9500}
-  20%,29.99%{color:#ffd60a}
-  30%,39.99%{color:#a8e000}
-  40%,49.99%{color:#34c759}
-  50%,59.99%{color:#00c7be}
-  60%,69.99%{color:#32ade6}
-  70%,79.99%{color:#0a84ff}
-  80%,89.99%{color:#bf5af2}
-  90%,100%{color:#ff2d9a}
+  0%,9.99%{color:#ff1744}
+  10%,19.99%{color:#ff6d00}
+  20%,29.99%{color:#ffd600}
+  30%,39.99%{color:#76ff03}
+  40%,49.99%{color:#00e676}
+  50%,59.99%{color:#00e5ff}
+  60%,69.99%{color:#2979ff}
+  70%,79.99%{color:#651fff}
+  80%,89.99%{color:#d500f9}
+  90%,100%{color:#ff2d95}
 }
-@media(prefers-reduced-motion:reduce){
-  .form-choice .category-link strong,
-  .form-choice .category-link span{animation:none!important;color:#fff!important}
+@-webkit-keyframes rasaKeyTextRainbow{
+  0%,9.99%{color:#ff1744}
+  10%,19.99%{color:#ff6d00}
+  20%,29.99%{color:#ffd600}
+  30%,39.99%{color:#76ff03}
+  40%,49.99%{color:#00e676}
+  50%,59.99%{color:#00e5ff}
+  60%,69.99%{color:#2979ff}
+  70%,79.99%{color:#651fff}
+  80%,89.99%{color:#d500f9}
+  90%,100%{color:#ff2d95}
 }
 </style>
 </head>
