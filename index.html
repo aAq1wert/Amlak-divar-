@@ -240,6 +240,31 @@ hr{border-color:var(--demo-line)!important}
   document.addEventListener('DOMContentLoaded',paintFourTitles,{once:true});
 })();
 </script>
+
+<style id="rasa-property-list-layout">
+/* فقط چیدمان کارت‌های آگهی؛ رنگ‌ها و پوسته فعلی بدون تغییر */
+.cards{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+.card{display:flex;flex-direction:row-reverse;align-items:stretch;min-width:0}
+.card .gallery{position:relative;flex:0 0 clamp(155px,30%,270px);width:clamp(155px,30%,270px);min-width:0;min-height:180px;align-self:stretch}
+.card .gallery img{width:100%;height:100%;min-height:180px;object-fit:cover;flex:0 0 100%}
+.card .gallery .noimg{height:100%;min-height:180px}
+.card .body{flex:1;min-width:0;padding:13px 15px}
+.card .body h3{font-size:clamp(15px,2vw,19px);line-height:1.65;margin-bottom:7px;overflow-wrap:anywhere}
+.card .ad-photo-count{position:absolute;top:9px;left:9px;z-index:2;padding:3px 9px;border-radius:8px;background:#171717c9;color:#fff;font-size:12px;font-weight:800;line-height:1.7;white-space:nowrap}
+@media(max-width:520px){
+ .cards{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ .card{flex-direction:row-reverse}
+ .card .gallery{flex-basis:37%;width:37%;min-height:164px}
+ .card .gallery img,.card .gallery .noimg{min-height:164px}
+ .card .body{padding:10px 11px}
+ .card .body h3{font-size:14px;line-height:1.65}
+ .card .chip{font-size:10px;padding:2px 7px}
+ .card .ad-location,.card .ad-specs span{font-size:11px}
+ .card .price{font-size:13px;padding:6px 8px;margin-top:7px}
+ .card .actions{gap:6px;flex-wrap:wrap;margin-top:9px}
+ .card .actions .btn{font-size:11px;padding:7px 9px}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap"><div class="top"><div class="brand"><div class="logo">ر</div><div><span class="brand-name">رَسا ملک</span><div class="tag">بلوار فلسطین · همراه مطمئن معاملات ملکی</div><div class="visit-counter">بازدید سایت: <span id="visitCount">۲۴۴۰</span></div><div class="site-clock" aria-label="ساعت و تاریخ ایران"><span class="clock-time" id="tehranClock">۰۰:۰۰:۰۰</span><span class="clock-date" id="tehranDate">در حال دریافت تاریخ…</span></div></div></div><nav class="nav"><button class="btn light small" id="installAppBtn" type="button">⬇ نصب اپلیکیشن رَسا ملک</button><a class="support-link" href="https://wa.me/989922440413?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%BE%D8%B4%D8%AA%DB%8C%D8%A8%D8%A7%D9%86%DB%8C%20%D8%B1%D8%B3%D8%A7%20%D9%85%D9%84%DA%A9%20%D9%BE%DB%8C%D8%A7%D9%85%20%D8%AF%D8%A7%D8%B1%D9%85." target="_blank" rel="noopener noreferrer" aria-label="Rasa Malak Support - ارتباط با پشتیبانی رسا ملک">🟢 Rasa Malak Support</a><a href="#rentals">آگهی‌های اجاره</a><a href="#buy-requests">تقاضای خرید</a><a href="#sales">آگهی‌های فروش</a><a href="#submit">ثبت آگهی</a><a href="#admin">مدیریت</a></nav></div><div class="hero"><h1>ملک مناسب خودت را با رَسا ملک پیدا کن</h1><p>آگهی‌های خرید، فروش، رهن و اجاره را ببین یا ملک خودت را برای بررسی ثبت کن.</p><a class="cta" href="#ads">مشاهده آگهی‌ها</a></div></div></header>
@@ -377,7 +402,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const money=n=>n?Number(n).toLocaleString('fa-IR')+' تومان':'';
 const imagesOf=a=>{let v=a.image_urls??[];if(typeof v==='string'){try{v=JSON.parse(v)}catch{v=v?[v]:[]}}return Array.isArray(v)?v.filter(x=>typeof x==='string'&&/^https?:\/\//i.test(x)).slice(0,20):[]};
 function showConfig(){if(!db){$('loadMsg').textContent='اتصال هنوز کامل نشده است: کلید عمومی پروژه wbuj را در متغیر SUPABASE_KEY داخل index.html قرار دهید.';document.querySelectorAll('.listing-form .msg').forEach(x=>x.textContent='برای فعال شدن ثبت درخواست، اتصال سایت را بررسی کنید.')}}
-function cardHTML(a){const pics=imagesOf(a),loc=[a.city,a.area].filter(Boolean).join('، '),priceLabel=a.type==='خرید'?'بودجه پیشنهادی':(a.type==='فروش'?'قیمت فروش':'قیمت');const cover=pics.length?'<img loading="lazy" src="'+esc(pics[0])+'" alt="'+esc(a.title||'تصویر ملک')+'">':'<div class="noimg">🏡 تصویر ملک ثبت نشده</div>';const amount=a.price?priceLabel+': '+money(a.price):a.deposit?'رهن: '+money(a.deposit):a.rent?'اجاره: '+money(a.rent):'جهت اطلاع تماس بگیرید';const compareButton='<button type="button" class="btn light small" data-compare-id="'+esc(a.id)+'">'+(compareIds.has(String(a.id))?'حذف از مقایسه':'مقایسه ملک')+'</button>';return '<article class="card"><div class="gallery">'+cover+'</div><div class="body"><h3>'+esc(a.title||'آگهی ملک')+'</h3><span class="chip">'+esc(a.type||'ملک')+'</span>'+(a.property_type?'<span class="chip">'+esc(a.property_type)+'</span>':'')+(loc?'<div class="ad-location">📍 '+esc(loc)+'</div>':'')+'<div class="ad-specs">'+(a.area_size?'<span>'+esc(a.area_size)+' متر</span>':'')+(a.rooms?'<span>'+esc(a.rooms)+' خواب</span>':'')+'</div><div class="price">'+esc(amount)+'</div><div class="actions"><button type="button" class="btn" data-open-property="'+esc(a.id)+'">مشاهده جزئیات</button>'+compareButton+'</div></div></article>'}
+function cardHTML(a){const pics=imagesOf(a),loc=[a.city,a.area].filter(Boolean).join('، '),priceLabel=a.type==='خرید'?'بودجه پیشنهادی':(a.type==='فروش'?'قیمت فروش':'قیمت');const cover=pics.length?'<img loading="lazy" src="'+esc(pics[0])+'" alt="'+esc(a.title||'تصویر ملک')+'">':'<div class="noimg">🏡 تصویر ملک ثبت نشده</div>';const amount=a.price?priceLabel+': '+money(a.price):a.deposit?'رهن: '+money(a.deposit):a.rent?'اجاره: '+money(a.rent):'جهت اطلاع تماس بگیرید';const compareButton='<button type="button" class="btn light small" data-compare-id="'+esc(a.id)+'">'+(compareIds.has(String(a.id))?'حذف از مقایسه':'مقایسه ملک')+'</button>';return '<article class="card"><div class="gallery">'+cover+(pics.length?'<span class="ad-photo-count">📷 '+pics.length.toLocaleString('fa-IR')+'</span>':'')+'</div><div class="body"><h3>'+esc(a.title||'آگهی ملک')+'</h3><span class="chip">'+esc(a.type||'ملک')+'</span>'+(a.property_type?'<span class="chip">'+esc(a.property_type)+'</span>':'')+(loc?'<div class="ad-location">📍 '+esc(loc)+'</div>':'')+'<div class="ad-specs">'+(a.area_size?'<span>'+esc(a.area_size)+' متر</span>':'')+(a.rooms?'<span>'+esc(a.rooms)+' خواب</span>':'')+'</div><div class="price">'+esc(amount)+'</div><div class="actions"><button type="button" class="btn" data-open-property="'+esc(a.id)+'">مشاهده جزئیات</button>'+compareButton+'</div></div></article>'}
 let activeProperty=null,detailGalleryIndex=0,viewerIndex=0;
 function detailGalleryMove(step){const pics=imagesOf(activeProperty||{});if(!pics.length)return;detailGalleryIndex=(detailGalleryIndex+step+pics.length)%pics.length;const track=$('detailTrack');if(track)track.scrollTo({left:track.clientWidth*detailGalleryIndex,behavior:'smooth'});updateDetailGallery()}
 function updateDetailGallery(){const pics=imagesOf(activeProperty||{}),count=$('detailGalleryCount');if(count)count.textContent=(detailGalleryIndex+1).toLocaleString('fa-IR')+' از '+pics.length.toLocaleString('fa-IR');const prev=$('detailGalleryPrev'),next=$('detailGalleryNext');if(prev)prev.hidden=pics.length<2;if(next)next.hidden=pics.length<2}
