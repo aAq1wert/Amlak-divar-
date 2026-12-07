@@ -1,5 +1,9 @@
 -- راه‌اندازی پرداخت کارت‌به‌کارت رَسا ملک
--- نسخه هماهنگ با جدول properties فعلی: id از نوع bigint و image_urls از نوع text
+-- نسخه هماهنگ با آگهی‌های متصل به حساب کاربر
+
+alter table public.properties add column if not exists owner_id uuid references auth.users(id) on delete set null;
+alter table public.properties add column if not exists reposted_at timestamptz;
+alter table public.properties add column if not exists display_order_at timestamptz generated always as (coalesce(reposted_at,created_at)) stored;
 
 -- 1) تابع ثبت آگهی متصل به حساب کاربر
 create or replace function public.create_property_pending(
