@@ -501,9 +501,20 @@ hr{border-color:var(--demo-line)!important}
     <button class="rasa-btn" type="submit">ساخت حساب رایگان</button>
    </form>
    <form id="rasa-login-form" hidden>
-    <label for="rasa-login-mobile">شماره موبایل</label><input id="rasa-login-mobile" required inputmode="tel" pattern="09[0-9]{9}" maxlength="11" autocomplete="username" placeholder="09123456789">
+    <label for="rasa-login-mobile">شماره موبایل یا ایمیل</label><input id="rasa-login-mobile" required autocomplete="username" placeholder="شماره موبایل یا ایمیل حساب">
     <label for="rasa-login-password">رمز عبور</label><input id="rasa-login-password" required type="password" autocomplete="current-password">
     <button class="rasa-btn" type="submit">ورود به حساب</button>
+    <button class="rasa-btn secondary" id="rasa-forgot-password" type="button">فراموشی رمز عبور</button>
+   </form>
+   <form id="rasa-recovery-request-form" hidden>
+    <label for="rasa-recovery-email">ایمیل ثبت‌شده در حساب</label><input id="rasa-recovery-email" type="email" required autocomplete="email" placeholder="name@example.com">
+    <button class="rasa-btn" type="submit">ارسال لینک بازیابی</button>
+    <button class="rasa-btn secondary" id="rasa-recovery-back" type="button">بازگشت به ورود</button>
+   </form>
+   <form id="rasa-new-password-form" hidden>
+    <label for="rasa-new-password">رمز عبور جدید (حداقل ۸ کاراکتر)</label><input id="rasa-new-password" type="password" required minlength="8" autocomplete="new-password">
+    <label for="rasa-new-password-confirm">تکرار رمز عبور جدید</label><input id="rasa-new-password-confirm" type="password" required minlength="8" autocomplete="new-password">
+    <button class="rasa-btn" type="submit">ثبت رمز جدید</button>
    </form>
    <p class="rasa-muted">ثبت‌نام و ورود بدون پیامک انجام می‌شود. در این روش مالکیت شماره موبایل تأیید نمی‌شود؛ شماره را با دقت وارد کنید.</p>
   </div>
@@ -874,6 +885,7 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
  const safe = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function authMode(mode){
   $('rasa-signup-form').hidden=mode!=='signup';$('rasa-login-form').hidden=mode!=='login';
+  $('rasa-recovery-request-form').hidden=true;$('rasa-new-password-form').hidden=true;
   $('rasa-show-signup').classList.toggle('secondary',mode!=='signup');
   $('rasa-show-login').classList.toggle('secondary',mode!=='login');msg('rasa-member-msg','');
  }
@@ -920,11 +932,35 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
   finally{if(btn)btn.disabled=false}
  });
  $('rasa-login-form').addEventListener('submit',async e=>{
-  e.preventDefault();const mobile=normalizeMobile($('rasa-login-mobile').value),password=$('rasa-login-password').value;
-  if(!mobile){msg('rasa-member-msg','شماره موبایل معتبر وارد کنید.');return}
+  e.preventDefault();const raw=$('rasa-login-mobile').value.trim(),mobile=normalizeMobile(raw),email=raw.includes('@')?raw.toLowerCase():mobile?authEmail(mobile):null,password=$('rasa-login-password').value;
+  if(!email){msg('rasa-member-msg','شماره موبایل یا ایمیل معتبر وارد کنید.');return}
   const btn=e.submitter;if(btn)btn.disabled=true;msg('rasa-member-msg','در حال ورود…');
-  try{const {error}=await client.auth.signInWithPassword({email:authEmail(mobile),password});if(error)throw error;await loadProfile();msg('rasa-member-msg','با موفقیت وارد شدید.')}
+  try{const {error}=await client.auth.signInWithPassword({email,password});if(error)throw error;await loadProfile();msg('rasa-member-msg','با موفقیت وارد شدید.')}
   catch(err){msg('rasa-member-msg','ورود انجام نشد: '+err.message)}
+  finally{if(btn)btn.disabled=false}
+ });
+ $('rasa-forgot-password').onclick=()=>{$('rasa-login-form').hidden=true;$('rasa-recovery-request-form').hidden=false;msg('rasa-member-msg','ایمیل واقعیِ متصل به حساب را وارد کنید.');};
+ $('rasa-recovery-back').onclick=()=>{authMode('login');};
+ $('rasa-recovery-request-form').addEventListener('submit',async e=>{
+  e.preventDefault();const email=$('rasa-recovery-email').value.trim().toLowerCase(),btn=e.submitter;if(btn)btn.disabled=true;
+  msg('rasa-member-msg','در حال ارسال لینک بازیابی…');
+  try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:'https://aaq1wert.github.io/Amlak-divar-/'});if(error)throw error;msg('rasa-member-msg','اگر این ایمیل به حساب متصل باشد، لینک بازیابی ارسال می‌شود. صندوق ورودی و پوشه هرزنامه را بررسی کنید.')}
+  catch(err){msg('rasa-member-msg','ارسال لینک انجام نشد: '+err.message)}
+  finally{if(btn)btn.disabled=false}
+ });
+ client.auth.onAuthStateChange((event,session)=>{
+  if(event==='PASSWORD_RECOVERY'){
+   $('rasa-auth-forms').hidden=false;$('rasa-signup-form').hidden=true;$('rasa-login-form').hidden=true;$('rasa-recovery-request-form').hidden=true;$('rasa-new-password-form').hidden=false;
+   msg('rasa-member-msg','لینک بازیابی تأیید شد. رمز جدید را وارد کنید.');
+  }
+ });
+ $('rasa-new-password-form').addEventListener('submit',async e=>{
+  e.preventDefault();const p=$('rasa-new-password').value,c=$('rasa-new-password-confirm').value,btn=e.submitter;
+  if(p.length<8){msg('rasa-member-msg','رمز عبور باید حداقل ۸ کاراکتر باشد.');return}
+  if(p!==c){msg('rasa-member-msg','تکرار رمز عبور با رمز جدید یکسان نیست.');return}
+  if(btn)btn.disabled=true;msg('rasa-member-msg','در حال ثبت رمز جدید…');
+  try{const {error}=await client.auth.updateUser({password:p});if(error)throw error;$('rasa-new-password-form').hidden=true;msg('rasa-member-msg','رمز عبور با موفقیت تغییر کرد. اکنون می‌توانید با ایمیل و رمز جدید وارد شوید.');await client.auth.signOut();}
+  catch(err){msg('rasa-member-msg','تغییر رمز انجام نشد: '+err.message)}
   finally{if(btn)btn.disabled=false}
  });
  $('rasa-member-logout').onclick=async()=>{await client.auth.signOut();member=null;profile=null;show('rasa-auth-forms');hide('rasa-member-dashboard');authMode('login');msg('rasa-member-msg','از حساب خارج شدید.')};
