@@ -8,8 +8,9 @@ alter table public.properties
 
 create index if not exists properties_owner_rental_idx
   on public.properties(owner_id, approval_status, type);
+alter table public.properties add column if not exists display_order_at timestamptz generated always as (coalesce(reposted_at, created_at)) stored;
 create index if not exists properties_repost_order_idx
-  on public.properties(reposted_at desc nulls last, created_at desc);
+  on public.properties(display_order_at desc);
 
 revoke insert on public.properties from anon, authenticated;
 grant select on public.properties to anon, authenticated;
