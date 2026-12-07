@@ -707,7 +707,7 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
   if(/^9\d{9}$/.test(s)) s='0'+s;
   return /^09\d{9}$/.test(s)?s:null;
  };
- const authPhone = mobile => '+98'+mobile.slice(1);
+ const authEmail = mobile => mobile+'@rasa-member.invalid';
  const msg = (id,text) => {const e=$(id);if(e)e.textContent=text||''};
  const show = id => {$(id).hidden=false};
  const hide = id => {$(id).hidden=true};
@@ -751,10 +751,10 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
   if(password.length<8){msg('rasa-member-msg','رمز عبور باید حداقل ۸ کاراکتر باشد.');return}
   const btn=e.submitter; if(btn)btn.disabled=true;msg('rasa-member-msg','در حال ساخت حساب…');
   try{
-   const {data,error}=await client.auth.signUp({phone:authPhone(mobile),password,options:{data:{full_name:fullName}}});
+   const {data,error}=await client.auth.signUp({email:authEmail(mobile),password,options:{data:{full_name:fullName,mobile}}});
    if(error)throw error;
    if(!data.user)throw new Error('حساب ایجاد نشد؛ دوباره تلاش کنید.');
-   if(!data.session){msg('rasa-member-msg','حساب ایجاد شد، اما ورود خودکار انجام نشد. در تنظیمات Supabase باید تأیید شماره تلفن (Confirm phone) خاموش باشد؛ در غیر این صورت سامانه کد پیامک می‌خواهد.');return}
+   if(!data.session){msg('rasa-member-msg','حساب ایجاد شد، اما ورود خودکار انجام نشد. در Supabase گزینه Confirm email باید خاموش باشد؛ سپس با همان شماره و رمز وارد شوید.');return}
    await saveProfile(data.user,fullName,mobile);await loadProfile();msg('rasa-member-msg','حساب شما با موفقیت ساخته شد. خوش آمدید!');
   }catch(err){msg('rasa-member-msg','ثبت‌نام انجام نشد: '+err.message)}
   finally{if(btn)btn.disabled=false}
@@ -763,7 +763,7 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
   e.preventDefault();const mobile=normalizeMobile($('rasa-login-mobile').value),password=$('rasa-login-password').value;
   if(!mobile){msg('rasa-member-msg','شماره موبایل معتبر وارد کنید.');return}
   const btn=e.submitter;if(btn)btn.disabled=true;msg('rasa-member-msg','در حال ورود…');
-  try{const {error}=await client.auth.signInWithPassword({phone:authPhone(mobile),password});if(error)throw error;await loadProfile();msg('rasa-member-msg','با موفقیت وارد شدید.')}
+  try{const {error}=await client.auth.signInWithPassword({email:authEmail(mobile),password});if(error)throw error;await loadProfile();msg('rasa-member-msg','با موفقیت وارد شدید.')}
   catch(err){msg('rasa-member-msg','ورود انجام نشد: '+err.message)}
   finally{if(btn)btn.disabled=false}
  });
