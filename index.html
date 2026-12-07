@@ -702,10 +702,10 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
  const client = window.supabase.createClient('https://wbujwfjryikfvojlcuvz.supabase.co','sb_publishable_IpAHSbNGBvWqalQ66HBRiw_-4IxRkds');
  let member=null, profile=null, prizes=[], spinning=false, adminPrizesLoaded=false;
  const normalizeMobile = raw => {
-  let s=String(raw||'').replace(/[\\s\\-()]/g,'');
-  if(/^\\+?98/.test(s)) s='0'+s.replace(/^\\+?98/,'');
-  if(/^9\\d{9}$/.test(s)) s='0'+s;
-  return /^09\\d{9}$/.test(s)?s:null;
+  let s=String(raw||'').replace(/[\s\-()]/g,'');
+  if(/^\+?98/.test(s)) s='0'+s.replace(/^\+?98/,'');
+  if(/^9\d{9}$/.test(s)) s='0'+s;
+  return /^09\d{9}$/.test(s)?s:null;
  };
  const authPhone = mobile => '+98'+mobile.slice(1);
  const msg = (id,text) => {const e=$(id);if(e)e.textContent=text||''};
