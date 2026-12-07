@@ -265,6 +265,37 @@ hr{border-color:var(--demo-line)!important}
  .card .actions .btn{font-size:11px;padding:7px 9px}
 }
 </style>
+
+<style id="rasa-wheel-styles">
+#rasa-member-fab{position:fixed;z-index:9998;left:16px;bottom:18px;border:1px solid #d6b45e;background:#171719;color:#f5d894;border-radius:999px;padding:12px 17px;font-weight:800;box-shadow:0 8px 28px #0005;cursor:pointer}
+#rasa-member-fab span{margin-right:5px}
+.rasa-modal{position:fixed;inset:0;z-index:9999;background:#000a;display:flex;align-items:center;justify-content:center;padding:14px}
+.rasa-modal[hidden]{display:none!important}
+.rasa-modal-card{width:min(560px,100%);max-height:92vh;overflow:auto;background:#171719;color:#f7f3e8;border:1px solid #8e7134;border-radius:20px;padding:20px;box-shadow:0 18px 60px #0008}
+.rasa-modal-card h2,.rasa-modal-card h3{color:#e6c574;margin:0 0 12px}
+.rasa-modal-card p{color:#d1c9b8}
+.rasa-modal-card label{display:block;color:#e8dfcd;font-size:13px;margin:10px 0 5px}
+.rasa-modal-card input,.rasa-modal-card textarea,.rasa-modal-card select{width:100%;box-sizing:border-box;background:#242426;color:#fff;border:1px solid #65552f;border-radius:10px;padding:11px;font:inherit}
+.rasa-modal-card button{cursor:pointer}
+.rasa-modal-card .rasa-btn{border:1px solid #b08a3c;border-radius:10px;padding:10px 15px;background:#c49b43;color:#171719;font-weight:800}
+.rasa-modal-card .rasa-btn.secondary{background:#252528;color:#f5d894}
+.rasa-modal-card .rasa-btn:disabled{opacity:.55;cursor:not-allowed}
+.rasa-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.rasa-modal-close{background:transparent;color:#fff;border:0;font-size:24px;padding:3px 8px}
+.rasa-tabs{display:flex;gap:8px;margin:12px 0}
+.rasa-tabs button{flex:1}
+.rasa-msg{font-size:13px;line-height:1.9;margin-top:10px;color:#f5d894;white-space:pre-wrap}
+.rasa-wheel-wrap{display:flex;justify-content:center;align-items:center;padding:14px 0 20px}
+#rasa-wheel{width:min(78vw,340px);aspect-ratio:1;border-radius:50%;border:8px solid #d6b45e;position:relative;box-shadow:0 8px 24px #0008;transition:transform 5s cubic-bezier(.12,.72,.12,1);background:conic-gradient(#2c2922 0deg 45deg,#a17a2f 45deg 90deg,#40351f 90deg 135deg,#d0a64b 135deg 180deg,#2c2922 180deg 225deg,#a17a2f 225deg 270deg,#40351f 270deg 315deg,#d0a64b 315deg 360deg)}
+#rasa-wheel:after{content:"رَسا";position:absolute;inset:39%;border-radius:50%;background:#171719;border:3px solid #e6c574;display:flex;align-items:center;justify-content:center;color:#f5d894;font-weight:900}
+.rasa-wheel-label{position:absolute;left:50%;top:50%;width:44%;text-align:center;transform-origin:0 0;font-size:clamp(9px,2.4vw,12px);font-weight:800;color:#fff;text-shadow:0 1px 3px #000;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rasa-pointer{width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:25px solid #f5d894;position:relative;z-index:2;margin-bottom:-20px}
+.rasa-wallet-item,.rasa-admin-prize{border:1px solid #5b4b2c;border-radius:12px;padding:11px;margin:8px 0;background:#222}
+.rasa-admin-prize{display:grid;grid-template-columns:1fr 100px 100px auto;gap:8px;align-items:center}
+.rasa-admin-prize input{min-width:0}
+.rasa-muted{font-size:12px;color:#b9b1a2!important;line-height:1.8}
+@media(max-width:520px){#rasa-member-fab{left:10px;bottom:12px;padding:10px 13px;font-size:13px}.rasa-modal-card{padding:15px}.rasa-admin-prize{grid-template-columns:1fr 1fr}.rasa-admin-prize .wide{grid-column:1/-1}}
+</style>
 </head>
 <body>
 <header><div class="wrap"><div class="top"><div class="brand"><div class="logo">ر</div><div><span class="brand-name">رَسا ملک</span><div class="tag">بلوار فلسطین · همراه مطمئن معاملات ملکی</div><div class="visit-counter">بازدید سایت: <span id="visitCount">۲۴۴۰</span></div><div class="site-clock" aria-label="ساعت و تاریخ ایران"><span class="clock-time" id="tehranClock">۰۰:۰۰:۰۰</span><span class="clock-date" id="tehranDate">در حال دریافت تاریخ…</span></div></div></div><nav class="nav"><button class="btn light small" id="installAppBtn" type="button">⬇ نصب اپلیکیشن رَسا ملک</button><a class="support-link" href="https://wa.me/989922440413?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%BE%D8%B4%D8%AA%DB%8C%D8%A8%D8%A7%D9%86%DB%8C%20%D8%B1%D8%B3%D8%A7%20%D9%85%D9%84%DA%A9%20%D9%BE%DB%8C%D8%A7%D9%85%20%D8%AF%D8%A7%D8%B1%D9%85." target="_blank" rel="noopener noreferrer" aria-label="Rasa Malak Support - ارتباط با پشتیبانی رسا ملک">🟢 Rasa Malak Support</a><a href="#rentals">آگهی‌های اجاره</a><a href="#buy-requests">تقاضای خرید</a><a href="#sales">آگهی‌های فروش</a><a href="#submit">ثبت آگهی</a><a href="#admin">مدیریت</a></nav></div><div class="hero"><h1>ملک مناسب خودت را با رَسا ملک پیدا کن</h1><p>آگهی‌های خرید، فروش، رهن و اجاره را ببین یا ملک خودت را برای بررسی ثبت کن.</p><a class="cta" href="#ads">مشاهده آگهی‌ها</a></div></div></header>
@@ -334,6 +365,44 @@ hr{border-color:var(--demo-line)!important}
  <button type="button" class="gallery-arrow gallery-next viewer-arrow" id="viewerNext" aria-label="عکس بعدی">❯</button>
  <div id="viewerCount" class="viewer-count"></div>
 </div>
+
+<button id="rasa-member-fab" type="button" aria-haspopup="dialog">🎁 <span>حساب کاربری و گردونه</span></button>
+<section class="rasa-modal" id="rasa-member-modal" hidden aria-modal="true" role="dialog" aria-label="حساب کاربری رسا ملک">
+ <div class="rasa-modal-card">
+  <div class="rasa-modal-head"><h2>حساب کاربری رَسا ملک</h2><button class="rasa-modal-close" type="button" data-rasa-close="member" aria-label="بستن">×</button></div>
+  <div id="rasa-auth-forms">
+   <div class="rasa-tabs"><button class="rasa-btn" id="rasa-show-login" type="button">ورود</button><button class="rasa-btn secondary" id="rasa-show-signup" type="button">ثبت‌نام</button></div>
+   <form id="rasa-signup-form">
+    <label for="rasa-fullname">نام و نام خانوادگی</label><input id="rasa-fullname" required minlength="2" maxlength="100" autocomplete="name" placeholder="نام شما">
+    <label for="rasa-signup-mobile">شماره موبایل</label><input id="rasa-signup-mobile" required inputmode="tel" autocomplete="tel" pattern="09[0-9]{9}" maxlength="11" placeholder="09123456789">
+    <label for="rasa-signup-password">رمز عبور (حداقل ۸ کاراکتر)</label><input id="rasa-signup-password" required type="password" minlength="8" autocomplete="new-password">
+    <button class="rasa-btn" type="submit">ساخت حساب رایگان</button>
+   </form>
+   <form id="rasa-login-form" hidden>
+    <label for="rasa-login-mobile">شماره موبایل</label><input id="rasa-login-mobile" required inputmode="tel" pattern="09[0-9]{9}" maxlength="11" autocomplete="username" placeholder="09123456789">
+    <label for="rasa-login-password">رمز عبور</label><input id="rasa-login-password" required type="password" autocomplete="current-password">
+    <button class="rasa-btn" type="submit">ورود به حساب</button>
+   </form>
+   <p class="rasa-muted">ثبت‌نام و ورود بدون پیامک انجام می‌شود. در این روش مالکیت شماره موبایل تأیید نمی‌شود؛ شماره را با دقت وارد کنید.</p>
+  </div>
+  <div id="rasa-member-dashboard" hidden>
+   <p id="rasa-member-welcome"></p>
+   <div class="rasa-tabs"><button class="rasa-btn" id="rasa-open-wheel" type="button">چرخاندن گردونه</button><button class="rasa-btn secondary" id="rasa-load-wallet" type="button">کیف پول من</button></div>
+   <div id="rasa-member-info"></div><div id="rasa-wallet-list"></div>
+   <button class="rasa-btn secondary" id="rasa-member-logout" type="button">خروج از حساب</button>
+  </div>
+  <div class="rasa-msg" id="rasa-member-msg" role="status" aria-live="polite"></div>
+ </div>
+</section>
+<section class="rasa-modal" id="rasa-wheel-modal" hidden aria-modal="true" role="dialog" aria-label="گردونه شانس رسا ملک">
+ <div class="rasa-modal-card">
+  <div class="rasa-modal-head"><h2>گردونه شانس رَسا ملک</h2><button class="rasa-modal-close" type="button" data-rasa-close="wheel" aria-label="بستن">×</button></div>
+  <p class="rasa-muted">هر حساب کاربری، هفته‌ای یک بار فرصت چرخاندن دارد. نتیجه توسط سرور ثبت می‌شود.</p>
+  <div class="rasa-wheel-wrap"><div style="display:flex;flex-direction:column;align-items:center"><div class="rasa-pointer"></div><div id="rasa-wheel"></div></div></div>
+  <button class="rasa-btn" id="rasa-spin-button" type="button">شروع شانس من</button>
+  <div class="rasa-msg" id="rasa-wheel-result" role="status" aria-live="polite"></div>
+ </div>
+</section>
 <footer>© رَسا ملک · بلوار فلسطین · تماس: <a href="tel:09922440413">09922440413</a> · <a href="https://wa.me/989922440413">واتساپ</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -486,7 +555,7 @@ $('managePropertiesList').addEventListener('click',async e=>{
  $('adminMsg').textContent='آگهی شماره '+id+' حذف شد.';
  await loadManageProperties();await loadPending();await loadAds();
 });
-async function checkAdmin(){if(!db)return;const {data:{session}}=await db.auth.getSession();adminUser=session?.user||null;if(!adminUser){$('adminArea').hidden=true;$('logoutBtn').hidden=true;return}const {data,error}=await db.from('admin_users').select('user_id').eq('user_id',adminUser.id).maybeSingle();if(error||!data){$('adminMsg').textContent='این حساب در فهرست مدیران مجاز نیست.';await db.auth.signOut();adminUser=null;return}$('adminMsg').textContent='ورود مدیر با موفقیت انجام شد.';$('logoutBtn').hidden=false;$('adminArea').hidden=false;await loadPending();await loadManageProperties();await loadRentalRequests()}
+async function checkAdmin(){if(!db)return;const {data:{session}}=await db.auth.getSession();adminUser=session?.user||null;if(!adminUser){$('adminArea').hidden=true;$('logoutBtn').hidden=true;return}const {data,error}=await db.from('admin_users').select('user_id').eq('user_id',adminUser.id).maybeSingle();if(error||!data){$('adminMsg').textContent='این حساب دسترسی مدیریت ندارد؛ ورود کاربر عادی برقرار می‌ماند.';adminUser=null;$('adminArea').hidden=true;$('logoutBtn').hidden=true;return}$('adminMsg').textContent='ورود مدیر با موفقیت انجام شد.';$('logoutBtn').hidden=false;$('adminArea').hidden=false;await loadPending();await loadManageProperties();await loadRentalRequests()}
 
 async function loadRentalRequests(){
  const root=$('rentalRequestsList');if(!root)return;
@@ -625,4 +694,149 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
 })();
 </script>
 
+
+<script id="rasa-wheel-module">
+(function(){
+ const $ = id => document.getElementById(id);
+ if(!window.supabase || !window.supabase.createClient) return;
+ const client = window.supabase.createClient('https://wbujwfjryikfvojlcuvz.supabase.co','sb_publishable_IpAHSbNGBvWqalQ66HBRiw_-4IxRkds');
+ let member=null, profile=null, prizes=[], spinning=false, adminPrizesLoaded=false;
+ const normalizeMobile = raw => {
+  let s=String(raw||'').replace(/[\\s\\-()]/g,'');
+  if(/^\\+?98/.test(s)) s='0'+s.replace(/^\\+?98/,'');
+  if(/^9\\d{9}$/.test(s)) s='0'+s;
+  return /^09\\d{9}$/.test(s)?s:null;
+ };
+ const authPhone = mobile => '+98'+mobile.slice(1);
+ const msg = (id,text) => {const e=$(id);if(e)e.textContent=text||''};
+ const show = id => {$(id).hidden=false};
+ const hide = id => {$(id).hidden=true};
+ const safe = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function authMode(mode){
+  $('rasa-signup-form').hidden=mode!=='signup';$('rasa-login-form').hidden=mode!=='login';
+  $('rasa-show-signup').classList.toggle('secondary',mode!=='signup');
+  $('rasa-show-login').classList.toggle('secondary',mode!=='login');msg('rasa-member-msg','');
+ }
+ async function loadProfile(){
+  const {data:{session}}=await client.auth.getSession();member=session?.user||null;
+  if(!member){profile=null;show('rasa-auth-forms');hide('rasa-member-dashboard');return}
+  const {data,error}=await client.from('rasa_member_profiles').select('full_name,mobile').eq('user_id',member.id).maybeSingle();
+  if(error){msg('rasa-member-msg','پروفایل دریافت نشد. ابتدا فایل rasa-wheel-setup.sql را در Supabase اجرا کنید. '+error.message);return}
+  profile=data;
+  if(!profile){msg('rasa-member-msg','حساب وارد شده پروفایل ندارد. با پشتیبانی رسا ملک تماس بگیرید.');show('rasa-auth-forms');hide('rasa-member-dashboard');return}
+  hide('rasa-auth-forms');show('rasa-member-dashboard');
+  $('rasa-member-welcome').textContent='سلام '+profile.full_name+' عزیز؛ به حساب رسا ملک خوش آمدید.';
+  $('rasa-member-info').innerHTML='<p class="rasa-muted">شماره ثبت‌شده: '+safe(profile.mobile)+' (تأییدنشده)</p>';
+  await checkWeeklyStatus();
+ }
+ async function checkWeeklyStatus(){
+  if(!member)return;
+  const {data,error}=await client.from('rasa_wheel_spins').select('prize_title,created_at').eq('user_id',member.id).order('created_at',{ascending:false}).limit(1);
+  if(error){msg('rasa-member-msg','خطا در بررسی سابقه گردونه: '+error.message);return}
+  const last=data?.[0];
+  if(last){const d=new Date(last.created_at);msg('rasa-member-msg','آخرین جایزه ثبت‌شده: '+last.prize_title+' · '+d.toLocaleDateString('fa-IR')+'؛ مجوز چرخش مجدد توسط سرور کنترل می‌شود.')}
+  else msg('rasa-member-msg','هنوز از گردونه استفاده نکرده‌اید. شانس این هفته در انتظار شماست.');
+ }
+ async function saveProfile(user,fullName,mobile){
+  const {error}=await client.from('rasa_member_profiles').insert({user_id:user.id,full_name:fullName,mobile});
+  if(error) throw error;
+ }
+ $('rasa-member-fab').addEventListener('click',async()=>{show('rasa-member-modal');msg('rasa-member-msg','');await loadProfile()});
+ document.querySelectorAll('[data-rasa-close]').forEach(b=>b.addEventListener('click',()=>hide(b.dataset.rasaClose==='wheel'?'rasa-wheel-modal':'rasa-member-modal')));
+ ['rasa-member-modal','rasa-wheel-modal'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target===$(id))hide(id)}));
+ $('rasa-show-login').onclick=()=>authMode('login');$('rasa-show-signup').onclick=()=>authMode('signup');
+ $('rasa-signup-form').addEventListener('submit',async e=>{
+  e.preventDefault();const fullName=$('rasa-fullname').value.trim(),mobile=normalizeMobile($('rasa-signup-mobile').value),password=$('rasa-signup-password').value;
+  if(!mobile){msg('rasa-member-msg','شماره موبایل باید به شکل 09123456789 باشد.');return}
+  if(password.length<8){msg('rasa-member-msg','رمز عبور باید حداقل ۸ کاراکتر باشد.');return}
+  const btn=e.submitter; if(btn)btn.disabled=true;msg('rasa-member-msg','در حال ساخت حساب…');
+  try{
+   const {data,error}=await client.auth.signUp({phone:authPhone(mobile),password,options:{data:{full_name:fullName}}});
+   if(error)throw error;
+   if(!data.user)throw new Error('حساب ایجاد نشد؛ دوباره تلاش کنید.');
+   if(!data.session){msg('rasa-member-msg','حساب ایجاد شد، اما ورود خودکار انجام نشد. در تنظیمات Supabase باید تأیید شماره تلفن (Confirm phone) خاموش باشد؛ در غیر این صورت سامانه کد پیامک می‌خواهد.');return}
+   await saveProfile(data.user,fullName,mobile);await loadProfile();msg('rasa-member-msg','حساب شما با موفقیت ساخته شد. خوش آمدید!');
+  }catch(err){msg('rasa-member-msg','ثبت‌نام انجام نشد: '+err.message)}
+  finally{if(btn)btn.disabled=false}
+ });
+ $('rasa-login-form').addEventListener('submit',async e=>{
+  e.preventDefault();const mobile=normalizeMobile($('rasa-login-mobile').value),password=$('rasa-login-password').value;
+  if(!mobile){msg('rasa-member-msg','شماره موبایل معتبر وارد کنید.');return}
+  const btn=e.submitter;if(btn)btn.disabled=true;msg('rasa-member-msg','در حال ورود…');
+  try{const {error}=await client.auth.signInWithPassword({phone:authPhone(mobile),password});if(error)throw error;await loadProfile();msg('rasa-member-msg','با موفقیت وارد شدید.')}
+  catch(err){msg('rasa-member-msg','ورود انجام نشد: '+err.message)}
+  finally{if(btn)btn.disabled=false}
+ });
+ $('rasa-member-logout').onclick=async()=>{await client.auth.signOut();member=null;profile=null;show('rasa-auth-forms');hide('rasa-member-dashboard');authMode('login');msg('rasa-member-msg','از حساب خارج شدید.')};
+ async function loadWallet(){
+  if(!member)return;const root=$('rasa-wallet-list');root.innerHTML='<p class="rasa-muted">در حال دریافت کیف پول…</p>';
+  const {data,error}=await client.from('rasa_member_wallet').select('id,title,description,reward_type,reward_value,status,created_at,expires_at').eq('user_id',member.id).order('created_at',{ascending:false}).limit(100);
+  if(error){root.textContent='خطا در دریافت جوایز: '+error.message;return}
+  root.innerHTML='<h3>کیف پول جوایز</h3>'+(data?.length?data.map(x=>'<div class="rasa-wallet-item"><b>'+safe(x.title)+'</b><p>'+safe(x.description)+'</p><small>وضعیت: '+({available:'قابل استفاده',used:'استفاده شده',expired:'منقضی',cancelled:'لغو شده'}[x.status]||x.status)+' · '+new Date(x.created_at).toLocaleDateString('fa-IR')+'</small></div>').join(''):'<p class="rasa-muted">هنوز جایزه‌ای دریافت نکرده‌اید.</p>');
+ }
+ $('rasa-load-wallet').onclick=loadWallet;
+ async function loadWheel(){
+  const {data,error}=await client.from('rasa_wheel_prizes').select('id,title,description,probability_weight').eq('active',true).order('id');
+  if(error){msg('rasa-wheel-result','خطا در دریافت جوایز. ابتدا فایل SQL گردونه را در Supabase اجرا کنید. '+error.message);return false}
+  prizes=data||[];if(!prizes.length){msg('rasa-wheel-result','هنوز جایزه‌ای توسط مدیریت فعال نشده است.');return false}
+  const total=prizes.reduce((a,p)=>a+p.probability_weight,0);let cursor=0;const stops=[];
+  prizes.forEach(p=>{const span=p.probability_weight/total*360;stops.push({p,start:cursor,end:cursor+span,mid:cursor+span/2});cursor+=span});
+  $('rasa-wheel').style.background='conic-gradient('+stops.map((x,i)=>(i%2?'#9a742d':'#3b3324')+' '+x.start+'deg '+x.end+'deg').join(',')+')';
+  $('rasa-wheel').innerHTML=stops.map(x=>'<span class="rasa-wheel-label" style="transform:rotate('+(x.mid-90)+'deg) translateY(-'+Math.min(145,window.innerWidth*.34)+'px) rotate(90deg)">'+safe(x.p.title)+'</span>').join('');
+  return true;
+ }
+ $('rasa-open-wheel').onclick=async()=>{
+  if(!member){msg('rasa-member-msg','ابتدا وارد حساب شوید.');return}
+  show('rasa-wheel-modal');msg('rasa-wheel-result','');$('rasa-spin-button').disabled=true;
+  const ok=await loadWheel();if(ok){const {data,error}=await client.from('rasa_wheel_spins').select('id').eq('user_id',member.id).gte('week_start',new Date().toISOString().slice(0,10)).limit(1);/* authoritative weekly validation is always server-side */
+   $('rasa-spin-button').disabled=false;
+  }
+ };
+ $('rasa-spin-button').onclick=async()=>{
+  if(!member||spinning)return;spinning=true;$('rasa-spin-button').disabled=true;msg('rasa-wheel-result','در حال ثبت شانس شما…');
+  try{
+   const ok=await loadWheel();if(!ok)throw new Error('جوایز فعال در دسترس نیستند.');
+   const {data,error}=await client.rpc('rasa_spin_wheel');if(error)throw error;
+   if(data?.already_spun){msg('rasa-wheel-result','شما این هفته گردونه را چرخانده‌اید. جایزه ثبت‌شده: '+data.prize_title);return}
+   if(!data?.ok)throw new Error('نتیجه معتبر از سرور دریافت نشد.');
+   const target=prizes.findIndex(p=>p.title===data.prize_title);const total=prizes.reduce((a,p)=>a+p.probability_weight,0);
+   let before=0;for(let i=0;i<Math.max(0,target);i++)before+=prizes[i].probability_weight;
+   const span=prizes[target]?.probability_weight||1;const mid=(before+span/2)/total*360;
+   const wheel=$('rasa-wheel');wheel.style.transform='rotate(0deg)';void wheel.offsetWidth;wheel.style.transform='rotate('+(360*6+(360-mid))+'deg)';
+   await new Promise(resolve=>setTimeout(resolve,5100));
+   msg('rasa-wheel-result','🎉 تبریک! جایزه شما: '+data.prize_title+(data.description?' — '+data.description:'')+'\nجایزه در کیف پول شما ثبت شد.');
+   await loadWallet();await checkWeeklyStatus();
+  }catch(err){msg('rasa-wheel-result',err.message||'چرخش انجام نشد.')}
+  finally{spinning=false;$('rasa-spin-button').disabled=false}
+ };
+ // Admin prize controls are added only after the existing admin role check succeeds.
+ const adminArea=$('adminArea');
+ if(adminArea){
+  const panel=document.createElement('section');panel.id='rasa-wheel-admin';panel.innerHTML='<hr><h3>مدیریت گردونه شانس رسا ملک</h3><p class="rasa-muted">جوایز را تعریف و موجودی و احتمال را تنظیم کنید. جایزه‌ها پس از فعال‌سازی برای کاربران نمایش داده می‌شوند.</p><form id="rasa-prize-form" class="filters"><div class="field"><label>عنوان جایزه</label><input name="title" required maxlength="120"></div><div class="field"><label>توضیحات</label><input name="description" maxlength="500"></div><div class="field"><label>نوع جایزه</label><select name="reward_type"><option value="service">خدمات</option><option value="discount">تخفیف درصدی</option><option value="credit">اعتبار تومانی</option></select></div><div class="field"><label>مقدار جایزه</label><input name="reward_value" type="number" min="0" step="1" value="0"></div><div class="field"><label>وزن احتمال (بیشتر = شانس بیشتر)</label><input name="probability_weight" type="number" min="1" max="100000" value="10" required></div><div class="field"><label>موجودی (خالی = نامحدود)</label><input name="stock" type="number" min="0" placeholder="مثلاً ۲۰"></div></div><div class="actions"><button class="btn blue" type="submit">افزودن جایزه</button></div><div class="msg" id="rasa-admin-prize-msg"></div></form><div id="rasa-admin-prize-list"></div>';
+  adminArea.appendChild(panel);
+  async function adminLoadPrizes(){
+   const root=$('rasa-admin-prize-list');const {data,error}=await client.from('rasa_wheel_prizes').select('*').order('id');
+   if(error){root.textContent='خطا در دریافت جوایز: '+error.message;return}
+   root.innerHTML=(data||[]).map(p=>'<div class="rasa-admin-prize" data-prize="'+p.id+'"><input class="wide" data-field="title" value="'+safe(p.title)+'" aria-label="عنوان جایزه"><input data-field="probability_weight" type="number" min="1" max="100000" value="'+p.probability_weight+'" aria-label="وزن احتمال"><input data-field="stock" type="number" min="0" value="'+(p.stock??'')+'" placeholder="نامحدود" aria-label="موجودی"><label><input data-field="active" type="checkbox" '+(p.active?'checked':'')+'> فعال</label><button class="btn light small" data-save-prize type="button">ذخیره</button></div>').join('')||'<p class="rasa-muted">هنوز جایزه‌ای تعریف نشده است.</p>';
+  }
+  $('rasa-prize-form').addEventListener('submit',async e=>{
+   e.preventDefault();const form=e.currentTarget,fd=new FormData(form),stock=fd.get('stock');
+   const row={title:String(fd.get('title')).trim(),description:String(fd.get('description')||''),reward_type:fd.get('reward_type'),reward_value:Number(fd.get('reward_value')||0),probability_weight:Number(fd.get('probability_weight')),stock:stock===''?null:Number(stock),active:false};
+   const {error}=await client.from('rasa_wheel_prizes').insert(row);if(error){msg('rasa-admin-prize-msg','ثبت جایزه ناموفق: '+error.message);return}
+   form.reset();msg('rasa-admin-prize-msg','جایزه اضافه شد؛ برای نمایش به کاربران آن را فعال کنید.');await adminLoadPrizes();
+  });
+  $('rasa-admin-prize-list').addEventListener('click',async e=>{
+   const b=e.target.closest('[data-save-prize]');if(!b)return;const row=b.closest('[data-prize]'),id=Number(row.dataset.prize),get=k=>row.querySelector('[data-field="'+k+'"]');
+   const stock=get('stock').value;const patch={title:get('title').value.trim(),probability_weight:Number(get('probability_weight').value),stock:stock===''?null:Number(stock),active:get('active').checked,updated_at:new Date().toISOString()};
+   b.disabled=true;const {error}=await client.from('rasa_wheel_prizes').update(patch).eq('id',id);
+   if(error)msg('rasa-admin-prize-msg','ذخیره نشد: '+error.message);else msg('rasa-admin-prize-msg','تنظیمات جایزه ذخیره شد.');
+   b.disabled=false;
+  });
+  const originalCheckAdmin=window.checkAdmin;
+  // Existing admin flow invokes this function internally; load prize panel on login via auth state below.
+  client.auth.onAuthStateChange((event,session)=>{if(session?.user)setTimeout(async()=>{const {data}=await client.from('admin_users').select('user_id').eq('user_id',session.user.id).maybeSingle();if(data)adminLoadPrizes()},0)});
+ }
+ client.auth.onAuthStateChange((event,session)=>{if(!session){member=null;profile=null;hide('rasa-member-dashboard');show('rasa-auth-forms')}});
+})();
+</script>
 </body></html>
