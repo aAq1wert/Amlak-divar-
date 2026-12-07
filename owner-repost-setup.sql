@@ -89,7 +89,7 @@ drop function if exists public.admin_delete_property(bigint);
 drop function if exists public.admin_delete_property(text);
 create or replace function public.admin_delete_property(p_property_id text)
 returns boolean language plpgsql security definer set search_path = public
-as $
+as $$
 declare v_status text;
 begin
   if auth.uid() is null or not exists(select 1 from public.admin_users where user_id=auth.uid()) then
