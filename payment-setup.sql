@@ -9,7 +9,7 @@ create or replace function public.create_property_pending(
 )
 returns text language plpgsql security definer set search_path = public
 as $$
-declare v_id bigint;
+declare v_id text;
 begin
   if auth.uid() is null then raise exception 'برای ثبت آگهی ابتدا وارد حساب کاربری شوید'; end if;
   if nullif(trim(coalesce(p_title,'')), '') is null
@@ -24,7 +24,7 @@ begin
     p_title,p_type,p_property_type,p_city,p_area,p_area_size,p_rooms,p_price,
     p_deposit,p_rent,p_phone,p_description,coalesce(p_image_urls,'[]'),
     case when p_type='خرید' then 'approved' else 'pending' end,auth.uid(),null
-  ) returning id into v_id;
+  ) returning id::text into v_id;
   return v_id::text;
 end;
 $$;
