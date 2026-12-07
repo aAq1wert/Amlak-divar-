@@ -129,36 +129,6 @@ hr{border:0;border-top:1px solid #554323}
 .compare-table tbody th{color:#f0d9a7;white-space:nowrap}
 .compare-table tbody td{color:#f7f1e4}
 
-/* پیش‌نمایش: تغییر کامل پوسته سایت در ۱۰ رنگ */
-:root{--demo-bg:#e8eee8;--demo-panel:#fff;--demo-card:#fff;--demo-header:#1c5145;--demo-accent:#237b68;--demo-accent2:#155647;--demo-soft:#dceee6;--demo-text:#20352e;--demo-muted:#63766d;--demo-line:#cbdcd2;--demo-input:#fff;--demo-footer:#dce8e1;--demo-shadow:0 12px 30px #152b2018}
-html,body{background:var(--demo-bg)!important;color:var(--demo-text)!important;transition:background-color .45s,color .45s}
-body{background-image:none!important}
-header{background:linear-gradient(120deg,var(--demo-header),var(--demo-accent) 60%,var(--demo-accent2))!important;border-color:var(--demo-accent)!important}
-header:before{background:radial-gradient(ellipse at 82% 18%,#ffffff24,transparent 38%)!important}
-.panel,.card,.category-link,.empty,.adminrow{background:var(--demo-card)!important;color:var(--demo-text)!important;border-color:var(--demo-line)!important;box-shadow:var(--demo-shadow)!important}
-.panel h2,.section-title,.category-section h2,.adminrow h3,.listing-form h3{color:var(--demo-accent2)!important}
-.body h3{color:var(--demo-accent2)!important}
-.muted,.meta,.desc,.ad-location{color:var(--demo-muted)!important}
-.field label{color:var(--demo-text)!important}
-.field input,.field select,.field textarea{background:var(--demo-input)!important;color:var(--demo-text)!important;border-color:var(--demo-line)!important;box-shadow:none!important}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--demo-accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--demo-accent) 18%,transparent)!important}
-.btn,.btn.blue,.hero .cta,.ad-call,#installAppBtn{background:var(--demo-accent)!important;color:#fff!important;border-color:var(--demo-accent)!important;box-shadow:0 4px 12px #0002!important}
-.btn.light{background:var(--demo-soft)!important;color:var(--demo-accent2)!important;border-color:var(--demo-line)!important}
-.btn.red{background:#a83d42!important;color:#fff!important}
-.chip,.price,.note,.ad-specs span,.noimg,.listing-form{background:var(--demo-soft)!important;color:var(--demo-accent2)!important;border-color:var(--demo-line)!important}
-.price{color:var(--demo-accent2)!important}
-.ad-wa{background:var(--demo-soft)!important;color:var(--demo-accent2)!important;border-color:var(--demo-line)!important}
-footer{background:var(--demo-footer)!important;color:var(--demo-muted)!important;border-color:var(--demo-line)!important}
-footer a{color:var(--demo-accent2)!important}
-.nav a{background:#ffffff18!important;border-color:#ffffff75!important;color:#fff!important;box-shadow:none!important}
-.brand-name{color:#fff!important}
-.rasa-demo-ticker{background:linear-gradient(100deg,var(--demo-header),var(--demo-accent2),var(--demo-header))!important;border-color:var(--demo-accent)!important}
-.rasa-demo-ticker-label{background:var(--demo-soft)!important;color:var(--demo-accent2)!important}
-.rasa-demo-ticker-track span{color:#fff!important}
-.rasa-demo-ticker-track b{color:#ffe49a!important}
-.rasa-demo-live{background:#e33!important}
-hr{border-color:var(--demo-line)!important}
-::selection{background:var(--demo-accent)!important;color:#fff!important}
 .rasa-demo-ticker{height:50px;display:flex;align-items:stretch;overflow:hidden;position:relative;z-index:4;border-block:1px solid;box-shadow:0 6px 20px #0002}
 .rasa-demo-ticker-label{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:0 15px;font-weight:900;font-size:12px;white-space:nowrap;z-index:1}
 .rasa-demo-live{width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 4px #c52d2d30;animation:rasaDemoPulse 1.3s infinite}
@@ -213,9 +183,12 @@ hr{border-color:var(--demo-line)!important}
   color:#fff!important;
   border:1px solid #222!important;
 }
-.form-choice .category-link strong,
+.form-choice .category-link strong{
+  animation:rasaKeyTextRainbow 10s steps(1,end) infinite!important;
+}
 .form-choice .category-link span{
-  animation:rasaKeyTextRainbow 10s linear infinite!important;
+  color:#fff!important;
+  animation:none!important;
 }
 @keyframes rasaKeyTextRainbow{
   0%,9.99%{color:#ff3b30}
@@ -515,28 +488,7 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 <script id="rasa-demo-background-script">
-(function(){
- const themes=[
-  {name:'زمردی',bg:'#dceee5',panel:'#f9fffb',card:'#ffffff',header:'#155b49',accent:'#16836b',accent2:'#105744',soft:'#e1f4eb',text:'#203c32',muted:'#647b70',line:'#c6dfd2',input:'#ffffff',footer:'#d2e7dc'},
-  {name:'اقیانوسی',bg:'#e0ebf8',panel:'#f8fbff',card:'#ffffff',header:'#153e68',accent:'#2879bd',accent2:'#174e80',soft:'#e4f0fc',text:'#1d344c',muted:'#657b91',line:'#c7d9eb',input:'#ffffff',footer:'#d4e2f1'},
-  {name:'شامپاینی',bg:'#f2e7d2',panel:'#fffaf0',card:'#fffdf8',header:'#755324',accent:'#b18437',accent2:'#75501d',soft:'#f6ebd6',text:'#493a25',muted:'#85745b',line:'#e2d2b4',input:'#fffdf8',footer:'#e9dcc3'},
-  {name:'رزگلد',bg:'#f3e1e6',panel:'#fff9fb',card:'#fffdfd',header:'#793e54',accent:'#bd7188',accent2:'#87475d',soft:'#f8e9ee',text:'#4a3039',muted:'#8b6c77',line:'#e7cbd4',input:'#fff',footer:'#ead5dc'},
-  {name:'زیتونی',bg:'#e9eddc',panel:'#fbfdf5',card:'#fff',header:'#4b5c2e',accent:'#819747',accent2:'#53672d',soft:'#edf2df',text:'#35402a',muted:'#778064',line:'#d5dec0',input:'#fff',footer:'#dce4ca'},
-  {name:'یاسی',bg:'#eee6f7',panel:'#fcf9ff',card:'#fff',header:'#503b72',accent:'#8663b4',accent2:'#62448b',soft:'#f0e9fa',text:'#3d3150',muted:'#7b6d8d',line:'#ddd0ed',input:'#fff',footer:'#e2d8ef'},
-  {name:'شکلاتی',bg:'#eee1d4',panel:'#fffaf5',card:'#fffdf9',header:'#583b2b',accent:'#986044',accent2:'#70442f',soft:'#f3e6da',text:'#443126',muted:'#806b5e',line:'#dfcbb9',input:'#fff',footer:'#e4d3c4'},
-  {name:'آبی نفتی',bg:'#dcebec',panel:'#f8ffff',card:'#fff',header:'#174f58',accent:'#25818a',accent2:'#155e66',soft:'#e2f2f2',text:'#234044',muted:'#668084',line:'#c5dfe0',input:'#fff',footer:'#d0e4e5'},
-  {name:'نقره‌ای',bg:'#e8ebef',panel:'#fff',card:'#fff',header:'#414c5b',accent:'#74879e',accent2:'#4d6076',soft:'#edf1f5',text:'#303b47',muted:'#74808d',line:'#d1d8e0',input:'#fff',footer:'#dce1e7'},
-  {name:'مشکی طلایی',bg:'#e8e1d2',panel:'#fffaf0',card:'#fffdf7',header:'#171614',accent:'#b88a35',accent2:'#72501c',soft:'#f2e8d2',text:'#332b1e',muted:'#796d59',line:'#d9c9a8',input:'#fffdf8',footer:'#ddd1b9'}
- ];
- let i=0;
- function change(){
-  const t=themes[i],root=document.documentElement;
-  Object.keys(t).forEach(k=>{if(k!=='name')root.style.setProperty('--demo-'+k,t[k])});
-  document.body.dataset.demoTheme=t.name;
-  i=(i+1)%themes.length;
- }
- change();setInterval(change,1000);
-})();
+/* چرخه رنگ کل صفحه غیرفعال است؛ فقط عنوان چهار کلید با CSS تغییر رنگ می‌دهد. */
 </script>
 <script id="rasa-multi-photo-picker">
 function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?.querySelector('[data-photo-preview]');if(!host)return;host.innerHTML='';const files=Array.from(input.files||[]);if(!files.length){host.innerHTML='<span class="photo-selection-hint">می‌توانید هم‌زمان تا ۲۰ عکس انتخاب کنید.</span>';return}const count=document.createElement('div');count.className='photo-selection-count';count.textContent=files.length.toLocaleString('fa-IR')+' عکس از ۲۰ عکس انتخاب شده';host.appendChild(count);files.forEach((file,index)=>{const tile=document.createElement('div');tile.className='photo-thumb';const img=document.createElement('img');img.alt='پیش‌نمایش عکس '+(index+1);const url=URL.createObjectURL(file);img.src=url;img.onload=()=>URL.revokeObjectURL(url);const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.setAttribute('aria-label','حذف عکس '+(index+1));remove.dataset.removePhoto=String(index);tile.append(img,remove);host.appendChild(tile)})}document.addEventListener('change',e=>{const input=e.target.closest('input[data-property-photos]');if(!input)return;const files=Array.from(input.files||[]);if(files.length>20){alert('حداکثر ۲۰ عکس برای هر آگهی مجاز است.');input.value='';renderSelectedPropertyPhotos(input);return}renderSelectedPropertyPhotos(input)});document.addEventListener('click',e=>{const remove=e.target.closest('button[data-remove-photo]');if(!remove)return;const input=remove.closest('.field')?.querySelector('input[data-property-photos]');if(!input)return;const dt=new DataTransfer();Array.from(input.files||[]).forEach((file,index)=>{if(index!==Number(remove.dataset.removePhoto))dt.items.add(file)});input.files=dt.files;renderSelectedPropertyPhotos(input)});
