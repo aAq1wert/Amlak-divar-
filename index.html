@@ -631,7 +631,7 @@ function cardHTML(a){
  const status=myRentalRepostStatus.get(String(a.id));
  let repostLabel='بازنشر فقط توسط مالک',repostDisabled=true;
  if(status){const nextAt=status.can_repost_at?new Date(status.can_repost_at):new Date();if(nextAt<=new Date()){repostLabel='بازنشر رایگان';repostDisabled=false}else repostLabel='بازنشر پس از '+nextAt.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})}
- const repostButton='<button type="button" class="btn red small repost-btn" data-repost-id="'+esc(a.id)+'" '+(repostDisabled?'disabled':'')+'>'+repostLabel+'</button>';
+ const repostButton=status?'<button type="button" class="btn red small repost-btn" data-repost-id="'+esc(a.id)+'" '+(repostDisabled?'disabled':'')+'>'+repostLabel+'</button>':'';
  return '<article class="card"><div class="gallery">'+cover+(pics.length?'<span class="ad-photo-count">📷 '+pics.length.toLocaleString('fa-IR')+'</span>':'')+'</div><div class="body"><h3>'+esc(a.title||'آگهی ملک')+'</h3><span class="chip">'+esc(a.type||'ملک')+'</span>'+(a.property_type?'<span class="chip">'+esc(a.property_type)+'</span>':'')+(loc?'<div class="ad-location">📍 '+esc(loc)+'</div>':'')+'<div class="ad-specs">'+(a.area_size?'<span>'+esc(a.area_size)+' متر</span>':'')+(a.rooms?'<span>'+esc(a.rooms)+' خواب</span>':'')+'</div><div class="price">'+esc(amount)+'</div><div class="actions"><button type="button" class="btn" data-open-property="'+esc(a.id)+'">مشاهده جزئیات</button>'+compareButton+repostButton+'</div></div></article>'
 }
 let activeProperty=null,detailGalleryIndex=0,viewerIndex=0;
