@@ -893,9 +893,9 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
  }
  async function loadProfile(){
   const {data:{session}}=await client.auth.getSession();member=session?.user||null;
-  if(!member){profile=null;show('rasa-auth-forms');hide('rasa-member-dashboard');return}
+  if(!member){profile=null;show('rasa-auth-forms');hide('rasa-member-dashboard');return false}
   const {data,error}=await client.from('rasa_member_profiles').select('full_name,mobile').eq('user_id',member.id).maybeSingle();
-  if(error){msg('rasa-member-msg','پروفایل دریافت نشد. ابتدا فایل rasa-wheel-setup.sql را در Supabase اجرا کنید. '+error.message);return}
+  if(error){msg('rasa-member-msg','پروفایل دریافت نشد. ابتدا فایل rasa-wheel-setup.sql را در Supabase اجرا کنید. '+error.message);return false}
   profile=data;
   if(!profile){
    const meta=member.user_metadata||{},metaMobile=normalizeMobile(meta.mobile),metaName=String(meta.full_name||'').trim();
@@ -903,12 +903,13 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
     const created=await client.from('rasa_member_profiles').insert({user_id:member.id,full_name:metaName,mobile:metaMobile}).select('full_name,mobile').single();
     if(!created.error)profile=created.data;
    }
-   if(!profile){msg('rasa-member-msg','پروفایل حساب ساخته نشد: '+(error?.message||'اطلاعات ثبت‌نام در دسترس نیست')+'؛ با پشتیبانی رسا ملک تماس بگیرید.');show('rasa-auth-forms');hide('rasa-member-dashboard');return}
+   if(!profile){msg('rasa-member-msg','پروفایل حساب ساخته نشد: '+(error?.message||'اطلاعات ثبت‌نام در دسترس نیست')+'؛ با پشتیبانی رسا ملک تماس بگیرید.');show('rasa-auth-forms');hide('rasa-member-dashboard');return false}
   }
   hide('rasa-auth-forms');show('rasa-member-dashboard');
   $('rasa-member-welcome').textContent='سلام '+profile.full_name+' عزیز؛ به حساب رسا ملک خوش آمدید.';
   $('rasa-member-info').innerHTML='<p class="rasa-muted">شماره ثبت‌شده: '+safe(profile.mobile)+' (تأییدنشده)</p>';
   await checkWeeklyStatus();
+  return true;
  }
  async function checkWeeklyStatus(){
   if(!member)return;
@@ -967,7 +968,7 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
   e.preventDefault();const raw=$('rasa-login-mobile').value.trim(),mobile=normalizeMobile(raw),email=raw.includes('@')?raw.toLowerCase():mobile?authEmail(mobile):null,password=$('rasa-login-password').value;
   if(!email){msg('rasa-member-msg','شماره موبایل یا ایمیل معتبر وارد کنید.');return}
   const btn=e.submitter;if(btn)btn.disabled=true;msg('rasa-member-msg','در حال ورود…');
-  try{const {error}=await client.auth.signInWithPassword({email,password});if(error)throw error;await loadProfile();msg('rasa-member-msg','با موفقیت وارد شدید.')}
+  try{const {error}=await client.auth.signInWithPassword({email,password});if(error)throw error;const loaded=await loadProfile();if(loaded)msg('rasa-member-msg','با موفقیت وارد شدید.');}
   catch(err){msg('rasa-member-msg','ورود انجام نشد: '+err.message)}
   finally{if(btn)btn.disabled=false}
  });
