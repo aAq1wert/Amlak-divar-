@@ -985,12 +985,12 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
 
   async function adminLoadWheelHistory(){
    const root=$('rasa-admin-spin-list');if(!root)return;
-   const {data,error}=await client.from('rasa_wheel_spins').select('id,user_id,prize_title,created_at').order('created_at',{ascending:false}).limit(150);
+   const {data,error}=await client.from('rasa_wheel_spins').select('id,user_id,prize_title,created_at,admin_hidden').eq('admin_hidden',false).order('created_at',{ascending:false}).limit(150);
    if(error){root.textContent='خطا در دریافت سوابق برندگان: '+error.message;return}
    const ids=[...new Set((data||[]).map(x=>x.user_id))];
    const profiles=ids.length?(await client.from('rasa_member_profiles').select('user_id,full_name,mobile').in('user_id',ids)).data||[]:[];
    const byId=Object.fromEntries(profiles.map(x=>[x.user_id,x]));
-   root.innerHTML=(data||[]).map(x=>{const p=byId[x.user_id]||{};return '<div class="rasa-wallet-item" data-spin-row="'+x.id+'" style="background:linear-gradient(145deg,#fff,#edf8f1)!important;color:#20382e!important;border:1px solid #b9d8c6!important;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 7px 22px #173b2b18!important"><b style="display:block;color:#126047!important;font-size:17px;margin-bottom:10px">'+safe(x.prize_title)+'</b><p style="color:#385b4b!important;margin:7px 0">'+safe(p.full_name||'کاربر')+' · '+safe(p.mobile||'شماره نامشخص')+'</p><small style="display:block;color:#567465!important">'+new Date(x.created_at).toLocaleString('fa-IR')+'</small><button class="btn red small" type="button" data-spin-delete="'+x.id+'" style="margin-top:12px;background:#b93643!important;color:#fff!important;border:0;border-radius:10px;padding:9px 16px">حذف کامل سابقه</button></div>'}).join('')||'<p class="rasa-muted">هنوز برنده‌ای ثبت نشده است.</p>';
+   root.innerHTML=(data||[]).map(x=>{const p=byId[x.user_id]||{};return '<div class="rasa-wallet-item" data-spin-row="'+x.id+'" style="background:linear-gradient(145deg,#fff,#edf8f1)!important;color:#20382e!important;border:1px solid #b9d8c6!important;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 7px 22px #173b2b18!important"><b style="display:block;color:#126047!important;font-size:17px;margin-bottom:10px">'+safe(x.prize_title)+'</b><p style="color:#385b4b!important;margin:7px 0">'+safe(p.full_name||'کاربر')+' · '+safe(p.mobile||'شماره نامشخص')+'</p><small style="display:block;color:#567465!important">'+new Date(x.created_at).toLocaleString('fa-IR')+'</small><button class="btn red small" type="button" data-spin-hide="'+x.id+'" style="margin-top:12px;background:#b93643!important;color:#fff!important;border:0;border-radius:10px;padding:9px 16px">حذف از نمایش</button></div>'}).join('')||'<p class="rasa-muted">هنوز برنده‌ای ثبت نشده است.</p>';
   }
   async function adminLoadWallet(){
    const root=$('rasa-admin-wallet-list');if(!root)return;
@@ -1002,11 +1002,11 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
    root.innerHTML=(data||[]).map(x=>{const p=byId[x.user_id]||{};return '<div class="rasa-wallet-item" data-wallet-row="'+x.id+'" style="background:linear-gradient(145deg,#fff,#edf8f1)!important;color:#20382e!important;border:1px solid #b9d8c6!important;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 7px 22px #173b2b18!important"><b style="display:block;color:#126047!important;font-size:17px;margin-bottom:10px">'+safe(x.title)+'</b><p style="color:#385b4b!important;margin:7px 0">'+safe(p.full_name||'کاربر')+' · '+safe(p.mobile||'شماره نامشخص')+'</p><small style="display:block;color:#567465!important">وضعیت: '+({available:'قابل استفاده',used:'استفاده شده',expired:'منقضی',cancelled:'لغو شده'}[x.status]||x.status)+'</small>'+(x.status==='available'?'<button class="btn light small" type="button" data-wallet-used="'+x.id+'" style="margin:10px 6px 0 0;background:#dff4e8!important;color:#145c49!important">ثبت استفاده / تحویل</button>':'')+'<button class="btn red small" type="button" data-wallet-delete="'+x.id+'" style="margin:10px 6px 0 0;background:#b93643!important;color:#fff!important;border:0;border-radius:10px;padding:9px 16px">حذف کامل جایزه</button></div>'}).join('')||'<p class="rasa-muted">کیف پولی ثبت نشده است.</p>';
   }
   $('rasa-admin-spin-list').addEventListener('click',async e=>{
-   const del=e.target.closest('[data-spin-delete]');if(!del)return;
-   if(!confirm('این سابقه برنده به‌صورت دائمی از سوابق گردونه حذف شود؟'))return;
-   del.disabled=true;const {error}=await client.from('rasa_wheel_spins').delete().eq('id',Number(del.dataset.spinDelete));
-   if(error){msg('rasa-admin-prize-msg','حذف سابقه انجام نشد: '+error.message+'؛ مجوز DELETE جدول سوابق در Supabase را بررسی کنید.');del.disabled=false;return}
-   msg('rasa-admin-prize-msg','سابقه برنده حذف شد.');await adminLoadWheelHistory();
+   const hideButton=e.target.closest('[data-spin-hide]');if(!hideButton)return;
+   if(!confirm('این سابقه از فهرست مدیریت مخفی شود؟ محدودیت یک‌بار چرخش هفتگی کاربر حفظ خواهد شد.'))return;
+   hideButton.disabled=true;const {error}=await client.from('rasa_wheel_spins').update({admin_hidden:true}).eq('id',Number(hideButton.dataset.spinHide));
+   if(error){msg('rasa-admin-prize-msg','مخفی‌سازی انجام نشد: '+error.message+'؛ فایل به‌روزرسانی امنیتی rasa-wheel-setup.sql را در Supabase اجرا کنید.');hideButton.disabled=false;return}
+   msg('rasa-admin-prize-msg','سابقه از نمایش پنل مخفی شد؛ قفل هفتگی حفظ شده است.');await adminLoadWheelHistory();
   });
 
   $('rasa-admin-wallet-list').addEventListener('click',async e=>{
