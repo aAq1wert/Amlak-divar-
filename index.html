@@ -349,6 +349,32 @@ hr{border-color:var(--demo-line)!important}
 @keyframes rasaWinIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
 @media(max-width:520px){#rasa-member-fab{left:10px;bottom:12px;padding:10px 13px;font-size:13px}.rasa-modal-card{padding:15px}.rasa-admin-prize{grid-template-columns:1fr 1fr}.rasa-admin-prize .wide{grid-column:1/-1}.rasa-wheel-wrap{padding:17px 0 21px}#rasa-wheel{width:min(76vw,340px);border-width:8px}.rasa-win-card{padding:22px 14px 17px}.rasa-win-actions{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){#rasa-wheel,.rasa-win-pop{transition:none!important;animation:none!important}}
+
+/* گردونه نسل جدید رسا ملک: نئون، شیشه‌ای و با نشانگر دقیق */
+.rasa-modal{background:radial-gradient(ellipse at 50% 35%,#263b72aa,#050817f2 72%)!important;backdrop-filter:blur(12px)}
+.rasa-modal-card{width:min(620px,100%)!important;border:1px solid #7dd3fc!important;border-radius:28px!important;background:radial-gradient(ellipse at 50% 0%,#1d3768 0,#101a38 44%,#080d20 100%)!important;box-shadow:0 30px 100px #000d,0 0 0 1px #ffffff18,0 0 45px #38bdf855!important;padding:clamp(16px,4vw,26px)!important}
+.rasa-modal-head{align-items:center}.rasa-modal-head h2{color:#f4f8ff!important;text-shadow:0 0 22px #38bdf899!important;letter-spacing:.1px}
+.rasa-modal-card>p.rasa-muted{color:#c4d5f3!important;text-align:center}
+.rasa-wheel-wrap{padding:10px 0 22px!important;display:flex;justify-content:center;overflow:visible}
+.rasa-wheel-stage{width:min(100%,440px);aspect-ratio:1;box-sizing:border-box;position:relative;display:flex;align-items:center;justify-content:center;padding:25px!important;filter:none!important;isolation:isolate}
+.rasa-wheel-stage:before{content:"";position:absolute;inset:7px;border-radius:50%;background:conic-gradient(from 0deg,#67e8f9,#6366f1,#c084fc,#22d3ee,#67e8f9);box-shadow:0 0 14px #22d3eeaa,0 0 38px #6366f188,0 0 75px #38bdf844;z-index:-1;animation:rasaNeonPulse 3s ease-in-out infinite alternate}
+.rasa-wheel-stage:after{content:"";position:absolute;inset:14px;border:2px dashed #dbeafe99;border-radius:50%;pointer-events:none;z-index:5}
+.rasa-pointer{position:absolute!important;top:3px;left:50%;transform:translateX(-50%);width:38px!important;height:48px!important;margin:0!important;border:0!important;background:linear-gradient(180deg,#fff7ad 0%,#facc15 48%,#f97316 100%);clip-path:polygon(50% 100%,0 0,100% 0);filter:drop-shadow(0 5px 8px #000d) drop-shadow(0 0 9px #facc15)!important;z-index:12!important}
+#rasa-wheel{position:relative;width:100%!important;height:auto;aspect-ratio:1;border:9px solid #101a37!important;border-radius:50%;outline:2px solid #8be9ff!important;outline-offset:3px;overflow:hidden!important;box-shadow:0 0 0 5px #38bdf833,0 0 30px #38bdf888,0 18px 42px #000c,inset 0 0 0 2px #ffffff88!important;transition:transform 5.8s cubic-bezier(.10,.78,.12,1);will-change:transform}
+#rasa-wheel:before{content:"";position:absolute;inset:7px;border:2px solid #ffffff88;border-radius:50%;box-shadow:inset 0 0 35px #06112b99;pointer-events:none;z-index:2}
+#rasa-wheel:after{content:"رَسا";position:absolute;z-index:6;inset:37%;display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 30% 25%,#334f91,#111b3b 72%);border:4px solid #dffaff;outline:3px solid #38bdf8;box-shadow:0 0 0 7px #101a37,0 0 30px #67e8f9cc,0 7px 18px #000d;color:#fff;font-size:clamp(18px,5vw,25px);font-weight:900;text-shadow:0 0 14px #67e8f9}
+.rasa-wheel-label{position:absolute!important;z-index:4;width:31%!important;max-height:54px!important;transform:translate(-50%,-50%)!important;display:flex!important;align-items:center;justify-content:center;text-align:center;padding:4px 5px!important;border-radius:12px!important;background:linear-gradient(145deg,#101d3beF,#172b52eF)!important;border:1px solid #d8f6ff!important;color:#fff!important;font-size:clamp(9px,2.4vw,12px)!important;line-height:1.35!important;font-weight:900!important;text-shadow:0 1px 5px #000!important;box-shadow:0 3px 10px #0007,0 0 10px #38bdf844!important;overflow:hidden!important;overflow-wrap:anywhere;pointer-events:none}
+.rasa-prize-board{width:min(100%,560px)!important;border:1px solid #5ccdf4!important;border-radius:20px!important;background:linear-gradient(145deg,#172b51,#0b142d)!important;box-shadow:0 12px 30px #0006,0 0 22px #38bdf822!important}
+.rasa-prize-board-head{color:#eafaff!important}.rasa-prize-board-head small{color:#a9c5e8!important}.rasa-prize-live{background:#123d3a!important;color:#99f6e4!important;border-color:#2dd4bf!important}
+.rasa-prize-table-wrap{border-color:#38577e!important}.rasa-prize-table th{background:#243e6c!important;color:#e8f7ff!important}.rasa-prize-table td{color:#e4efff!important;border-color:#29466c!important}.rasa-prize-table .rasa-prize-name{color:#a5f3fc!important}.rasa-prize-table .rasa-prize-percent{color:#86efac!important}.rasa-prize-table .rasa-prize-stock{color:#c7d2fe!important}
+#rasa-spin-button{width:min(100%,360px)!important;margin:8px auto 0!important;padding:15px 20px!important;border:1px solid #baf5ff!important;border-radius:16px!important;background:linear-gradient(100deg,#06b6d4,#4f46e5 55%,#9333ea)!important;color:#fff!important;font-size:17px!important;font-weight:900!important;letter-spacing:.1px;box-shadow:0 6px 0 #172554,0 12px 30px #0007,0 0 25px #38bdf866!important;text-shadow:0 1px 3px #0005}
+#rasa-spin-button:not(:disabled):active{transform:translateY(3px);box-shadow:0 3px 0 #172554,0 7px 16px #0008!important}
+#rasa-wheel-result{color:#d9faff!important;text-align:center;min-height:28px}
+.rasa-win-card{border:1px solid #67e8f9!important;background:radial-gradient(circle at 50% 0%,#284b83,#121d3d 58%,#0b1025)!important;box-shadow:0 0 0 5px #38bdf833,0 20px 55px #000c,0 0 35px #38bdf855!important}
+.rasa-win-title,.rasa-win-prize{color:#f0fdff!important}
+@keyframes rasaNeonPulse{from{filter:brightness(.92);transform:scale(.995)}to{filter:brightness(1.16);transform:scale(1.005)}}
+@media(max-width:520px){.rasa-wheel-stage{width:min(100%,390px);padding:22px!important}.rasa-pointer{width:34px!important;height:43px!important;top:1px}#rasa-wheel{border-width:7px!important}.rasa-wheel-label{width:32%!important;max-height:44px!important;font-size:9px!important}.rasa-modal-card{max-height:94vh!important}}
+@media(prefers-reduced-motion:reduce){.rasa-wheel-stage:before{animation:none!important}}
 </style>
 </head>
 <body>
@@ -761,7 +787,7 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
  const $ = id => document.getElementById(id);
  if(!window.supabase || !window.supabase.createClient) return;
  const client = window.supabase.createClient('https://wbujwfjryikfvojlcuvz.supabase.co','sb_publishable_IpAHSbNGBvWqalQ66HBRiw_-4IxRkds');
- let member=null, profile=null, prizes=[], spinning=false, spinCompleted=false, adminPrizesLoaded=false;
+ let member=null, profile=null, prizes=[], wheelSegments=[], wheelTotal=0, spinning=false, spinCompleted=false, adminPrizesLoaded=false;
  const normalizeMobile = raw => {
   let s=String(raw||'').replace(/[\s\-()]/g,'');
   if(/^\+?98/.test(s)) s='0'+s.replace(/^\+?98/,'');
@@ -846,32 +872,33 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
  $('rasa-load-history').onclick=loadMemberHistory;
 
  async function loadWheel(){
-  const {data,error}=await client.from('rasa_wheel_prizes').select('id,title,description,probability_weight,stock').eq('active',true).order('id');
+  const {data,error}=await client.from('rasa_wheel_prizes').select('id,title,description,probability_weight,stock').eq('active',true).order('id',{ascending:true});
   if(error){msg('rasa-wheel-result','خطا در دریافت جوایز. ابتدا فایل SQL گردونه را در Supabase اجرا کنید. '+error.message);return false}
-  prizes=(data||[]).filter(p=>Number(p.probability_weight)>0);
+  prizes=(data||[]).filter(p=>Number.isFinite(Number(p.probability_weight))&&Number(p.probability_weight)>0);
   const rows=$('rasa-wheel-prize-rows');
   if(!prizes.length){
+   wheelSegments=[];wheelTotal=0;
    if(rows)rows.innerHTML='<tr><td colspan="3" class="rasa-prize-empty">در حال حاضر جایزه فعالی وجود ندارد.</td></tr>';
    msg('rasa-wheel-result','هنوز جایزه‌ای توسط مدیریت فعال نشده است.');return false;
   }
-  const total=prizes.reduce((a,p)=>a+Number(p.probability_weight),0);
-  if(!Number.isFinite(total)||total<=0){msg('rasa-wheel-result','تنظیم احتمال جوایز معتبر نیست.');return false}
-  const palette=['#173f45','#9a742d','#3e315d','#a34f36','#23604b','#6d4b27','#28527a','#76502c','#7a354d','#49602b'];
-  let cursor=0;const stops=[];
+  wheelTotal=prizes.reduce((a,p)=>a+Number(p.probability_weight),0);
+  if(!Number.isFinite(wheelTotal)||wheelTotal<=0){msg('rasa-wheel-result','تنظیم احتمال جوایز معتبر نیست.');return false}
+  const palette=['#3b82f6','#8b5cf6','#06b6d4','#f97316','#ec4899','#14b8a6','#6366f1','#eab308','#0ea5e9','#a855f7','#22c55e','#f43f5e'];
+  let cursor=0;wheelSegments=[];
   prizes.forEach((p,i)=>{
-   const span=Number(p.probability_weight)/total*360;
-   stops.push({p,start:cursor,end:cursor+span,mid:cursor+span/2,color:palette[i%palette.length]});
+   const span=Number(p.probability_weight)/wheelTotal*360;
+   wheelSegments.push({p,start:cursor,end:cursor+span,mid:cursor+span/2,color:palette[i%palette.length]});
    cursor+=span;
   });
   const wheel=$('rasa-wheel');
-  wheel.style.background='conic-gradient('+stops.map(x=>x.color+' '+x.start+'deg '+x.end+'deg').join(',')+')';
-  wheel.innerHTML=stops.map(x=>{
+  wheel.style.background='conic-gradient(from 0deg,'+wheelSegments.map(x=>x.color+' '+x.start+'deg '+x.end+'deg').join(',')+')';
+  wheel.innerHTML=wheelSegments.map((x,i)=>{
    const rad=(x.mid-90)*Math.PI/180, radius=34;
    const left=50+Math.cos(rad)*radius,top=50+Math.sin(rad)*radius;
-   return '<span class="rasa-wheel-label" style="left:'+left.toFixed(3)+'%;top:'+top.toFixed(3)+'%">'+safe(x.p.title)+'</span>';
+   return '<span class="rasa-wheel-label" data-segment="'+i+'" style="left:'+left.toFixed(4)+'%;top:'+top.toFixed(4)+'%">'+safe(x.p.title)+'</span>';
   }).join('');
   if(rows)rows.innerHTML=prizes.map(p=>{
-   const chance=(Number(p.probability_weight)/total*100);
+   const chance=Number(p.probability_weight)/wheelTotal*100;
    const stock=p.stock===null||p.stock===undefined?'نامحدود':Number(p.stock).toLocaleString('fa-IR')+' عدد';
    return '<tr><td class="rasa-prize-name">'+safe(p.title)+'</td><td class="rasa-prize-percent">'+chance.toLocaleString('fa-IR',{maximumFractionDigits:1})+'٪</td><td class="rasa-prize-stock">'+stock+'</td></tr>';
   }).join('');
@@ -891,17 +918,31 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
    const {data,error}=await client.rpc('rasa_spin_wheel');if(error)throw error;
    if(data?.already_spun){spinCompleted=true;msg('rasa-wheel-result','شما این هفته گردونه را چرخانده‌اید. جایزه ثبت‌شده: '+data.prize_title);return}
    if(!data?.ok)throw new Error('نتیجه معتبر از سرور دریافت نشد.');
-   const target=prizes.findIndex(p=>p.title===data.prize_title);
-   if(target<0)throw new Error('جایزه اعلام‌شده در فهرست همین دوره پیدا نشد؛ برای جلوگیری از نمایش نتیجه اشتباه، چرخش متوقف شد.');
-   const total=prizes.reduce((a,p)=>a+Number(p.probability_weight),0);
-   let before=0;for(let i=0;i<target;i++)before+=Number(prizes[i].probability_weight);
-   const span=Number(prizes[target].probability_weight);
-   const mid=(before+span/2)/total*360;
-   const wheel=$('rasa-wheel');wheel.style.transform='rotate(0deg)';void wheel.offsetWidth;wheel.style.transform='rotate('+(360*6+(360-mid))+'deg)';
-   await new Promise(resolve=>setTimeout(resolve,5300));
+   const returnedId=data.prize_id??data.prizeId??data.prize?.id??null;
+   const returnedTitle=String(data.prize_title??data.title??data.prize?.title??'').trim();
+   let target=-1;
+   if(returnedId!==null)target=wheelSegments.findIndex(x=>String(x.p.id)===String(returnedId));
+   if(target<0){
+    const sameTitle=wheelSegments.map((x,i)=>({x,i})).filter(v=>String(v.x.p.title).trim()===returnedTitle);
+    if(sameTitle.length===1)target=sameTitle[0].i;
+    else if(sameTitle.length>1)throw new Error('چند جایزه نام یکسان دارند و سرور شناسه جایزه را برنگردانده است؛ برای جلوگیری از اعلام نتیجه اشتباه، چرخش انجام نشد.');
+   }
+   if(target<0)throw new Error('جایزه اعلام‌شده توسط سرور با هیچ بخش یکتایی از گردونه تطبیق ندارد؛ چرخش متوقف شد.');
+   const segment=wheelSegments[target];
+   const mid=(segment.start+segment.end)/2;
+   // زاویه conic-gradient از بالای گردونه و در جهت ساعت‌گرد است؛ فلش نیز دقیقاً در نقطه ساعت ۱۲ قرار دارد.
+   const finalAngle=360*8+(360-(mid%360));
+   const wheel=$('rasa-wheel');
+   wheel.style.transition='none';
+   wheel.style.transform='rotate(0deg)';
+   void wheel.offsetWidth;
+   wheel.style.transition='transform 5.8s cubic-bezier(.10,.78,.12,1)';
+   void wheel.offsetWidth;
+   wheel.style.transform='rotate('+finalAngle+'deg)';
+   await new Promise(resolve=>setTimeout(resolve,6000));
    spinCompleted=true;
    msg('rasa-wheel-result','🎉 تبریک! جایزه شما در کیف پول رسا ملک ثبت شد.');
-   $('rasa-win-prize').textContent=data.prize_title||'جایزه ویژه رَسا ملک';
+   $('rasa-win-prize').textContent=returnedTitle||segment.p.title||'جایزه ویژه رَسا ملک';
    $('rasa-win-desc').textContent=(data.description?data.description+' · ':'')+'جایزه شما با موفقیت در کیف پول ثبت شده است.';
    $('rasa-win-pop').hidden=false;
    await loadWallet();await checkWeeklyStatus();
