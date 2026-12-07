@@ -381,6 +381,37 @@ hr{border-color:var(--demo-line)!important}
 @keyframes rasaNeonPulse{from{filter:brightness(.92);transform:scale(.995)}to{filter:brightness(1.16);transform:scale(1.005)}}
 @media(max-width:520px){.rasa-wheel-stage{width:min(100%,390px);padding:22px!important}.rasa-pointer{width:34px!important;height:43px!important;top:1px}#rasa-wheel{border-width:7px!important}.rasa-wheel-label{width:32%!important;max-height:44px!important;font-size:9px!important}.rasa-modal-card{max-height:94vh!important}}
 @media(prefers-reduced-motion:reduce){.rasa-wheel-stage:before{animation:none!important}}
+
+/* خوانایی کارت‌های مدیریت: کیف پول کاربران و سوابق برندگان */
+#rasa-wheel-admin #rasa-admin-wallet-list .rasa-wallet-item,
+#rasa-wheel-admin #rasa-admin-spin-list .rasa-wallet-item{
+  background:#f3fbf6!important;
+  background-image:linear-gradient(135deg,#ffffff 0%,#e8f5ed 100%)!important;
+  color:#183d30!important;
+  border:1px solid #a9cdb8!important;
+  box-shadow:0 6px 18px rgba(24,61,48,.10)!important;
+}
+#rasa-wheel-admin #rasa-admin-wallet-list .rasa-wallet-item b,
+#rasa-wheel-admin #rasa-admin-spin-list .rasa-wallet-item b{
+  color:#075b42!important;font-weight:900!important;
+}
+#rasa-wheel-admin #rasa-admin-wallet-list .rasa-wallet-item p,
+#rasa-wheel-admin #rasa-admin-spin-list .rasa-wallet-item p{
+  color:#294f40!important;
+}
+#rasa-wheel-admin #rasa-admin-wallet-list .rasa-wallet-item small,
+#rasa-wheel-admin #rasa-admin-spin-list .rasa-wallet-item small{
+  color:#496b5b!important;
+}
+#rasa-wheel-admin #rasa-admin-wallet-list [data-wallet-delete],
+#rasa-wheel-admin #rasa-admin-spin-list [data-spin-hide]{
+  background:#b83242!important;color:#fff!important;border:1px solid #982432!important;
+  border-radius:10px!important;padding:9px 16px!important;font-weight:800!important;
+}
+#rasa-wheel-admin #rasa-admin-wallet-list [data-wallet-used]{
+  background:#d8f1e2!important;color:#145b43!important;border:1px solid #9bcdb0!important;
+  border-radius:10px!important;padding:9px 14px!important;font-weight:800!important;
+}
 </style>
 </head>
 <body>
@@ -990,7 +1021,7 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
    const ids=[...new Set((data||[]).map(x=>x.user_id))];
    const profiles=ids.length?(await client.from('rasa_member_profiles').select('user_id,full_name,mobile').in('user_id',ids)).data||[]:[];
    const byId=Object.fromEntries(profiles.map(x=>[x.user_id,x]));
-   root.innerHTML=(data||[]).map(x=>{const p=byId[x.user_id]||{};return '<div class="rasa-wallet-item" data-spin-row="'+x.id+'" style="background:linear-gradient(145deg,#fff,#edf8f1)!important;color:#20382e!important;border:1px solid #b9d8c6!important;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 7px 22px #173b2b18!important"><b style="display:block;color:#126047!important;font-size:17px;margin-bottom:10px">'+safe(x.prize_title)+'</b><p style="color:#385b4b!important;margin:7px 0">'+safe(p.full_name||'کاربر')+' · '+safe(p.mobile||'شماره نامشخص')+'</p><small style="display:block;color:#567465!important">'+new Date(x.created_at).toLocaleString('fa-IR')+'</small><button class="btn red small" type="button" data-spin-hide="'+x.id+'" style="margin-top:12px;background:#b93643!important;color:#fff!important;border:0;border-radius:10px;padding:9px 16px">حذف از نمایش</button></div>'}).join('')||'<p class="rasa-muted">هنوز برنده‌ای ثبت نشده است.</p>';
+   root.innerHTML=(data||[]).map(x=>{const p=byId[x.user_id]||{};return '<div class="rasa-wallet-item" data-spin-row="'+x.id+'" style="background:linear-gradient(145deg,#fff,#edf8f1)!important;color:#20382e!important;border:1px solid #b9d8c6!important;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 7px 22px #173b2b18!important"><b style="display:block;color:#126047!important;font-size:17px;margin-bottom:10px">'+safe(x.prize_title)+'</b><p style="color:#385b4b!important;margin:7px 0">'+safe(p.full_name||'کاربر')+' · '+safe(p.mobile||'شماره نامشخص')+'</p><small style="display:block;color:#567465!important">'+new Date(x.created_at).toLocaleString('fa-IR')+'</small><button class="btn red small" type="button" data-spin-hide="'+x.id+'" style="margin-top:12px;background:#b93643!important;color:#fff!important;border:0;border-radius:10px;padding:9px 16px">حذف سابقه از فهرست</button></div>'}).join('')||'<p class="rasa-muted">هنوز برنده‌ای ثبت نشده است.</p>';
   }
   async function adminLoadWallet(){
    const root=$('rasa-admin-wallet-list');if(!root)return;
