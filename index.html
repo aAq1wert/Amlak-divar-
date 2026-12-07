@@ -918,6 +918,28 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
   if(last){const d=new Date(last.created_at);msg('rasa-member-msg','آخرین جایزه ثبت‌شده: '+last.prize_title+' · '+d.toLocaleDateString('fa-IR')+'؛ مجوز چرخش مجدد توسط سرور کنترل می‌شود.')}
   else msg('rasa-member-msg','هنوز از گردونه استفاده نکرده‌اید. شانس این هفته در انتظار شماست.');
  }
+ async function loadMyProperties(){
+  const root=$('rasa-my-properties');root.hidden=false;root.innerHTML='<p class="rasa-muted">در حال دریافت آگهی‌های شما…</p>';
+  const {data,error}=await client.rpc('get_my_properties');
+  if(error){root.innerHTML='<p class="rasa-muted">دریافت آگهی‌ها انجام نشد: '+safe(error.message)+'؛ فایل owner-repost-24h-migration.sql را در Supabase اجرا کنید.</p>';return}
+  const labels={pending:'در انتظار بررسی مدیر',approved:'منتشرشده',rejected:'رد شده'};
+  if(!data?.length){root.innerHTML='<h3>آگهی‌های من</h3><p class="rasa-muted">هنوز آگهی‌ای با این حساب ثبت نکرده‌اید.</p>';return}
+  root.innerHTML='<h3>آگهی‌های من</h3>'+data.map(p=>{
+   const approved=p.approval_status==='approved',next=p.can_repost_at?new Date(p.can_repost_at):new Date(),ready=approved&&next<=new Date();
+   const action=ready?'<button type="button" class="rasa-btn" data-member-repost-id="'+safe(p.property_id)+'">بازنشر رایگان</button>':approved?'<button type="button" class="rasa-btn secondary" disabled>بازنشر پس از '+next.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})+'</button>':'<span class="rasa-muted">پس از تأیید مدیر قابل بازنشر است</span>';
+   return '<div class="rasa-my-property-row"><div><strong>'+safe(p.title||'آگهی بدون عنوان')+'</strong><div class="rasa-my-property-meta">'+safe(p.type||'')+' · '+safe(p.city||'')+' · '+safe(labels[p.approval_status]||p.approval_status)+' · '+Number(p.repost_count||0).toLocaleString('fa-IR')+' بازنشر</div></div><div class="rasa-my-property-actions">'+action+'</div></div>';
+  }).join('');
+ }
+ $('rasa-load-my-properties').addEventListener('click',loadMyProperties);
+ $('rasa-my-properties').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-member-repost-id]');if(!b||b.disabled)return;
+  if(!confirm('این آگهی رایگان به ابتدای فهرست منتقل شود؟ بازنشر بعدی پس از ۲۴ ساعت ممکن است.'))return;
+  b.disabled=true;b.textContent='در حال بازنشر…';
+  const {error}=await client.rpc('repost_property',{p_property_id:b.dataset.memberRepostId});
+  if(error){msg('rasa-member-msg','بازنشر انجام نشد: '+error.message);await loadMyProperties();return}
+  msg('rasa-member-msg','آگهی با موفقیت بازنشر شد و تا ۲۴ ساعت دیگر امکان بازنشر مجدد ندارد.');
+  await loadMyProperties();await refreshMyRentalRepostStatus(false);await loadAds();
+ });
  async function saveProfile(user,fullName,mobile){
   const {error}=await client.from('rasa_member_profiles').insert({user_id:user.id,full_name:fullName,mobile});
   if(error) throw error;
