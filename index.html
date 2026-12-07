@@ -317,9 +317,15 @@ hr{border-color:var(--demo-line)!important}
 #rasa-wheel:after{content:"رَسا";position:absolute;inset:39%;border-radius:50%;background:#171719;border:3px solid #e6c574;display:flex;align-items:center;justify-content:center;color:#f5d894;font-weight:900}
 .rasa-wheel-label{position:absolute;left:50%;top:50%;width:44%;text-align:center;transform-origin:0 0;font-size:clamp(9px,2.4vw,12px);font-weight:800;color:#fff;text-shadow:0 1px 3px #000;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .rasa-pointer{width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:25px solid #f5d894;position:relative;z-index:2;margin-bottom:-20px}
-.rasa-wallet-item,.rasa-admin-prize{border:1px solid #5b4b2c;border-radius:12px;padding:11px;margin:8px 0;background:#222}
-.rasa-admin-prize{display:grid;grid-template-columns:1fr 100px 100px auto;gap:8px;align-items:center}
-.rasa-admin-prize input{min-width:0}
+.rasa-wallet-item,.rasa-admin-prize{border:1px solid #c9ddd2;border-radius:14px;padding:13px;margin:9px 0;background:linear-gradient(145deg,#ffffff,#f0f8f3);color:#20382e;box-shadow:0 7px 20px #173b2b12}
+.rasa-wallet-item b,.rasa-admin-prize b{color:#145c49;font-weight:900}
+.rasa-wallet-item p,.rasa-wallet-item small{color:#49665a!important}
+.rasa-admin-prize{display:grid;grid-template-columns:minmax(130px,1fr) 100px 100px auto auto;gap:8px;align-items:center}
+.rasa-admin-prize input{min-width:0;background:#fff!important;color:#20382e!important;border:1px solid #c5d9cd!important;border-radius:9px;padding:8px}
+.rasa-admin-prize label{color:#245b46;white-space:nowrap}
+.rasa-wallet-item [data-wallet-delete],.rasa-admin-prize [data-delete-prize],.rasa-wallet-item [data-wallet-used]{margin:8px 5px 0 0}
+.rasa-admin-prize [data-delete-prize],.rasa-wallet-item [data-wallet-delete]{background:#b93643!important;color:#fff!important;border:1px solid #a62c38!important;box-shadow:0 3px 9px #b9364325!important}
+@media(max-width:600px){.rasa-admin-prize{grid-template-columns:1fr 1fr}.rasa-admin-prize .wide{grid-column:1/-1}.rasa-admin-prize label{align-self:center}}
 .rasa-muted{font-size:12px;color:#b9b1a2!important;line-height:1.8}
 /* گردونه لوکس رسا ملک؛ فقط پوسته و تجربه نمایش */
 .rasa-modal-card{position:relative;isolation:isolate;border:1px solid #e6c574;background:radial-gradient(ellipse at 50% 0%,#3b2b13 0,#191817 42%,#111214 100%);box-shadow:0 24px 80px #000d,0 0 0 1px #fff2,inset 0 1px 0 #fff2}
@@ -959,7 +965,7 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
   async function adminLoadPrizes(){
    const root=$('rasa-admin-prize-list');const {data,error}=await client.from('rasa_wheel_prizes').select('*').order('id');
    if(error){root.textContent='خطا در دریافت جوایز: '+error.message;return}
-   root.innerHTML=(data||[]).map(p=>'<div class="rasa-admin-prize" data-prize="'+p.id+'"><input class="wide" data-field="title" value="'+safe(p.title)+'" aria-label="عنوان جایزه"><input data-field="probability_weight" type="number" min="1" max="100000" value="'+p.probability_weight+'" aria-label="وزن احتمال"><input data-field="stock" type="number" min="0" value="'+(p.stock??'')+'" placeholder="نامحدود" aria-label="موجودی"><label><input data-field="active" type="checkbox" '+(p.active?'checked':'')+'> فعال</label><button class="btn light small" data-save-prize type="button">ذخیره</button></div>').join('')||'<p class="rasa-muted">هنوز جایزه‌ای تعریف نشده است.</p>';
+   root.innerHTML=(data||[]).map(p=>'<div class="rasa-admin-prize" data-prize="'+p.id+'"><input class="wide" data-field="title" value="'+safe(p.title)+'" aria-label="عنوان جایزه"><input data-field="probability_weight" type="number" min="1" max="100000" value="'+p.probability_weight+'" aria-label="وزن احتمال"><input data-field="stock" type="number" min="0" value="'+(p.stock??'')+'" placeholder="نامحدود" aria-label="موجودی"><label><input data-field="active" type="checkbox" '+(p.active?'checked':'')+'> فعال</label><button class="btn light small" data-save-prize type="button">ذخیره</button><button class="btn red small" data-delete-prize type="button">حذف کامل</button></div>').join('')||'<p class="rasa-muted">هنوز جایزه‌ای تعریف نشده است.</p>';
   }
   $('rasa-prize-form').addEventListener('submit',async e=>{
    e.preventDefault();const form=e.currentTarget,fd=new FormData(form),stock=fd.get('stock');
@@ -968,6 +974,8 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
    form.reset();msg('rasa-admin-prize-msg','جایزه اضافه شد؛ برای نمایش به کاربران آن را فعال کنید.');await adminLoadPrizes();
   });
   $('rasa-admin-prize-list').addEventListener('click',async e=>{
+   const del=e.target.closest('[data-delete-prize]');
+   if(del){const row=del.closest('[data-prize]'),id=Number(row.dataset.prize);if(!confirm('این جایزه به‌صورت دائمی حذف شود؟'))return;del.disabled=true;const {error}=await client.from('rasa_wheel_prizes').delete().eq('id',id);if(error){msg('rasa-admin-prize-msg','حذف انجام نشد: '+error.message+'؛ ممکن است این جایزه در سوابق ثبت‌شده استفاده شده باشد یا مجوز حذف در Supabase فعال نباشد.');del.disabled=false;return}msg('rasa-admin-prize-msg','جایزه به‌طور کامل حذف شد.');await adminLoadPrizes();return}
    const b=e.target.closest('[data-save-prize]');if(!b)return;const row=b.closest('[data-prize]'),id=Number(row.dataset.prize),get=k=>row.querySelector('[data-field="'+k+'"]');
    const stock=get('stock').value;const patch={title:get('title').value.trim(),probability_weight:Number(get('probability_weight').value),stock:stock===''?null:Number(stock),active:get('active').checked,updated_at:new Date().toISOString()};
    b.disabled=true;const {error}=await client.from('rasa_wheel_prizes').update(patch).eq('id',id);
@@ -991,9 +999,11 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
    const ids=[...new Set((data||[]).map(x=>x.user_id))];
    const profiles=ids.length?(await client.from('rasa_member_profiles').select('user_id,full_name,mobile').in('user_id',ids)).data||[]:[];
    const byId=Object.fromEntries(profiles.map(x=>[x.user_id,x]));
-   root.innerHTML=(data||[]).map(x=>{const p=byId[x.user_id]||{};return '<div class="rasa-wallet-item"><b>'+safe(x.title)+'</b><p>'+safe(p.full_name||'کاربر')+' · '+safe(p.mobile||'')+'</p><small>وضعیت: '+({available:'قابل استفاده',used:'استفاده شده',expired:'منقضی',cancelled:'لغو شده'}[x.status]||x.status)+'</small>'+(x.status==='available'?'<button class="btn light small" type="button" data-wallet-used="'+x.id+'">ثبت استفاده / تحویل</button>':'')+'</div>'}).join('')||'<p class="rasa-muted">کیف پولی ثبت نشده است.</p>';
+   root.innerHTML=(data||[]).map(x=>{const p=byId[x.user_id]||{};return '<div class="rasa-wallet-item" data-wallet-row="'+x.id+'"><b>'+safe(x.title)+'</b><p>'+safe(p.full_name||'کاربر')+' · '+safe(p.mobile||'')+'</p><small>وضعیت: '+({available:'قابل استفاده',used:'استفاده شده',expired:'منقضی',cancelled:'لغو شده'}[x.status]||x.status)+'</small>'+(x.status==='available'?'<button class="btn light small" type="button" data-wallet-used="'+x.id+'">ثبت استفاده / تحویل</button>':'')+'<button class="btn red small" type="button" data-wallet-delete="'+x.id+'">حذف کامل</button></div>'}).join('')||'<p class="rasa-muted">کیف پولی ثبت نشده است.</p>';
   }
   $('rasa-admin-wallet-list').addEventListener('click',async e=>{
+   const del=e.target.closest('[data-wallet-delete]');
+   if(del){if(!confirm('این جایزه از کیف پول کاربر به‌صورت دائمی حذف شود؟'))return;del.disabled=true;const {error}=await client.from('rasa_member_wallet').delete().eq('id',Number(del.dataset.walletDelete));if(error){msg('rasa-admin-prize-msg','حذف جایزه انجام نشد: '+error.message+'؛ مجوز حذف در Supabase را بررسی کنید.');del.disabled=false;return}msg('rasa-admin-prize-msg','جایزه از کیف پول کاربر حذف شد.');await adminLoadWallet();return}
    const b=e.target.closest('[data-wallet-used]');if(!b)return;
    if(!confirm('آیا جایزه واقعاً به کاربر تحویل یا استفاده شده است؟'))return;
    b.disabled=true;const {error}=await client.from('rasa_member_wallet').update({status:'used',used_at:new Date().toISOString()}).eq('id',Number(b.dataset.walletUsed));
