@@ -234,10 +234,11 @@ hr{border-color:var(--demo-line)!important}
 @media(prefers-reduced-motion:reduce){#rasa-wheel{transition:none!important}}
 
 
-/* دکمه بازنشر آگهی‌های اجاره و رهن */
+/* دکمه بازنشر رایگان آگهی‌ها */
 .btn.repost-btn{background:#c62828!important;color:#fff!important;border:1px solid #a91f1f!important;font-weight:800;box-shadow:0 3px 10px rgba(198,40,40,.18)}
 .btn.repost-btn:hover:not(:disabled){background:#a91f1f!important}
 .btn.repost-btn:disabled{opacity:.68;cursor:not-allowed;filter:saturate(.75)}
+.rasa-my-property-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e4ecef;flex-wrap:wrap}.rasa-my-property-row:last-child{border-bottom:0}.rasa-my-property-meta{color:#687b84;font-size:12px}.rasa-my-property-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 </style><style id="rasa-form-key-text-colors">
 /* محدوده اثر فقط چهار کلید فرم؛ رنگ عنوان‌ها با اسکریپت کنترل می‌شود */
 #submit .category-grid.form-choice > a.category-link{
@@ -521,8 +522,8 @@ hr{border-color:var(--demo-line)!important}
   </div>
   <div id="rasa-member-dashboard" hidden>
    <p id="rasa-member-welcome"></p>
-   <div class="rasa-tabs"><button class="rasa-btn" id="rasa-open-wheel" type="button">چرخاندن گردونه</button><button class="rasa-btn secondary" id="rasa-load-wallet" type="button">کیف پول من</button><button class="rasa-btn secondary" id="rasa-load-history" type="button">سوابق چرخش</button></div>
-   <div id="rasa-member-info"></div><div id="rasa-wallet-list"></div><div id="rasa-member-history"></div>
+   <div class="rasa-tabs"><button class="rasa-btn" id="rasa-open-wheel" type="button">چرخاندن گردونه</button><button class="rasa-btn secondary" id="rasa-load-wallet" type="button">کیف پول من</button><button class="rasa-btn secondary" id="rasa-load-history" type="button">سوابق چرخش</button><button class="rasa-btn secondary" id="rasa-load-my-properties" type="button">آگهی‌های من</button></div>
+   <div id="rasa-member-info"></div><div id="rasa-wallet-list"></div><div id="rasa-member-history"></div><div id="rasa-my-properties" hidden></div>
    <button class="rasa-btn secondary" id="rasa-member-logout" type="button">خروج از حساب</button>
   </div>
   <div class="rasa-msg" id="rasa-member-msg" role="status" aria-live="polite"></div>
@@ -627,10 +628,10 @@ function cardHTML(a){
  const cover=pics.length?'<img loading="lazy" src="'+esc(pics[0])+'" alt="'+esc(a.title||'تصویر ملک')+'">':'<div class="noimg">🏡 تصویر ملک ثبت نشده</div>';
  const amount=a.price?priceLabel+': '+money(a.price):a.deposit?'رهن: '+money(a.deposit):a.rent?'اجاره: '+money(a.rent):'جهت اطلاع تماس بگیرید';
  const compareButton='<button type="button" class="btn light small" data-compare-id="'+esc(a.id)+'">'+(compareIds.has(String(a.id))?'حذف از مقایسه':'مقایسه ملک')+'</button>';
- const isRental=['رهن','اجاره','رهن و اجاره'].includes(a.type),status=myRentalRepostStatus.get(String(a.id));
+ const status=myRentalRepostStatus.get(String(a.id));
  let repostLabel='بازنشر فقط توسط مالک',repostDisabled=true;
- if(status){const nextAt=status.can_repost_at?new Date(status.can_repost_at):new Date();if(nextAt<=new Date()){repostLabel='بازنشر آگهی';repostDisabled=false}else repostLabel='بازنشر از '+nextAt.toLocaleDateString('fa-IR')}
- const repostButton=isRental?'<button type="button" class="btn red small repost-btn" data-repost-id="'+esc(a.id)+'" '+(repostDisabled?'disabled':'')+'>'+repostLabel+'</button>':'';
+ if(status){const nextAt=status.can_repost_at?new Date(status.can_repost_at):new Date();if(nextAt<=new Date()){repostLabel='بازنشر رایگان';repostDisabled=false}else repostLabel='بازنشر پس از '+nextAt.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})}
+ const repostButton='<button type="button" class="btn red small repost-btn" data-repost-id="'+esc(a.id)+'" '+(repostDisabled?'disabled':'')+'>'+repostLabel+'</button>';
  return '<article class="card"><div class="gallery">'+cover+(pics.length?'<span class="ad-photo-count">📷 '+pics.length.toLocaleString('fa-IR')+'</span>':'')+'</div><div class="body"><h3>'+esc(a.title||'آگهی ملک')+'</h3><span class="chip">'+esc(a.type||'ملک')+'</span>'+(a.property_type?'<span class="chip">'+esc(a.property_type)+'</span>':'')+(loc?'<div class="ad-location">📍 '+esc(loc)+'</div>':'')+'<div class="ad-specs">'+(a.area_size?'<span>'+esc(a.area_size)+' متر</span>':'')+(a.rooms?'<span>'+esc(a.rooms)+' خواب</span>':'')+'</div><div class="price">'+esc(amount)+'</div><div class="actions"><button type="button" class="btn" data-open-property="'+esc(a.id)+'">مشاهده جزئیات</button>'+compareButton+repostButton+'</div></div></article>'
 }
 let activeProperty=null,detailGalleryIndex=0,viewerIndex=0;
@@ -646,12 +647,12 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-repost-id]');if(!b||b.disabled)return;
  const id=String(b.dataset.repostId),status=myRentalRepostStatus.get(id);
  if(!status){alert('برای بازنشر باید با همان حسابی وارد شوید که آگهی را ثبت کرده است.');return}
- if(!confirm('آگهی شما به صدر فهرست اجاره و رهن منتقل شود؟ بازنشر بعدی پس از ۷ روز امکان‌پذیر است.'))return;
+ if(!confirm('آگهی شما به ابتدای فهرست آگهی‌ها منتقل شود؟ بازنشر بعدی پس از ۲۴ ساعت امکان‌پذیر است.'))return;
  b.disabled=true;b.textContent='در حال بازنشر…';
  const {error}=await db.rpc('repost_property',{p_property_id:id});
  if(error){alert('بازنشر انجام نشد: '+error.message);await refreshMyRentalRepostStatus();return}
  await refreshMyRentalRepostStatus(false);await loadAds();
- alert('آگهی با موفقیت به صدر فهرست منتقل شد. بازنشر بعدی پس از ۷ روز امکان‌پذیر است.');
+ alert('آگهی با موفقیت و به‌صورت رایگان به ابتدای فهرست منتقل شد. بازنشر بعدی پس از ۲۴ ساعت امکان‌پذیر است.');
 });
 $('closePropertyDetail').addEventListener('click',closePropertyDetail);$('closePhotoViewer').addEventListener('click',closePhotoViewer);$('viewerPrev').addEventListener('click',()=>movePhotoViewer(-1));$('viewerNext').addEventListener('click',()=>movePhotoViewer(1));
 $('propertyDetailOverlay').addEventListener('click',e=>{if(e.target.id==='propertyDetailOverlay')closePropertyDetail()});
