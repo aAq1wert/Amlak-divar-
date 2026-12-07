@@ -137,8 +137,8 @@ header{background:linear-gradient(120deg,var(--demo-header),var(--demo-accent) 6
 header:before{background:radial-gradient(ellipse at 82% 18%,#ffffff24,transparent 38%)!important}
 .panel,.card,.category-link,.empty,.adminrow{background:var(--demo-card)!important;color:var(--demo-text)!important;border-color:var(--demo-line)!important;box-shadow:var(--demo-shadow)!important}
 .panel h2,.section-title,.category-section h2,.adminrow h3,.listing-form h3{color:var(--demo-accent2)!important}
-.category-link strong,.body h3{color:var(--demo-accent2)!important}
-.category-link span,.muted,.meta,.desc,.ad-location{color:var(--demo-muted)!important}
+.body h3{color:var(--demo-accent2)!important}
+.muted,.meta,.desc,.ad-location{color:var(--demo-muted)!important}
 .field label{color:var(--demo-text)!important}
 .field input,.field select,.field textarea{background:var(--demo-input)!important;color:var(--demo-text)!important;border-color:var(--demo-line)!important;box-shadow:none!important}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--demo-accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--demo-accent) 18%,transparent)!important}
@@ -215,20 +215,19 @@ hr{border-color:var(--demo-line)!important}
 }
 .form-choice .category-link strong,
 .form-choice .category-link span{
-  animation:rasaKeyTextRainbow 10s steps(10,end) infinite!important;
-  color:#fff!important;
+  animation:rasaKeyTextRainbow 10s linear infinite!important;
 }
 @keyframes rasaKeyTextRainbow{
-  0%,9.99%{color:#ff3b30!important}
-  10%,19.99%{color:#ff9500!important}
-  20%,29.99%{color:#ffd60a!important}
-  30%,39.99%{color:#a8e000!important}
-  40%,49.99%{color:#34c759!important}
-  50%,59.99%{color:#00c7be!important}
-  60%,69.99%{color:#32ade6!important}
-  70%,79.99%{color:#0a84ff!important}
-  80%,89.99%{color:#bf5af2!important}
-  90%,100%{color:#ff2d9a!important}
+  0%,9.99%{color:#ff3b30}
+  10%,19.99%{color:#ff9500}
+  20%,29.99%{color:#ffd60a}
+  30%,39.99%{color:#a8e000}
+  40%,49.99%{color:#34c759}
+  50%,59.99%{color:#00c7be}
+  60%,69.99%{color:#32ade6}
+  70%,79.99%{color:#0a84ff}
+  80%,89.99%{color:#bf5af2}
+  90%,100%{color:#ff2d9a}
 }
 @media(prefers-reduced-motion:reduce){
   .form-choice .category-link strong,
