@@ -508,6 +508,12 @@ hr{border-color:var(--demo-line)!important}
     <button class="rasa-btn" type="submit">ورود به حساب</button>
     <button class="rasa-btn secondary" id="rasa-forgot-password" type="button">فراموشی رمز عبور</button>
    </form>
+   <form id="rasa-complete-profile-form" hidden>
+    <p class="rasa-muted">ورود موفق بود. برای ساخت پروفایل، نام و شماره موبایل خود را تکمیل کنید.</p>
+    <label for="rasa-complete-name">نام و نام خانوادگی</label><input id="rasa-complete-name" required minlength="2" maxlength="100" autocomplete="name" value="افشین الوانساز یزدی">
+    <label for="rasa-complete-mobile">شماره موبایل</label><input id="rasa-complete-mobile" required inputmode="tel" autocomplete="tel" pattern="09[0-9]{9}" maxlength="11" value="09922440413">
+    <button class="rasa-btn" type="submit">تکمیل پروفایل و ورود</button>
+   </form>
    <form id="rasa-recovery-request-form" hidden>
     <label for="rasa-recovery-email">ایمیل ثبت‌شده در حساب</label><input id="rasa-recovery-email" type="email" required autocomplete="email" placeholder="name@example.com">
     <button class="rasa-btn" type="submit">ارسال لینک بازیابی</button>
@@ -887,6 +893,7 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
  const safe = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function authMode(mode){
   $('rasa-signup-form').hidden=mode!=='signup';$('rasa-login-form').hidden=mode!=='login';
+  $('rasa-complete-profile-form').hidden=true;
   $('rasa-recovery-request-form').hidden=true;$('rasa-new-password-form').hidden=true;
   $('rasa-show-signup').classList.toggle('secondary',mode!=='signup');
   $('rasa-show-login').classList.toggle('secondary',mode!=='login');msg('rasa-member-msg','');
@@ -903,7 +910,16 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
     const created=await client.from('rasa_member_profiles').insert({user_id:member.id,full_name:metaName,mobile:metaMobile}).select('full_name,mobile').single();
     if(!created.error)profile=created.data;
    }
-   if(!profile){msg('rasa-member-msg','پروفایل حساب ساخته نشد: '+(error?.message||'اطلاعات ثبت‌نام در دسترس نیست')+'؛ با پشتیبانی رسا ملک تماس بگیرید.');show('rasa-auth-forms');hide('rasa-member-dashboard');return false}
+   if(!profile){
+    show('rasa-auth-forms');hide('rasa-member-dashboard');
+    $('rasa-signup-form').hidden=true;$('rasa-login-form').hidden=true;
+    $('rasa-recovery-request-form').hidden=true;$('rasa-new-password-form').hidden=true;
+    $('rasa-complete-profile-form').hidden=false;
+    $('rasa-complete-name').value=metaName||'افشین الوانساز یزدی';
+    $('rasa-complete-mobile').value=metaMobile||'09922440413';
+    msg('rasa-member-msg','ورود انجام شد؛ برای ساخت پروفایل، اطلاعات زیر را تأیید و ثبت کنید.');
+    return false;
+   }
   }
   hide('rasa-auth-forms');show('rasa-member-dashboard');
   $('rasa-member-welcome').textContent='سلام '+profile.full_name+' عزیز؛ به حساب رسا ملک خوش آمدید.';
@@ -962,6 +978,22 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
    if(!data.session){msg('rasa-member-msg','حساب ایجاد شد. ایمیل تأیید را از صندوق ورودی باز کنید؛ سپس با ایمیل و رمز عبور وارد شوید.');return}
    await saveProfile(data.user,fullName,mobile);await loadProfile();msg('rasa-member-msg','حساب شما با موفقیت ساخته شد. خوش آمدید!');
   }catch(err){msg('rasa-member-msg','ثبت‌نام انجام نشد: '+err.message)}
+  finally{if(btn)btn.disabled=false}
+ });
+ $('rasa-complete-profile-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!member){msg('rasa-member-msg','نشست ورود پیدا نشد؛ دوباره وارد حساب شوید.');return}
+  const fullName=$('rasa-complete-name').value.trim(),mobile=normalizeMobile($('rasa-complete-mobile').value);
+  if(fullName.length<2||!mobile){msg('rasa-member-msg','نام و شماره موبایل معتبر وارد کنید.');return}
+  const btn=e.submitter;if(btn)btn.disabled=true;msg('rasa-member-msg','در حال ذخیره پروفایل…');
+  try{
+   const {data,error}=await client.from('rasa_member_profiles').insert({user_id:member.id,full_name:fullName,mobile}).select('full_name,mobile').single();
+   if(error)throw error;
+   profile=data;hide('rasa-auth-forms');show('rasa-member-dashboard');
+   $('rasa-member-welcome').textContent='سلام '+profile.full_name+' عزیز؛ به حساب رسا ملک خوش آمدید.';
+   $('rasa-member-info').innerHTML='<p class="rasa-muted">شماره ثبت‌شده: '+safe(profile.mobile)+' (تأییدنشده)</p>';
+   await checkWeeklyStatus();
+  }catch(err){msg('rasa-member-msg','ذخیره پروفایل انجام نشد: '+err.message)}
   finally{if(btn)btn.disabled=false}
  });
  $('rasa-login-form').addEventListener('submit',async e=>{
