@@ -15,6 +15,7 @@ main{padding:20px 0 42px}.panel{background:white;border:1px solid var(--line);bo
 .category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.category-link{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;text-align:center;box-shadow:var(--shadow);color:var(--ink)}.category-link strong{display:block;font-size:17px;color:var(--g2)}.category-link span{font-size:12px;color:var(--muted)}.category-section{margin:24px 0}.category-section .section-head{margin:0 0 10px}.category-section h2{font-size:19px;margin:0}.admin{border-top:4px solid var(--b)}.adminrow{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);padding:12px;border-radius:12px;margin:9px 0}.adminrow h3{margin:0;font-size:15px}.adminactions{display:flex;gap:7px;flex-wrap:wrap}.small{font-size:12px;padding:6px 11px}footer{background:#eaf1f3;color:#52666e;text-align:center;padding:22px;font-size:12px}
 @media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.filters,.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.category-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.filters,.formgrid{grid-template-columns:1fr}.span2,.span4{grid-column:auto}.panel{padding:15px}.hero{padding-top:25px}.gallery img{height:220px}.brand{font-size:20px}.visit-counter{font-size:11px}}
+.listing-form[hidden]{display:none!important}.form-close-row{display:flex;justify-content:flex-start;margin-bottom:10px}.form-close-row .btn{min-width:145px}
 .listing-form{border:1px solid var(--line);border-radius:16px;padding:17px;margin-top:18px;background:#fbfefd}.listing-form h3{margin:0 0 14px}.form-choice{margin:14px 0}.listing-form .msg{min-height:20px}
 /* ===== رَسا ملک | پوسته لوکس مشکی و طلایی ===== */
 :root{
@@ -225,22 +226,22 @@ hr{border-color:var(--demo-line)!important}
 <section class="panel" id="searchResultsPanel" hidden><h2>نتایج جست‌وجو</h2><div class="cards" id="searchResults"></div></section><section class="panel" id="comparePanel" hidden><div class="section-head"><h2>مقایسه ملک‌های انتخاب‌شده</h2><button class="btn light small" id="clearCompare" type="button">پاک کردن مقایسه</button></div><div id="compareContent"></div></section>
 <section class="panel" id="submit"><h2>ثبت درخواست یا آگهی</h2><p class="muted">هر گزینه فرم جداگانه دارد. اطلاعات پس از بررسی مدیر منتشر می‌شود.</p>
 <div class="category-grid form-choice"><a class="category-link" href="#rentForm"><strong>🏠 ثبت آگهی اجاره و رهن</strong><span>برای موجرها و مالکان</span></a><a class="category-link" href="#buyForm"><strong>🔎 ثبت تقاضای خرید</strong><span>برای خریداران ملک</span></a><a class="category-link" href="#saleForm"><strong>🏡 ثبت آگهی فروش</strong><span>برای فروشندگان ملک</span></a><a class="category-link" href="#tenantRequestForm"><strong>🔎 درخواست اجاره خانه یا مغازه</strong><span>برای مستأجران و متقاضیان اجاره</span></a></div>
-<form class="listing-form" id="rentForm" data-kind="rent"><h3>فرم ثبت آگهی اجاره و رهن</h3><div class="formgrid">
+<form class="listing-form" id="rentForm" hidden data-kind="rent"><h3>فرم ثبت آگهی اجاره و رهن</h3><div class="formgrid">
 <div class="field span2"><label>عنوان آگهی *</label><input name="title" required placeholder="مثلاً آپارتمان ۸۵ متری برای اجاره"></div>
 <div class="field"><label>نوع ملک *</label><select name="propertyType" required><option value="">انتخاب کنید</option><option>آپارتمان</option><option>خانه ویلایی</option><option>مغازه</option><option>زمین</option><option>باغ و ویلا</option><option>اداری</option><option>سایر</option></select></div>
 <div class="field"><label>نوع قرارداد *</label><select name="type" required><option value="">انتخاب کنید</option><option>رهن</option><option>اجاره</option><option>رهن و اجاره</option></select></div>
 <div class="field"><label>شهر *</label><input name="city" required placeholder="شهر"></div><div class="field"><label>محله</label><input name="area" placeholder="محله یا خیابان"></div><div class="field"><label>متراژ</label><input name="areaSize" inputmode="numeric" placeholder="متر"></div><div class="field"><label>تعداد خواب</label><select name="rooms"><option value="">انتخاب کنید</option><option>بدون خواب</option><option>۱</option><option>۲</option><option>۳</option><option>۴ یا بیشتر</option></select></div>
 <div class="field"><label>مبلغ رهن (تومان)</label><input name="deposit" inputmode="numeric" data-money-input autocomplete="off" placeholder="مثلاً ۵۰۰۰۰۰۰۰۰"></div><div class="field"><label>اجاره ماهانه (تومان)</label><input name="rent" inputmode="numeric" data-money-input autocomplete="off" placeholder="مثلاً ۱۵۰۰۰۰۰۰"></div><div class="field"><label>شماره تماس *</label><input name="phone" required inputmode="tel" placeholder="شماره آگهی‌دهنده"></div>
 <div class="field span4"><label>توضیحات ملک</label><textarea name="description" placeholder="امکانات، طبقه، شرایط اجاره و..."></textarea></div><div class="field span4"><label>تصاویر ملک (حداکثر ۲۰ عکس؛ هر عکس تا ۲۰ مگابایت، فشرده‌سازی خودکار)</label><input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple data-property-photos><div class="photo-selection" data-photo-preview aria-live="polite"><span class="photo-selection-hint">می‌توانید هم‌زمان تا ۲۰ عکس انتخاب کنید.</span></div></div></div><div class="actions"><button class="btn" type="submit">ثبت آگهی اجاره و رهن</button></div><div class="msg" role="status"></div></form>
-<form class="listing-form" id="buyForm" data-kind="buy"><h3>فرم ثبت تقاضای خرید ملک</h3><div class="formgrid">
+<form class="listing-form" id="buyForm" hidden data-kind="buy"><h3>فرم ثبت تقاضای خرید ملک</h3><div class="formgrid">
 <div class="field"><label>نام و نام خانوادگی *</label><input name="buyerName" required placeholder="نام خریدار"></div><div class="field"><label>شماره تماس *</label><input name="phone" required inputmode="tel" placeholder="شماره تماس"></div><div class="field"><label>نوع ملک موردنیاز *</label><select name="propertyType" required><option value="">انتخاب کنید</option><option>آپارتمان</option><option>خانه ویلایی</option><option>زمین</option><option>مغازه</option><option>باغ و ویلا</option><option>اداری</option><option>سایر</option></select></div><div class="field"><label>بودجه خرید (تومان) *</label><input name="price" required inputmode="numeric" data-money-input autocomplete="off" placeholder="مثلاً ۵۰۰۰۰۰۰۰۰۰"></div>
 <div class="field"><label>شهر موردنظر *</label><input name="city" required placeholder="شهر"></div><div class="field"><label>محله موردنظر</label><input name="area" placeholder="محله یا محدوده"></div><div class="field"><label>متراژ موردنیاز</label><input name="areaSize" inputmode="numeric" placeholder="متر"></div><div class="field"><label>تعداد خواب</label><select name="rooms"><option value="">مهم نیست</option><option>بدون خواب</option><option>۱</option><option>۲</option><option>۳</option><option>۴ یا بیشتر</option></select></div>
 <div class="field span4"><label>توضیحات و شرایط موردنظر</label><textarea name="description" placeholder="شرایط و ویژگی‌های ملک دلخواه..."></textarea></div></div><div class="actions"><button class="btn blue" type="submit">ثبت تقاضای خرید</button></div><div class="msg" role="status"></div></form>
-<form class="listing-form" id="saleForm" data-kind="sale"><h3>فرم ثبت آگهی فروش</h3><div class="formgrid">
+<form class="listing-form" id="saleForm" hidden data-kind="sale"><h3>فرم ثبت آگهی فروش</h3><div class="formgrid">
 <div class="field span2"><label>عنوان آگهی *</label><input name="title" required placeholder="مثلاً فروش آپارتمان ۱۲۰ متری"></div><div class="field"><label>نوع ملک *</label><select name="propertyType" required><option value="">انتخاب کنید</option><option>آپارتمان</option><option>خانه ویلایی</option><option>زمین</option><option>مغازه</option><option>باغ و ویلا</option><option>اداری</option><option>سایر</option></select></div>
 <div class="field"><label>قیمت فروش (تومان) *</label><input name="price" required inputmode="numeric" data-money-input autocomplete="off" placeholder="مثلاً ۵۰۰۰۰۰۰۰۰۰"></div><div class="field"><label>شهر *</label><input name="city" required placeholder="شهر"></div><div class="field"><label>محله</label><input name="area" placeholder="محله یا خیابان"></div><div class="field"><label>متراژ</label><input name="areaSize" inputmode="numeric" placeholder="متر"></div><div class="field"><label>تعداد خواب</label><select name="rooms"><option value="">انتخاب کنید</option><option>بدون خواب</option><option>۱</option><option>۲</option><option>۳</option><option>۴ یا بیشتر</option></select></div><div class="field"><label>شماره تماس *</label><input name="phone" required inputmode="tel" placeholder="شماره فروشنده"></div>
 <div class="field span4"><label>توضیحات ملک</label><textarea name="description" placeholder="امکانات، وضعیت سند، سال ساخت و..."></textarea></div><div class="field span4"><label>تصاویر ملک (حداکثر ۲۰ عکس؛ هر عکس تا ۲۰ مگابایت، فشرده‌سازی خودکار)</label><input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple data-property-photos><div class="photo-selection" data-photo-preview aria-live="polite"><span class="photo-selection-hint">می‌توانید هم‌زمان تا ۲۰ عکس انتخاب کنید.</span></div></div></div><div class="actions"><button class="btn" type="submit">ثبت آگهی فروش</button></div><div class="msg" role="status"></div></form>
-<form class="listing-form" id="tenantRequestForm" data-kind="tenant-request">
+<form class="listing-form" id="tenantRequestForm" hidden data-kind="tenant-request">
 <h3>فرم ثبت درخواست اجاره خانه یا مغازه</h3>
 <p class="muted">اطلاعات تماس شما محرمانه است و فقط در پنل مدیریت رَسا ملک نمایش داده می‌شود.</p>
 <div class="formgrid">
@@ -512,4 +513,57 @@ if ("serviceWorker" in navigator) {
 <script id="rasa-multi-photo-picker">
 function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?.querySelector('[data-photo-preview]');if(!host)return;host.innerHTML='';const files=Array.from(input.files||[]);if(!files.length){host.innerHTML='<span class="photo-selection-hint">می‌توانید هم‌زمان تا ۲۰ عکس انتخاب کنید.</span>';return}const count=document.createElement('div');count.className='photo-selection-count';count.textContent=files.length.toLocaleString('fa-IR')+' عکس از ۲۰ عکس انتخاب شده';host.appendChild(count);files.forEach((file,index)=>{const tile=document.createElement('div');tile.className='photo-thumb';const img=document.createElement('img');img.alt='پیش‌نمایش عکس '+(index+1);const url=URL.createObjectURL(file);img.src=url;img.onload=()=>URL.revokeObjectURL(url);const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.setAttribute('aria-label','حذف عکس '+(index+1));remove.dataset.removePhoto=String(index);tile.append(img,remove);host.appendChild(tile)})}document.addEventListener('change',e=>{const input=e.target.closest('input[data-property-photos]');if(!input)return;const files=Array.from(input.files||[]);if(files.length>20){alert('حداکثر ۲۰ عکس برای هر آگهی مجاز است.');input.value='';renderSelectedPropertyPhotos(input);return}renderSelectedPropertyPhotos(input)});document.addEventListener('click',e=>{const remove=e.target.closest('button[data-remove-photo]');if(!remove)return;const input=remove.closest('.field')?.querySelector('input[data-property-photos]');if(!input)return;const dt=new DataTransfer();Array.from(input.files||[]).forEach((file,index)=>{if(index!==Number(remove.dataset.removePhoto))dt.items.add(file)});input.files=dt.files;renderSelectedPropertyPhotos(input)});
 </script>
+
+<script id="rasa-form-toggle">
+(function(){
+  const ids = ["rentForm","buyForm","saleForm","tenantRequestForm"];
+  const forms = ids.map(id => document.getElementById(id)).filter(Boolean);
+  const choices = document.querySelector(".form-choice");
+  if (!choices || forms.length !== 4) return;
+
+  forms.forEach(form => {
+    if (!form.querySelector(".form-close-row")) {
+      const row = document.createElement("div");
+      row.className = "form-close-row";
+      row.innerHTML = '<button type="button" class="btn light form-close-button">بازگشت به چهار گزینه</button>';
+      form.insertBefore(row, form.firstChild);
+    }
+    form.hidden = true;
+  });
+
+  function closeForms(scrollToChoices) {
+    forms.forEach(form => { form.hidden = true; });
+    if (scrollToChoices) {
+      history.replaceState(null, "", location.pathname + location.search + "#submit");
+      document.getElementById("submit")?.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+  }
+
+  function openForm(id, updateAddress) {
+    const target = document.getElementById(id);
+    if (!target || !forms.includes(target)) return;
+    forms.forEach(form => { form.hidden = form !== target; });
+    if (updateAddress) history.replaceState(null, "", location.pathname + location.search + "#" + id);
+    target.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+
+  choices.addEventListener("click", function(event) {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const id = link.getAttribute("href").slice(1);
+    if (!ids.includes(id)) return;
+    event.preventDefault();
+    openForm(id, true);
+  });
+
+  document.addEventListener("click", function(event) {
+    if (!event.target.closest(".form-close-button")) return;
+    closeForms(true);
+  });
+
+  const requested = location.hash.slice(1);
+  if (ids.includes(requested)) openForm(requested, false);
+})();
+</script>
+
 </body></html>
