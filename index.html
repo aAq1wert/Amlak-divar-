@@ -316,16 +316,19 @@ function formatMoneyInput(input){
  const start=input.selectionStart??raw.length;
  const digitsBefore=faNum(raw.slice(0,start)).replace(/[^0-9]/g,'').length;
  const digits=faNum(raw).replace(/[^0-9]/g,'');
- const formatted=digits?Number(digits).toLocaleString('fa-IR',{useGrouping:true,maximumFractionDigits:0}):'';
+ // گروه‌بندی دستی برای نمایش یکسان در همه مرورگرها: ۵٬۰۰۰٬۰۰۰٬۰۰۰
+ const grouped=digits.replace(/\B(?=(\d{3})+(?!\d))/g,'٬');
+ const formatted=grouped.replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
  if(formatted===raw)return;
  input.value=formatted;
  let pos=0,count=0;
- while(pos<formatted.length&&count<digitsBefore){if(/[۰-۹0-9]/.test(formatted[pos]))count++;pos++}
+ while(pos<formatted.length&&count<digitsBefore){if(/[۰-۹]/.test(formatted[pos]))count++;pos++}
  if(document.activeElement===input){try{input.setSelectionRange(pos,pos)}catch{}}
 }
 document.querySelectorAll('[data-money-input]').forEach(input=>{
  input.addEventListener('input',()=>formatMoneyInput(input));
  input.addEventListener('blur',()=>formatMoneyInput(input));
+ formatMoneyInput(input);
 });
 
 const val=id=>$(id).value.trim();
