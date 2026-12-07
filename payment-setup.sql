@@ -1,54 +1,35 @@
 -- راه‌اندازی پرداخت کارت‌به‌کارت رَسا ملک
 -- نسخه هماهنگ با جدول properties فعلی: id از نوع bigint و image_urls از نوع text
 
--- 1) تابع امن ثبت آگهی در وضعیت انتظار پرداخت
+-- 1) تابع ثبت آگهی متصل به حساب کاربر
 create or replace function public.create_property_pending(
-  p_title text,
-  p_type text,
-  p_property_type text,
-  p_city text,
-  p_area text,
-  p_area_size numeric,
-  p_rooms text,
-  p_price numeric,
-  p_deposit numeric,
-  p_rent numeric,
-  p_phone text,
-  p_description text,
-  p_image_urls text
+  p_title text,p_type text,p_property_type text,p_city text,p_area text,
+  p_area_size numeric,p_rooms text,p_price numeric,p_deposit numeric,
+  p_rent numeric,p_phone text,p_description text,p_image_urls text
 )
-returns text
-language plpgsql
-security definer
-set search_path = public
-as $$
-declare
-  v_id bigint;
+returns text language plpgsql security definer set search_path = public
+as $
+declare v_id bigint;
 begin
+  if auth.uid() is null then raise exception 'برای ثبت آگهی ابتدا وارد حساب کاربری شوید'; end if;
   if nullif(trim(coalesce(p_title,'')), '') is null
      or nullif(trim(coalesce(p_city,'')), '') is null
      or nullif(trim(coalesce(p_phone,'')), '') is null then
     raise exception 'عنوان، شهر و شماره تماس الزامی است';
   end if;
-
   insert into public.properties (
-    title, type, property_type, city, area, area_size, rooms,
-    price, deposit, rent, phone, description, image_urls, approval_status
-  )
-  values (
-    p_title, p_type, p_property_type, p_city, p_area, p_area_size, p_rooms,
-    p_price, p_deposit, p_rent, p_phone, p_description,
-    coalesce(p_image_urls, '[]'),
-    case when p_type = 'خرید' then 'approved' else 'pending' end
-  )
-  returning id into v_id;
-
+    title,type,property_type,city,area,area_size,rooms,price,deposit,rent,
+    phone,description,image_urls,approval_status,owner_id,reposted_at
+  ) values (
+    p_title,p_type,p_property_type,p_city,p_area,p_area_size,p_rooms,p_price,
+    p_deposit,p_rent,p_phone,p_description,coalesce(p_image_urls,'[]'),
+    case when p_type='خرید' then 'approved' else 'pending' end,auth.uid(),null
+  ) returning id into v_id;
   return v_id::text;
 end;
-$$;
-
-revoke all on function public.create_property_pending(text,text,text,text,text,numeric,text,numeric,numeric,numeric,text,text,text) from public;
-grant execute on function public.create_property_pending(text,text,text,text,text,numeric,text,numeric,numeric,numeric,text,text,text) to anon, authenticated;
+$;
+revoke all on function public.create_property_pending(text,text,text,text,text,numeric,text,numeric,numeric,numeric,text,text,text) from public,anon;
+grant execute on function public.create_property_pending(text,text,text,text,text,numeric,text,numeric,numeric,numeric,text,text,text) to authenticated;
 
 
 -- 2) تابع تشخیص آگهی در انتظار پرداخت
