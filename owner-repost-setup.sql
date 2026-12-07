@@ -103,7 +103,7 @@ begin
   delete from public.properties where id::text=p_property_id and approval_status='approved';
   return true;
 end;
-$;
+$$;
 revoke all on function public.admin_delete_property(text) from public,anon;
 grant execute on function public.admin_delete_property(text) to authenticated;
 
