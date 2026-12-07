@@ -896,7 +896,14 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
   const {data,error}=await client.from('rasa_member_profiles').select('full_name,mobile').eq('user_id',member.id).maybeSingle();
   if(error){msg('rasa-member-msg','پروفایل دریافت نشد. ابتدا فایل rasa-wheel-setup.sql را در Supabase اجرا کنید. '+error.message);return}
   profile=data;
-  if(!profile){msg('rasa-member-msg','حساب وارد شده پروفایل ندارد. با پشتیبانی رسا ملک تماس بگیرید.');show('rasa-auth-forms');hide('rasa-member-dashboard');return}
+  if(!profile){
+   const meta=member.user_metadata||{},metaMobile=normalizeMobile(meta.mobile),metaName=String(meta.full_name||'').trim();
+   if(metaMobile&&metaName){
+    const created=await client.from('rasa_member_profiles').insert({user_id:member.id,full_name:metaName,mobile:metaMobile}).select('full_name,mobile').single();
+    if(!created.error)profile=created.data;
+   }
+   if(!profile){msg('rasa-member-msg','پروفایل حساب ساخته نشد: '+(error?.message||'اطلاعات ثبت‌نام در دسترس نیست')+'؛ با پشتیبانی رسا ملک تماس بگیرید.');show('rasa-auth-forms');hide('rasa-member-dashboard');return}
+  }
   hide('rasa-auth-forms');show('rasa-member-dashboard');
   $('rasa-member-welcome').textContent='سلام '+profile.full_name+' عزیز؛ به حساب رسا ملک خوش آمدید.';
   $('rasa-member-info').innerHTML='<p class="rasa-muted">شماره ثبت‌شده: '+safe(profile.mobile)+' (تأییدنشده)</p>';
@@ -928,7 +935,7 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
    const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name:fullName,mobile}}});
    if(error)throw error;
    if(!data.user)throw new Error('حساب ایجاد نشد؛ دوباره تلاش کنید.');
-   if(!data.session){msg('rasa-member-msg','حساب ایجاد شد، اما ورود خودکار انجام نشد. در Supabase گزینه Confirm email باید خاموش باشد؛ سپس با همان شماره و رمز وارد شوید.');return}
+   if(!data.session){msg('rasa-member-msg','حساب ایجاد شد. ایمیل تأیید را از صندوق ورودی باز کنید؛ سپس با ایمیل و رمز عبور وارد شوید.');return}
    await saveProfile(data.user,fullName,mobile);await loadProfile();msg('rasa-member-msg','حساب شما با موفقیت ساخته شد. خوش آمدید!');
   }catch(err){msg('rasa-member-msg','ثبت‌نام انجام نشد: '+err.message)}
   finally{if(btn)btn.disabled=false}
