@@ -498,7 +498,7 @@ hr{border-color:var(--demo-line)!important}
    <form id="rasa-signup-form">
     <label for="rasa-fullname">نام و نام خانوادگی</label><input id="rasa-fullname" required minlength="2" maxlength="100" autocomplete="name" placeholder="نام شما">
     <label for="rasa-signup-mobile">شماره موبایل</label><input id="rasa-signup-mobile" required inputmode="tel" autocomplete="tel" pattern="09[0-9]{9}" maxlength="11" placeholder="09123456789">
-    <label for="rasa-signup-email">ایمیل واقعی برای ورود و بازیابی رمز</label><input id="rasa-signup-email" type="email" required autocomplete="email" placeholder="name@gmail.com">
+    <label for="rasa-signup-email">ایمیل (اختیاری؛ برای بازیابی رمز مفید است)</label><input id="rasa-signup-email" type="email" autocomplete="email" placeholder="در صورت داشتن ایمیل وارد کنید">
     <label for="rasa-signup-password">رمز عبور (حداقل ۸ کاراکتر)</label><input id="rasa-signup-password" required type="password" minlength="8" autocomplete="new-password">
     <button class="rasa-btn" type="submit">ساخت حساب رایگان</button>
    </form>
@@ -966,16 +966,17 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
  ['rasa-member-modal','rasa-wheel-modal'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target===$(id))hide(id)}));
  $('rasa-show-login').onclick=()=>authMode('login');$('rasa-show-signup').onclick=()=>authMode('signup');
  $('rasa-signup-form').addEventListener('submit',async e=>{
-  e.preventDefault();const fullName=$('rasa-fullname').value.trim(),mobile=normalizeMobile($('rasa-signup-mobile').value),email=$('rasa-signup-email').value.trim().toLowerCase(),password=$('rasa-signup-password').value;
+  e.preventDefault();const fullName=$('rasa-fullname').value.trim(),mobile=normalizeMobile($('rasa-signup-mobile').value),providedEmail=$('rasa-signup-email').value.trim().toLowerCase(),password=$('rasa-signup-password').value;
   if(!mobile){msg('rasa-member-msg','شماره موبایل باید به شکل 09123456789 باشد.');return}
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg('rasa-member-msg','ایمیل واقعی و معتبر وارد کنید.');return}
+  if(providedEmail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(providedEmail)){msg('rasa-member-msg','ایمیل واردشده معتبر نیست؛ یا آن را اصلاح کنید یا خالی بگذارید.');return}
   if(password.length<8){msg('rasa-member-msg','رمز عبور باید حداقل ۸ کاراکتر باشد.');return}
+  const email=providedEmail||authEmail(mobile);
   const btn=e.submitter; if(btn)btn.disabled=true;msg('rasa-member-msg','در حال ساخت حساب…');
   try{
    const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name:fullName,mobile}}});
    if(error)throw error;
    if(!data.user)throw new Error('حساب ایجاد نشد؛ دوباره تلاش کنید.');
-   if(!data.session){msg('rasa-member-msg','حساب ایجاد شد. ایمیل تأیید را از صندوق ورودی باز کنید؛ سپس با ایمیل و رمز عبور وارد شوید.');return}
+   if(!data.session){msg('rasa-member-msg',providedEmail?'حساب ایجاد شد. ایمیل تأیید را باز کنید؛ سپس وارد شوید.':'حساب ایجاد شد، اما تأیید ایمیل در تنظیمات Supabase فعال است. مدیر سایت باید تأیید ایمیل را غیرفعال کند تا ثبت‌نام فقط با شماره و رمز کامل شود.');return}
    await saveProfile(data.user,fullName,mobile);await loadProfile();msg('rasa-member-msg','حساب شما با موفقیت ساخته شد. خوش آمدید!');
   }catch(err){msg('rasa-member-msg','ثبت‌نام انجام نشد: '+err.message)}
   finally{if(btn)btn.disabled=false}
