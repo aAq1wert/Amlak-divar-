@@ -387,8 +387,8 @@ hr{border-color:var(--demo-line)!important}
   </div>
   <div id="rasa-member-dashboard" hidden>
    <p id="rasa-member-welcome"></p>
-   <div class="rasa-tabs"><button class="rasa-btn" id="rasa-open-wheel" type="button">چرخاندن گردونه</button><button class="rasa-btn secondary" id="rasa-load-wallet" type="button">کیف پول من</button></div>
-   <div id="rasa-member-info"></div><div id="rasa-wallet-list"></div>
+   <div class="rasa-tabs"><button class="rasa-btn" id="rasa-open-wheel" type="button">چرخاندن گردونه</button><button class="rasa-btn secondary" id="rasa-load-wallet" type="button">کیف پول من</button><button class="rasa-btn secondary" id="rasa-load-history" type="button">سوابق چرخش</button></div>
+   <div id="rasa-member-info"></div><div id="rasa-wallet-list"></div><div id="rasa-member-history"></div>
    <button class="rasa-btn secondary" id="rasa-member-logout" type="button">خروج از حساب</button>
   </div>
   <div class="rasa-msg" id="rasa-member-msg" role="status" aria-live="polite"></div>
@@ -775,6 +775,15 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
   root.innerHTML='<h3>کیف پول جوایز</h3>'+(data?.length?data.map(x=>'<div class="rasa-wallet-item"><b>'+safe(x.title)+'</b><p>'+safe(x.description)+'</p><small>وضعیت: '+({available:'قابل استفاده',used:'استفاده شده',expired:'منقضی',cancelled:'لغو شده'}[x.status]||x.status)+' · '+new Date(x.created_at).toLocaleDateString('fa-IR')+'</small></div>').join(''):'<p class="rasa-muted">هنوز جایزه‌ای دریافت نکرده‌اید.</p>');
  }
  $('rasa-load-wallet').onclick=loadWallet;
+
+ async function loadMemberHistory(){
+  if(!member)return;const root=$('rasa-member-history');root.innerHTML='<p class="rasa-muted">در حال دریافت سوابق…</p>';
+  const {data,error}=await client.from('rasa_wheel_spins').select('prize_title,prize_description,created_at').eq('user_id',member.id).order('created_at',{ascending:false}).limit(50);
+  if(error){root.textContent='خطا در دریافت سوابق: '+error.message;return}
+  root.innerHTML='<h3>سوابق گردونه</h3>'+(data?.length?data.map(x=>'<div class="rasa-wallet-item"><b>'+safe(x.prize_title)+'</b><p>'+safe(x.prize_description)+'</p><small>'+new Date(x.created_at).toLocaleString('fa-IR')+'</small></div>').join(''):'<p class="rasa-muted">هنوز چرخشی ثبت نشده است.</p>');
+ }
+ $('rasa-load-history').onclick=loadMemberHistory;
+
  async function loadWheel(){
   const {data,error}=await client.from('rasa_wheel_prizes').select('id,title,description,probability_weight').eq('active',true).order('id');
   if(error){msg('rasa-wheel-result','خطا در دریافت جوایز. ابتدا فایل SQL گردونه را در Supabase اجرا کنید. '+error.message);return false}
@@ -812,7 +821,7 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
  // Admin prize controls are added only after the existing admin role check succeeds.
  const adminArea=$('adminArea');
  if(adminArea){
-  const panel=document.createElement('section');panel.id='rasa-wheel-admin';panel.innerHTML='<hr><h3>مدیریت گردونه شانس رسا ملک</h3><p class="rasa-muted">جوایز را تعریف و موجودی و احتمال را تنظیم کنید. جایزه‌ها پس از فعال‌سازی برای کاربران نمایش داده می‌شوند.</p><form id="rasa-prize-form" class="filters"><div class="field"><label>عنوان جایزه</label><input name="title" required maxlength="120"></div><div class="field"><label>توضیحات</label><input name="description" maxlength="500"></div><div class="field"><label>نوع جایزه</label><select name="reward_type"><option value="service">خدمات</option><option value="discount">تخفیف درصدی</option><option value="credit">اعتبار تومانی</option></select></div><div class="field"><label>مقدار جایزه</label><input name="reward_value" type="number" min="0" step="1" value="0"></div><div class="field"><label>وزن احتمال (بیشتر = شانس بیشتر)</label><input name="probability_weight" type="number" min="1" max="100000" value="10" required></div><div class="field"><label>موجودی (خالی = نامحدود)</label><input name="stock" type="number" min="0" placeholder="مثلاً ۲۰"></div></div><div class="actions"><button class="btn blue" type="submit">افزودن جایزه</button></div><div class="msg" id="rasa-admin-prize-msg"></div></form><div id="rasa-admin-prize-list"></div>';
+  const panel=document.createElement('section');panel.id='rasa-wheel-admin';panel.innerHTML='<hr><h3>مدیریت گردونه شانس رسا ملک</h3><p class="rasa-muted">جوایز را تعریف و موجودی و احتمال را تنظیم کنید. جایزه‌ها پس از فعال‌سازی برای کاربران نمایش داده می‌شوند.</p><form id="rasa-prize-form" class="filters"><div class="field"><label>عنوان جایزه</label><input name="title" required maxlength="120"></div><div class="field"><label>توضیحات</label><input name="description" maxlength="500"></div><div class="field"><label>نوع جایزه</label><select name="reward_type"><option value="service">خدمات</option><option value="discount">تخفیف درصدی</option><option value="credit">اعتبار تومانی</option></select></div><div class="field"><label>مقدار جایزه</label><input name="reward_value" type="number" min="0" step="1" value="0"></div><div class="field"><label>وزن احتمال (بیشتر = شانس بیشتر)</label><input name="probability_weight" type="number" min="1" max="100000" value="10" required></div><div class="field"><label>موجودی (خالی = نامحدود)</label><input name="stock" type="number" min="0" placeholder="مثلاً ۲۰"></div></div><div class="actions"><button class="btn blue" type="submit">افزودن جایزه</button></div><div class="msg" id="rasa-admin-prize-msg"></div></form><div id="rasa-admin-prize-list"></div><hr><h3>سوابق برندگان گردونه</h3><div id="rasa-admin-spin-list"></div><hr><h3>کیف پول کاربران و تحویل جوایز</h3><div id="rasa-admin-wallet-list"></div>';
   adminArea.appendChild(panel);
   async function adminLoadPrizes(){
    const root=$('rasa-admin-prize-list');const {data,error}=await client.from('rasa_wheel_prizes').select('*').order('id');
@@ -832,9 +841,36 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
    if(error)msg('rasa-admin-prize-msg','ذخیره نشد: '+error.message);else msg('rasa-admin-prize-msg','تنظیمات جایزه ذخیره شد.');
    b.disabled=false;
   });
+
+  async function adminLoadWheelHistory(){
+   const root=$('rasa-admin-spin-list');if(!root)return;
+   const {data,error}=await client.from('rasa_wheel_spins').select('id,user_id,prize_title,created_at').order('created_at',{ascending:false}).limit(150);
+   if(error){root.textContent='خطا در دریافت سوابق برندگان: '+error.message;return}
+   const ids=[...new Set((data||[]).map(x=>x.user_id))];
+   const profiles=ids.length?(await client.from('rasa_member_profiles').select('user_id,full_name,mobile').in('user_id',ids)).data||[]:[];
+   const byId=Object.fromEntries(profiles.map(x=>[x.user_id,x]));
+   root.innerHTML=(data||[]).map(x=>{const p=byId[x.user_id]||{};return '<div class="rasa-wallet-item"><b>'+safe(x.prize_title)+'</b><p>'+safe(p.full_name||'کاربر')+' · '+safe(p.mobile||'شماره نامشخص')+'</p><small>'+new Date(x.created_at).toLocaleString('fa-IR')+'</small></div>'}).join('')||'<p class="rasa-muted">هنوز برنده‌ای ثبت نشده است.</p>';
+  }
+  async function adminLoadWallet(){
+   const root=$('rasa-admin-wallet-list');if(!root)return;
+   const {data,error}=await client.from('rasa_member_wallet').select('id,user_id,title,description,status,created_at').order('created_at',{ascending:false}).limit(150);
+   if(error){root.textContent='خطا در دریافت کیف پول کاربران: '+error.message;return}
+   const ids=[...new Set((data||[]).map(x=>x.user_id))];
+   const profiles=ids.length?(await client.from('rasa_member_profiles').select('user_id,full_name,mobile').in('user_id',ids)).data||[]:[];
+   const byId=Object.fromEntries(profiles.map(x=>[x.user_id,x]));
+   root.innerHTML=(data||[]).map(x=>{const p=byId[x.user_id]||{};return '<div class="rasa-wallet-item"><b>'+safe(x.title)+'</b><p>'+safe(p.full_name||'کاربر')+' · '+safe(p.mobile||'')+'</p><small>وضعیت: '+({available:'قابل استفاده',used:'استفاده شده',expired:'منقضی',cancelled:'لغو شده'}[x.status]||x.status)+'</small>'+(x.status==='available'?'<button class="btn light small" type="button" data-wallet-used="'+x.id+'">ثبت استفاده / تحویل</button>':'')+'</div>'}).join('')||'<p class="rasa-muted">کیف پولی ثبت نشده است.</p>';
+  }
+  $('rasa-admin-wallet-list').addEventListener('click',async e=>{
+   const b=e.target.closest('[data-wallet-used]');if(!b)return;
+   if(!confirm('آیا جایزه واقعاً به کاربر تحویل یا استفاده شده است؟'))return;
+   b.disabled=true;const {error}=await client.from('rasa_member_wallet').update({status:'used',used_at:new Date().toISOString()}).eq('id',Number(b.dataset.walletUsed));
+   if(error){msg('rasa-admin-prize-msg','ثبت تحویل انجام نشد: '+error.message);b.disabled=false;return}
+   msg('rasa-admin-prize-msg','تحویل جایزه ثبت شد.');await adminLoadWallet();
+  });
+
   const originalCheckAdmin=window.checkAdmin;
   // Existing admin flow invokes this function internally; load prize panel on login via auth state below.
-  client.auth.onAuthStateChange((event,session)=>{if(session?.user)setTimeout(async()=>{const {data}=await client.from('admin_users').select('user_id').eq('user_id',session.user.id).maybeSingle();if(data)adminLoadPrizes()},0)});
+  client.auth.onAuthStateChange((event,session)=>{if(session?.user)setTimeout(async()=>{const {data}=await client.from('admin_users').select('user_id').eq('user_id',session.user.id).maybeSingle();if(data){adminLoadPrizes();adminLoadWheelHistory();adminLoadWallet()}},0)});
  }
  client.auth.onAuthStateChange((event,session)=>{if(!session){member=null;profile=null;hide('rasa-member-dashboard');show('rasa-auth-forms')}});
 })();
