@@ -8,7 +8,7 @@ create or replace function public.create_property_pending(
   p_rent numeric,p_phone text,p_description text,p_image_urls text
 )
 returns text language plpgsql security definer set search_path = public
-as $
+as $$
 declare v_id bigint;
 begin
   if auth.uid() is null then raise exception 'برای ثبت آگهی ابتدا وارد حساب کاربری شوید'; end if;
@@ -27,10 +27,9 @@ begin
   ) returning id into v_id;
   return v_id::text;
 end;
-$;
+$$;
 revoke all on function public.create_property_pending(text,text,text,text,text,numeric,text,numeric,numeric,numeric,text,text,text) from public,anon;
 grant execute on function public.create_property_pending(text,text,text,text,text,numeric,text,numeric,numeric,numeric,text,text,text) to authenticated;
-
 
 -- 2) تابع تشخیص آگهی در انتظار پرداخت
 create or replace function public.is_pending_property(p_property_id bigint)
