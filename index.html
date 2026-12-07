@@ -448,7 +448,7 @@ if(db){updateVisitCounter();loadAds();checkAdmin();db.auth.onAuthStateChange(()=
 let deferredInstallPrompt = null;
 const installAppBtn = document.getElementById("installAppBtn");
 const appIsInstalled = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-if (appIsInstalled && installAppBtn) installAppBtn.hidden = true;
+// دکمه نصب همیشه در نوار بالای سایت نمایش داده می‌شود؛ حتی اگر اپ قبلاً نصب شده باشد.
 window.addEventListener("beforeinstallprompt", (event) => {
   event.preventDefault();
   deferredInstallPrompt = event;
@@ -456,6 +456,10 @@ window.addEventListener("beforeinstallprompt", (event) => {
 });
 if (installAppBtn) {
   installAppBtn.addEventListener("click", async () => {
+    if (appIsInstalled) {
+      alert("اپلیکیشن رَسا ملک روی این دستگاه نصب شده است.");
+      return;
+    }
     if (deferredInstallPrompt) {
       deferredInstallPrompt.prompt();
       const choice = await deferredInstallPrompt.userChoice;
