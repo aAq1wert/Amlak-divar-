@@ -31,8 +31,11 @@ create table if not exists public.rasa_wheel_spins (
   prize_description text not null default '',
   week_start date not null,
   created_at timestamptz not null default now(),
+  admin_hidden boolean not null default false,
   unique(user_id, week_start)
 );
+alter table public.rasa_wheel_spins
+  add column if not exists admin_hidden boolean not null default false;
 create index if not exists rasa_wheel_spins_user_created_idx
   on public.rasa_wheel_spins(user_id, created_at desc);
 
@@ -95,6 +98,10 @@ drop policy if exists "members read own spins" on public.rasa_wheel_spins;
 create policy "members read own spins" on public.rasa_wheel_spins
 for select to authenticated using (user_id = auth.uid() or public.rasa_is_admin());
 
+drop policy if exists "admins hide spin history" on public.rasa_wheel_spins;
+create policy "admins hide spin history" on public.rasa_wheel_spins
+for update to authenticated using (public.rasa_is_admin()) with check (public.rasa_is_admin());
+
 drop policy if exists "members read own wallet" on public.rasa_member_wallet;
 create policy "members read own wallet" on public.rasa_member_wallet
 for select to authenticated using (user_id = auth.uid() or public.rasa_is_admin());
@@ -103,8 +110,14 @@ drop policy if exists "admins update wallet" on public.rasa_member_wallet;
 create policy "admins update wallet" on public.rasa_member_wallet
 for update to authenticated using (public.rasa_is_admin()) with check (public.rasa_is_admin());
 
+drop policy if exists "admins delete wallet items" on public.rasa_member_wallet;
+create policy "admins delete wallet items" on public.rasa_member_wallet
+for delete to authenticated using (public.rasa_is_admin());
+
 grant select on public.rasa_member_profiles, public.rasa_wheel_prizes,
   public.rasa_wheel_spins, public.rasa_member_wallet to authenticated;
+grant update on public.rasa_wheel_spins to authenticated;
+grant delete on public.rasa_member_wallet to authenticated;
 grant select on public.rasa_wheel_prizes to anon;
 grant insert, update on public.rasa_member_profiles to authenticated;
 grant insert, update, delete on public.rasa_wheel_prizes to authenticated;
