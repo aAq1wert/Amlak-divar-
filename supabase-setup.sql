@@ -29,6 +29,9 @@ alter table public.properties add column if not exists rent numeric;
 alter table public.properties add column if not exists image_urls jsonb not null default '[]'::jsonb;
 alter table public.properties add column if not exists approval_status text not null default 'pending';
 alter table public.properties add column if not exists created_at timestamptz not null default now();
+alter table public.properties add column if not exists owner_id uuid references auth.users(id) on delete set null;
+alter table public.properties add column if not exists reposted_at timestamptz;
+alter table public.properties add column if not exists display_order_at timestamptz generated always as (coalesce(reposted_at,created_at)) stored;
 
 
 create table if not exists public.rental_requests (
@@ -56,7 +59,8 @@ create table if not exists public.admin_users (
 alter table public.properties enable row level security;
 alter table public.admin_users enable row level security;
 
-grant select, insert, update, delete on public.properties to anon, authenticated;
+grant select on public.properties to anon, authenticated;
+grant update, delete on public.properties to authenticated;
 grant select on public.admin_users to authenticated;
 
 drop policy if exists "public can read approved properties" on public.properties;
@@ -64,8 +68,7 @@ create policy "public can read approved properties" on public.properties
 for select to anon, authenticated using (approval_status = 'approved' or exists (select 1 from public.admin_users au where au.user_id = auth.uid()));
 
 drop policy if exists "public can submit pending properties" on public.properties;
-create policy "public can submit pending properties" on public.properties
-for insert to anon, authenticated with check (approval_status = 'pending');
+revoke insert on public.properties from anon, authenticated;
 
 drop policy if exists "admins can update properties" on public.properties;
 create policy "admins can update properties" on public.properties
