@@ -130,6 +130,9 @@ begin
   if v_uid is null then
     raise exception 'برای چرخاندن گردونه ابتدا وارد حساب شوید.';
   end if;
+  if not exists (select 1 from public.rasa_member_profiles mp where mp.user_id = v_uid) then
+    raise exception 'ابتدا ثبت‌نام خود را در رسا ملک کامل کنید.';
+  end if;
 
   perform pg_advisory_xact_lock(hashtextextended(v_uid::text || ':' || v_week::text, 0));
 
