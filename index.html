@@ -418,10 +418,39 @@ hr{border-color:var(--demo-line)!important}
   background:#d8f1e2!important;color:#145b43!important;border:1px solid #9bcdb0!important;
   border-radius:10px!important;padding:9px 14px!important;font-weight:800!important;
 }
+
+/* شمارنده مکانیکی مشکی و طلایی رسا ملک */
+.visit-counter{
+  display:inline-flex!important;align-items:center!important;gap:9px!important;
+  margin-top:9px!important;padding:8px 12px!important;
+  border:1px solid #d5ad58!important;border-radius:12px!important;
+  background:linear-gradient(145deg,#29251d 0%,#101114 48%,#050506 100%)!important;
+  color:#f3dfb2!important;box-shadow:inset 0 1px 0 #fff2c044,0 4px 14px #000b,0 0 12px #c79a3a22!important;
+  direction:rtl!important;font-size:12px!important;font-weight:800!important;
+}
+.visit-counter .visit-eye{font-size:15px!important;color:#f2cc75!important;text-shadow:0 0 8px #d8a83d88!important}
+.visit-counter .visit-label{color:#f2dfb9!important;white-space:nowrap!important}
+.visit-counter .visit-number{
+  display:inline-block!important;min-width:76px!important;padding:4px 9px!important;
+  border:1px solid #9b742d!important;border-radius:7px!important;
+  background:linear-gradient(180deg,#17130b,#050505)!important;
+  color:#ffd45e!important;font-family:ui-monospace,Consolas,monospace!important;
+  font-size:17px!important;font-weight:900!important;letter-spacing:1px!important;
+  text-align:center!important;text-shadow:0 0 5px #ffcf48,0 0 12px #c88d20!important;
+  box-shadow:inset 0 2px 6px #000,0 1px 0 #f4d88b55!important;
+  animation:visitDigitReveal .75s cubic-bezier(.2,.8,.2,1) both!important;
+  font-variant-numeric:tabular-nums!important;
+}
+@keyframes visitDigitReveal{
+  0%{opacity:.35;transform:translateY(7px);filter:brightness(.65)}
+  65%{opacity:1;transform:translateY(-1px);filter:brightness(1.35)}
+  100%{opacity:1;transform:translateY(0);filter:brightness(1)}
+}
+@media(max-width:480px){.visit-counter{gap:6px!important;padding:7px 9px!important}.visit-counter .visit-number{font-size:15px!important;min-width:69px!important}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="top"><div class="brand"><div class="logo">ر</div><div><span class="brand-name">رَسا ملک</span><div class="tag">بلوار فلسطین · همراه مطمئن معاملات ملکی</div><div class="visit-counter">بازدید سایت: <span id="visitCount">۲۴۴۰</span></div><div class="site-clock" aria-label="ساعت و تاریخ ایران"><span class="clock-time" id="tehranClock">۰۰:۰۰:۰۰</span><span class="clock-date" id="tehranDate">در حال دریافت تاریخ…</span></div></div></div><nav class="nav"><button class="btn light small" id="installAppBtn" type="button">⬇ نصب اپلیکیشن رَسا ملک</button><a class="support-link" href="https://wa.me/989922440413?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%BE%D8%B4%D8%AA%DB%8C%D8%A8%D8%A7%D9%86%DB%8C%20%D8%B1%D8%B3%D8%A7%20%D9%85%D9%84%DA%A9%20%D9%BE%DB%8C%D8%A7%D9%85%20%D8%AF%D8%A7%D8%B1%D9%85." target="_blank" rel="noopener noreferrer" aria-label="Rasa Malak Support - ارتباط با پشتیبانی رسا ملک">🟢 Rasa Malak Support</a><a href="#rentals">آگهی‌های اجاره</a><a href="#buy-requests">تقاضای خرید</a><a href="#sales">آگهی‌های فروش</a><a href="#submit">ثبت آگهی</a><a href="#admin">مدیریت</a></nav></div><div class="hero"><h1>ملک مناسب خودت را با رَسا ملک پیدا کن</h1><p>آگهی‌های خرید، فروش، رهن و اجاره را ببین یا ملک خودت را برای بررسی ثبت کن.</p><a class="cta" href="#ads">مشاهده آگهی‌ها</a></div></div></header>
+<header><div class="wrap"><div class="top"><div class="brand"><div class="logo">ر</div><div><span class="brand-name">رَسا ملک</span><div class="tag">بلوار فلسطین · همراه مطمئن معاملات ملکی</div><div class="visit-counter" aria-label="آمار بازدید سایت"><span class="visit-eye" aria-hidden="true">👁</span><span class="visit-label">بازدید سایت</span><span class="visit-number" id="visitCount">۳٬۴۵۶</span></div><div class="site-clock" aria-label="ساعت و تاریخ ایران"><span class="clock-time" id="tehranClock">۰۰:۰۰:۰۰</span><span class="clock-date" id="tehranDate">در حال دریافت تاریخ…</span></div></div></div><nav class="nav"><button class="btn light small" id="installAppBtn" type="button">⬇ نصب اپلیکیشن رَسا ملک</button><a class="support-link" href="https://wa.me/989922440413?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%BE%D8%B4%D8%AA%DB%8C%D8%A8%D8%A7%D9%86%DB%8C%20%D8%B1%D8%B3%D8%A7%20%D9%85%D9%84%DA%A9%20%D9%BE%DB%8C%D8%A7%D9%85%20%D8%AF%D8%A7%D8%B1%D9%85." target="_blank" rel="noopener noreferrer" aria-label="Rasa Malak Support - ارتباط با پشتیبانی رسا ملک">🟢 Rasa Malak Support</a><a href="#rentals">آگهی‌های اجاره</a><a href="#buy-requests">تقاضای خرید</a><a href="#sales">آگهی‌های فروش</a><a href="#submit">ثبت آگهی</a><a href="#admin">مدیریت</a></nav></div><div class="hero"><h1>ملک مناسب خودت را با رَسا ملک پیدا کن</h1><p>آگهی‌های خرید، فروش، رهن و اجاره را ببین یا ملک خودت را برای بررسی ثبت کن.</p><a class="cta" href="#ads">مشاهده آگهی‌ها</a></div></div></header>
 <div class="rasa-demo-ticker" aria-label="تبلیغات متحرک رَسا ملک">
   <div class="rasa-demo-ticker-label"><span class="rasa-demo-live"></span> پیام ویژه رَسا ملک</div>
   <div class="rasa-demo-ticker-window"><div class="rasa-demo-ticker-track">
@@ -590,7 +619,7 @@ async function updateVisitCounter(){
     if(Number.isFinite(total))el.textContent=total.toLocaleString('fa-IR');
   }catch(error){
     console.error('خطا در شمارنده بازدید:',error);
-    el.textContent='۲۴۴۰';
+    el.textContent='۳٬۴۵۶';
   }
 }
 const faNum=s=>String(s??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
