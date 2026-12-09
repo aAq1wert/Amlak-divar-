@@ -703,7 +703,7 @@ body.rasa-safety-open{overflow:hidden!important}
 </div>
 <div class="field span4 rasa-public-consent"><label><input type="checkbox" name="publicConsent" required> با انتشار نام و نام خانوادگی و شماره تماس من، پس از تأیید مدیر رَسا ملک، به‌صورت عمومی در سایت موافقم.</label></div><div class="actions"><button class="btn blue" type="submit">ثبت درخواست اجاره</button></div><div class="msg" role="status"></div>
 </form></section>
-<section id="ads"><div class="section-head"><h2 class="section-title">آگهی‌های تأییدشده</h2><button class="btn light small" id="reload">تازه‌سازی</button></div><div class="msg" id="loadMsg">در حال دریافت آگهی‌ها…</div><div class="category-section" id="rentals"><div class="section-head"><h2>🏠 آگهی‌های اجاره و رهن</h2></div><div class="cards" id="rentalCards"></div></div><div class="category-section" id="tenant-public-requests"><div class="section-head"><h2>💜 تقاضای اجاره</h2></div><div class="cards" id="tenantPublicCards"><div class="empty">در حال دریافت تقاضاها…</div></div></div><div class="category-section" id="buy-requests" hidden><div class="section-head"><h2>🔎 تقاضای خرید</h2></div><div class="cards" id="buyCards"></div></div><div class="category-section" id="sales"><div class="section-head"><h2>🏡 آگهی‌های فروش</h2></div><div class="cards" id="saleCards"></div></div></section>
+<section id="ads"><div class="section-head"><h2 class="section-title">آگهی‌های تأییدشده</h2><button class="btn light small" id="reload">تازه‌سازی</button></div><div class="msg" id="loadMsg">در حال دریافت آگهی‌ها…</div><div class="category-section" id="rentals"><div class="section-head"><h2>🏠 آگهی‌های اجاره و رهن</h2></div><div class="cards" id="rentalCards"></div></div><div class="category-section" id="tenant-public-requests"><div class="section-head"><h2>💜 تقاضای اجاره</h2></div><div class="cards" id="tenantPublicCards"><div class="empty">در حال دریافت تقاضاها…</div></div></div><div class="category-section rasa-buy-modal" id="buy-requests" hidden role="dialog" aria-modal="true" aria-labelledby="rasaBuyModalTitle"><div class="rasa-buy-modal-panel"><div class="section-head rasa-buy-modal-head"><h2 id="rasaBuyModalTitle">🔎 فهرست تقاضاهای خرید</h2><button type="button" class="rasa-buy-modal-close" id="closeBuyRequests" aria-label="بستن فهرست تقاضاها">✕ بستن</button></div><div class="cards" id="buyCards"></div></div></div><div class="category-section" id="sales"><div class="section-head"><h2>🏡 آگهی‌های فروش</h2></div><div class="cards" id="saleCards"></div></div></section>
 <section class="panel admin" id="admin"><h2>پنل مدیریت و بررسی آگهی‌ها</h2><p class="muted">انتشار آگهی‌ها پس از بررسی و تأیید دستی مدیر انجام می‌شود. ورود فقط برای مدیر سایت است. برای فعال شدن مدیریت، ابتدا مدیر را طبق راهنمای فایل supabase-setup.sql معرفی کنید.</p>
 <form id="loginForm"><div class="filters"><div class="field"><label for="email">ایمیل مدیر</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" required></div></div><div class="actions"><button class="btn blue" id="loginBtn">ورود مدیر</button><button class="btn light" type="button" id="logoutBtn" hidden>خروج</button></div><div class="msg" id="adminMsg" role="status"></div></form><div id="adminArea" hidden><h3 id="pendingTitle">آگهی‌های در انتظار بررسی</h3><p class="muted" id="pendingHelp">آگهی‌های ثبت‌شده پس از بررسی مدیر منتشر می‌شوند.</p><div id="pendingList"></div><hr><h3>مدیریت و حذف آگهی‌ها</h3><p class="muted">آگهی موردنظر را با دقت انتخاب کنید. حذف آگهی برگشت‌پذیر نیست.</p><div id="managePropertiesList"></div><hr><h3>درخواست‌های اجاره مشتریان (خصوصی)</h3><p class="muted">این درخواست‌ها در آگهی‌های عمومی نمایش داده نمی‌شوند.</p><div id="rentalRequestsList"></div></div></section>
 </main>
@@ -1722,29 +1722,43 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
 
 <style id="rasa-buy-list-toggle-style">
 .rasa-buy-list-toggle{appearance:none;-webkit-appearance:none;box-sizing:border-box;width:100%;min-height:76px;font:inherit;cursor:pointer;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}
-.rasa-buy-list-toggle:focus-visible,.rasa-buy-list-nav-toggle:focus-visible{outline:3px solid #f4d58d;outline-offset:3px}
+.rasa-buy-list-toggle:focus-visible,.rasa-buy-list-nav-toggle:focus-visible,.rasa-buy-modal-close:focus-visible{outline:3px solid #f4d58d;outline-offset:3px}
 #buy-requests[hidden]{display:none!important}
+#buy-requests.rasa-buy-modal:not([hidden]){position:fixed!important;inset:0!important;z-index:2147483000!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;margin:0!important;padding:14px!important;overflow-y:auto!important;overscroll-behavior:contain!important;background:rgba(0,0,0,.82)!important;backdrop-filter:blur(7px)!important;-webkit-backdrop-filter:blur(7px)!important}
+.rasa-buy-modal-panel{box-sizing:border-box!important;width:min(920px,100%)!important;max-height:calc(100vh - 28px)!important;max-height:calc(100dvh - 28px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;margin:auto!important;padding:clamp(12px,2.5vw,24px)!important;border:1px solid #c99b45!important;border-radius:20px!important;background:linear-gradient(145deg,#17130d,#080808 68%)!important;color:#fff!important;box-shadow:0 24px 90px #000b,0 0 28px #c99b4533!important}
+.rasa-buy-modal-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin-bottom:14px!important;padding-bottom:12px!important;border-bottom:1px solid #c99b4555!important}
+.rasa-buy-modal-head h2{margin:0!important;color:#f0d18a!important;font-size:clamp(16px,3vw,22px)!important}
+.rasa-buy-modal-close{flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-height:40px!important;padding:7px 13px!important;border:1px solid #d5ad61!important;border-radius:10px!important;background:linear-gradient(135deg,#3b1111,#170909)!important;color:#ffe5ad!important;font:inherit!important;font-size:13px!important;font-weight:800!important;cursor:pointer!important}
+@media(max-width:600px){#buy-requests.rasa-buy-modal:not([hidden]){padding:8px!important}.rasa-buy-modal-panel{max-height:calc(100vh - 16px)!important;max-height:calc(100dvh - 16px)!important;padding:12px!important;border-radius:15px!important}.rasa-buy-modal-head{align-items:center!important}.rasa-buy-modal-close{min-height:36px!important;padding:6px 10px!important}}
 </style>
 <script id="rasa-buy-list-toggle-script">
 (function(){
   const section=document.getElementById("buy-requests");
   const button=document.getElementById("toggleBuyRequests");
-  if(!section||!button)return;
+  const closeButton=document.getElementById("closeBuyRequests");
+  if(!section||!button||!closeButton)return;
   section.hidden=true;
-  function setOpen(open,scroll){
+  function setOpen(open){
     section.hidden=!open;
     button.setAttribute("aria-expanded",String(open));
     const hint=button.querySelector("span");
-    if(hint)hint.textContent=open?"برای بستن فهرست، دوباره کلیک کنید":"برای مشاهده فهرست تقاضاها کلیک کنید";
-    if(open&&scroll)section.scrollIntoView({behavior:"smooth",block:"start"});
+    if(hint)hint.textContent=open?"فهرست تقاضاها باز است":"برای مشاهده فهرست تقاضاها کلیک کنید";
+    document.body.style.overflow=open?"hidden":"";
+    if(open)closeButton.focus({preventScroll:true});
+    else button.focus({preventScroll:true});
   }
   document.addEventListener("click",function(event){
-    const clickedButton=event.target.closest("#toggleBuyRequests");
-    const clickedNav=event.target.closest(".rasa-buy-list-nav-toggle");
-    if(!clickedButton&&!clickedNav)return;
-    event.preventDefault();
-    setOpen(section.hidden,true);
+    const target=event.target;
+    if(!(target instanceof Element))return;
+    const clickedButton=target.closest("#toggleBuyRequests");
+    const clickedNav=target.closest(".rasa-buy-list-nav-toggle");
+    if(clickedButton||clickedNav){event.preventDefault();setOpen(true);return;}
+    if(target.closest("#closeBuyRequests")){event.preventDefault();setOpen(false);return;}
+    if(target===section){setOpen(false);return;}
   },true);
+  document.addEventListener("keydown",function(event){
+    if(event.key==="Escape"&&!section.hidden){event.preventDefault();setOpen(false);}
+  });
   if(location.hash==="#buy-requests")history.replaceState(null,"",location.pathname+location.search);
 })();
 </script>
