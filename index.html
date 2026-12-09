@@ -239,6 +239,41 @@ hr{border-color:var(--demo-line)!important}
 .btn.repost-btn:hover:not(:disabled){background:#a91f1f!important}
 .btn.repost-btn:disabled{opacity:.68;cursor:not-allowed;filter:saturate(.75)}
 .rasa-my-property-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e4ecef;flex-wrap:wrap}.rasa-my-property-row:last-child{border-bottom:0}.rasa-my-property-meta{color:#687b84;font-size:12px}.rasa-my-property-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* /* RASA_RENTALS_WHITE_SECTION_V1 */
+   فقط ظاهر بخش آگهی‌های رهن و اجاره؛ بدون تغییر فرم‌ها و منطق سایت */
+#rentals{
+  background:#fff!important;
+  color:#171717!important;
+  border:1px solid #e8e8e8;
+  border-radius:18px;
+  padding:18px;
+  margin:24px 0;
+  box-shadow:0 5px 22px rgba(0,0,0,.045);
+}
+#rentals .section-head h2{color:#171717!important;font-weight:800}
+#rentals .card{
+  background:#fff!important;
+  color:#171717!important;
+  border:1px solid #e6e6e6!important;
+  border-radius:12px!important;
+  box-shadow:0 2px 9px rgba(0,0,0,.045)!important;
+  transition:box-shadow .18s ease,border-color .18s ease!important;
+}
+#rentals .card:hover{transform:none!important;box-shadow:0 5px 16px rgba(0,0,0,.08)!important;border-color:#cfcfcf!important}
+#rentals .gallery{background:#f4f4f4!important}
+#rentals .noimg{background:#f4f4f4!important;color:#777!important}
+#rentals .body{background:#fff!important;color:#171717!important}
+#rentals .body h3{color:#171717!important;font-size:17px;font-weight:800}
+#rentals .chip{background:#f2f2f2!important;color:#333!important;border:1px solid #e8e8e8}
+#rentals .price{background:#f7f7f7!important;color:#111!important;border:1px solid #e9e9e9;font-weight:800}
+#rentals .meta,#rentals .desc,#rentals .ad-location{color:#666!important}
+#rentals .ad-specs span{background:#f7f7f7!important;color:#333!important;border:1px solid #e9e9e9!important}
+#rentals .ad-call{background:#222!important;color:#fff!important}
+#rentals .ad-wa{background:#f2f2f2!important;color:#222!important;border:1px solid #e4e4e4!important}
+#rentals .empty{background:#fafafa!important;color:#555!important;border-color:#ddd!important}
+@media(max-width:520px){#rentals{padding:12px;border-radius:14px}#rentals .cards{gap:11px}}
+
 </style><style id="rasa-form-key-text-colors">
 /* محدوده اثر فقط چهار کلید فرم؛ رنگ عنوان‌ها با اسکریپت کنترل می‌شود */
 #submit .category-grid.form-choice > a.category-link{
