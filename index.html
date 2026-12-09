@@ -1713,7 +1713,7 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
   admin:{selector:'#admin',label:'پنل مدیریت'}
  };
  function showHome(){
-  home.hidden=false;bar.hidden=true;
+  home.hidden=false;home.classList.remove('rasa-dashboard-hidden');bar.hidden=true;
   main.querySelectorAll(':scope>section').forEach(el=>{if(el!==home)el.classList.add('rasa-dashboard-hidden')});
   home.scrollIntoView({behavior:'smooth',block:'start'});
  }
