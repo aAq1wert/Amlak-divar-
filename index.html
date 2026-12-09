@@ -744,7 +744,7 @@ body.rasa-safety-open{overflow:hidden!important}
  <div class="rasa-modal-card">
   <div class="rasa-modal-head"><h2>حساب کاربری رَسا ملک</h2><button class="rasa-modal-close" type="button" data-rasa-close="member" aria-label="بستن">×</button></div>
   <div id="rasa-auth-forms">
-   <div class="rasa-tabs"><button class="rasa-btn" id="rasa-show-login" type="button">ورود</button><button class="rasa-btn secondary" id="rasa-show-signup" type="button">ثبت‌نام</button></div>
+   <div class="rasa-tabs"><button class="rasa-btn" id="rasa-show-login" type="button">ورود با رمز</button><button class="rasa-btn secondary" id="rasa-show-otp" type="button">ورود با پیامک</button><button class="rasa-btn secondary" id="rasa-show-signup" type="button">ثبت‌نام</button></div>
    <form id="rasa-signup-form">
     <label for="rasa-fullname">نام و نام خانوادگی</label><input id="rasa-fullname" required minlength="2" maxlength="100" autocomplete="name" placeholder="نام شما">
     <label for="rasa-signup-mobile">شماره موبایل</label><input id="rasa-signup-mobile" required inputmode="tel" autocomplete="tel" pattern="09[0-9]{9}" maxlength="11" placeholder="09123456789">
@@ -757,6 +757,14 @@ body.rasa-safety-open{overflow:hidden!important}
     <label for="rasa-login-password">رمز عبور</label><input id="rasa-login-password" required type="password" autocomplete="current-password">
     <button class="rasa-btn" type="submit">ورود به حساب</button>
     <button class="rasa-btn secondary" id="rasa-forgot-password" type="button">فراموشی رمز عبور</button>
+   </form>
+   <form id="rasa-otp-login-form" hidden>
+    <p class="rasa-muted">برای ورود پیامکی، شماره‌ای را وارد کنید که قبلاً در حساب شما تأیید شده است. این روش حساب تازه و تکراری نمی‌سازد.</p>
+    <label for="rasa-otp-phone">شماره موبایل</label><input id="rasa-otp-phone" required inputmode="tel" autocomplete="tel" pattern="09[0-9]{9}" maxlength="11" placeholder="09123456789">
+    <button class="rasa-btn" id="rasa-otp-send" type="button">ارسال کد پیامکی</button>
+    <label for="rasa-otp-code" id="rasa-otp-code-label" hidden>کد تأیید پیامک</label><input id="rasa-otp-code" hidden inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="کد ۶ رقمی">
+    <button class="rasa-btn" id="rasa-otp-verify" type="submit" hidden>تأیید کد و ورود</button>
+    <p class="rasa-muted">اگر حساب قدیمی دارید و شماره‌تان هنوز تأیید نشده، یک‌بار با رمز قبلی وارد شوید و از داخل حساب، شماره را تأیید کنید.</p>
    </form>
    <form id="rasa-complete-profile-form" hidden>
     <p class="rasa-muted">ورود موفق بود. برای ساخت پروفایل، نام و شماره موبایل خود را تکمیل کنید.</p>
@@ -774,12 +782,20 @@ body.rasa-safety-open{overflow:hidden!important}
     <label for="rasa-new-password-confirm">تکرار رمز عبور جدید</label><input id="rasa-new-password-confirm" type="password" required minlength="8" autocomplete="new-password">
     <button class="rasa-btn" type="submit">ثبت رمز جدید</button>
    </form>
-   <p class="rasa-muted">ثبت‌نام و ورود بدون پیامک انجام می‌شود. در این روش مالکیت شماره موبایل تأیید نمی‌شود؛ شماره را با دقت وارد کنید.</p>
+   <p class="rasa-muted">ورود با رمز عبور همچنان فعال است. ورود پیامکی برای شماره‌های تأییدشده فعال می‌شود.</p>
   </div>
   <div id="rasa-member-dashboard" hidden>
    <p id="rasa-member-welcome"></p>
    <div class="rasa-tabs"><button class="rasa-btn" id="rasa-open-wheel" type="button">چرخاندن گردونه</button><button class="rasa-btn secondary" id="rasa-load-wallet" type="button">کیف پول من</button><button class="rasa-btn secondary" id="rasa-load-history" type="button">سوابق چرخش</button><button class="rasa-btn secondary" id="rasa-load-my-properties" type="button">آگهی‌های من</button></div>
-   <div id="rasa-member-info"></div><div id="rasa-member-points" class="rasa-points-panel" aria-live="polite"></div><div id="rasa-wallet-list"></div><div id="rasa-member-history"></div><div id="rasa-my-properties" hidden></div>
+   <div id="rasa-member-info"></div>
+   <form id="rasa-link-phone-form" class="rasa-phone-verify" hidden>
+    <p class="rasa-muted">برای فعال‌کردن ورود پیامکی روی همین حساب قدیمی، شماره ثبت‌شده را یک‌بار تأیید کنید. حساب، سوابق و گردونه شما حفظ می‌شود.</p>
+    <label for="rasa-link-phone">شماره موبایل ثبت‌شده</label><input id="rasa-link-phone" inputmode="tel" readonly>
+    <button class="rasa-btn" id="rasa-link-phone-send" type="button">ارسال کد تأیید شماره</button>
+    <label for="rasa-link-phone-code" id="rasa-link-phone-code-label" hidden>کد پیامک</label><input id="rasa-link-phone-code" hidden inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="کد ۶ رقمی">
+    <button class="rasa-btn" id="rasa-link-phone-confirm" type="submit" hidden>تأیید شماره و فعال‌سازی ورود پیامکی</button>
+   </form>
+   <div id="rasa-member-points" class="rasa-points-panel" aria-live="polite"></div><div id="rasa-wallet-list"></div><div id="rasa-member-history"></div><div id="rasa-my-properties" hidden></div>
    <button class="rasa-btn secondary" id="rasa-member-logout" type="button">خروج از حساب</button>
   </div>
   <div class="rasa-msg" id="rasa-member-msg" role="status" aria-live="polite"></div>
@@ -1178,11 +1194,20 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
  const hide = id => {$(id).hidden=true};
  const safe = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function authMode(mode){
-  $('rasa-signup-form').hidden=mode!=='signup';$('rasa-login-form').hidden=mode!=='login';
+  $('rasa-signup-form').hidden=mode!=='signup';$('rasa-login-form').hidden=mode!=='login';$('rasa-otp-login-form').hidden=mode!=='otp';
   $('rasa-complete-profile-form').hidden=true;
   $('rasa-recovery-request-form').hidden=true;$('rasa-new-password-form').hidden=true;
   $('rasa-show-signup').classList.toggle('secondary',mode!=='signup');
-  $('rasa-show-login').classList.toggle('secondary',mode!=='login');msg('rasa-member-msg','');
+  $('rasa-show-login').classList.toggle('secondary',mode!=='login');
+  $('rasa-show-otp').classList.toggle('secondary',mode!=='otp');msg('rasa-member-msg','');
+ }
+ function renderMemberPhone(){
+  const mobile=normalizeMobile(profile?.mobile),e164=mobile?'+98'+mobile.slice(1):null;
+  const verified=!!(e164&&member?.phone===e164);
+  $('rasa-member-info').innerHTML='<p class="rasa-muted">شماره ثبت‌شده: '+safe(profile?.mobile||'ثبت نشده')+' · '+(verified?'تأییدشده':'تأییدنشده')+'</p>';
+  $('rasa-link-phone-form').hidden=verified||!mobile;
+  $('rasa-link-phone').value=mobile||'';
+  if(verified)msg('rasa-member-msg','شماره موبایل این حساب تأیید شده است؛ ورود پیامکی فعال است.');
  }
  async function loadProfile(){
   const {data:{session}}=await client.auth.getSession();member=session?.user||null;
@@ -1209,7 +1234,7 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
   }
   hide('rasa-auth-forms');show('rasa-member-dashboard');
   $('rasa-member-welcome').textContent='سلام '+profile.full_name+' عزیز؛ به حساب رسا ملک خوش آمدید.';
-  $('rasa-member-info').innerHTML='<p class="rasa-muted">شماره ثبت‌شده: '+safe(profile.mobile)+' (تأییدنشده)</p>';
+  renderMemberPhone();
   await checkWeeklyStatus();
   await loadPoints();
   return true;
@@ -1285,7 +1310,58 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
  $('rasa-member-fab').addEventListener('click',async()=>{show('rasa-member-modal');msg('rasa-member-msg','');await loadProfile()});
  document.querySelectorAll('[data-rasa-close]').forEach(b=>b.addEventListener('click',()=>hide(b.dataset.rasaClose==='wheel'?'rasa-wheel-modal':'rasa-member-modal')));
  ['rasa-member-modal','rasa-wheel-modal'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target===$(id))hide(id)}));
- $('rasa-show-login').onclick=()=>authMode('login');$('rasa-show-signup').onclick=()=>authMode('signup');
+ $('rasa-show-login').onclick=()=>authMode('login');$('rasa-show-signup').onclick=()=>authMode('signup');$('rasa-show-otp').onclick=()=>authMode('otp');
+ $('rasa-otp-login-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const mobile=normalizeMobile($('rasa-otp-phone').value),token=$('rasa-otp-code').value.trim(),btn=$('rasa-otp-verify');
+  if(!mobile){msg('rasa-member-msg','شماره موبایل معتبر وارد کنید.');return}
+  if(!/^\d{6}$/.test(token)){msg('rasa-member-msg','کد ۶ رقمی پیامک را وارد کنید.');return}
+  btn.disabled=true;msg('rasa-member-msg','در حال بررسی کد و ورود به حساب…');
+  try{
+   const {error}=await client.auth.verifyOtp({phone:'+98'+mobile.slice(1),token,type:'sms'});
+   if(error)throw error;
+   const loaded=await loadProfile();
+   if(loaded)msg('rasa-member-msg','با موفقیت و با همان حساب کاربری وارد شدید.');
+  }catch(err){msg('rasa-member-msg','ورود پیامکی انجام نشد: '+err.message)}
+  finally{btn.disabled=false}
+ });
+ $('rasa-otp-send').onclick=async()=>{
+  const mobile=normalizeMobile($('rasa-otp-phone').value),btn=$('rasa-otp-send');
+  if(!mobile){msg('rasa-member-msg','شماره موبایل را به شکل 09123456789 وارد کنید.');return}
+  btn.disabled=true;msg('rasa-member-msg','در حال ارسال کد پیامکی…');
+  try{
+   const {error}=await client.auth.signInWithOtp({phone:'+98'+mobile.slice(1),options:{shouldCreateUser:false}});
+   if(error)throw error;
+   $('rasa-otp-code-label').hidden=false;$('rasa-otp-code').hidden=false;$('rasa-otp-verify').hidden=false;
+   $('rasa-otp-code').focus();msg('rasa-member-msg','کد ارسال شد. کد ۶ رقمی را وارد و تأیید کنید.');
+  }catch(err){msg('rasa-member-msg','ارسال کد انجام نشد: '+err.message)}
+  finally{btn.disabled=false}
+ };
+ $('rasa-link-phone-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const mobile=normalizeMobile($('rasa-link-phone').value),token=$('rasa-link-phone-code').value.trim(),btn=$('rasa-link-phone-confirm');
+  if(!mobile||!/^\d{6}$/.test(token)){msg('rasa-member-msg','شماره و کد ۶ رقمی معتبر نیست.');return}
+  btn.disabled=true;msg('rasa-member-msg','در حال تأیید شماره روی همین حساب…');
+  try{
+   const {error}=await client.auth.verifyOtp({phone:'+98'+mobile.slice(1),token,type:'phone_change'});
+   if(error)throw error;
+   await loadProfile();msg('rasa-member-msg','شماره با موفقیت به همین حساب متصل شد. از این پس ورود پیامکی، گردونه و سوابق با همین حساب خواهد بود.');
+  }catch(err){msg('rasa-member-msg','تأیید شماره انجام نشد: '+err.message)}
+  finally{btn.disabled=false}
+ });
+ $('rasa-link-phone-send').onclick=async()=>{
+  const mobile=normalizeMobile($('rasa-link-phone').value),btn=$('rasa-link-phone-send');
+  if(!member||!mobile){msg('rasa-member-msg','ابتدا وارد حساب شوید و شماره ثبت‌شده را بررسی کنید.');return}
+  if(member.phone&&member.phone==='+98'+mobile.slice(1)){renderMemberPhone();return}
+  btn.disabled=true;msg('rasa-member-msg','در حال درخواست تأیید شماره برای همین حساب…');
+  try{
+   const {error}=await client.auth.updateUser({phone:'+98'+mobile.slice(1)});
+   if(error)throw error;
+   $('rasa-link-phone-code-label').hidden=false;$('rasa-link-phone-code').hidden=false;$('rasa-link-phone-confirm').hidden=false;
+   $('rasa-link-phone-code').focus();msg('rasa-member-msg','کد تأیید به شماره ثبت‌شده ارسال شد. کد را وارد کنید.');
+  }catch(err){msg('rasa-member-msg','ارسال کد تأیید انجام نشد: '+err.message)}
+  finally{btn.disabled=false}
+ };
  $('rasa-signup-form').addEventListener('submit',async e=>{
   e.preventDefault();const fullName=$('rasa-fullname').value.trim(),mobile=normalizeMobile($('rasa-signup-mobile').value),providedEmail=$('rasa-signup-email').value.trim().toLowerCase(),password=$('rasa-signup-password').value;
   if(!mobile){msg('rasa-member-msg','شماره موبایل باید به شکل 09123456789 باشد.');return}
@@ -1313,7 +1389,7 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
    if(error)throw error;
    profile=data;hide('rasa-auth-forms');show('rasa-member-dashboard');
    $('rasa-member-welcome').textContent='سلام '+profile.full_name+' عزیز؛ به حساب رسا ملک خوش آمدید.';
-   $('rasa-member-info').innerHTML='<p class="rasa-muted">شماره ثبت‌شده: '+safe(profile.mobile)+' (تأییدنشده)</p>';
+   renderMemberPhone();
    await checkWeeklyStatus();await loadPoints();
   }catch(err){msg('rasa-member-msg','ذخیره پروفایل انجام نشد: '+err.message)}
   finally{if(btn)btn.disabled=false}
