@@ -49,7 +49,10 @@ create table if not exists public.rental_requests (
   status text not null default 'new' check (status in ('new','contacted','visit','completed','closed')),
   created_at timestamptz not null default now()
 );
+alter table public.rental_requests add column if not exists public_consent boolean not null default false;
+alter table public.rental_requests add column if not exists approval_status text not null default 'pending';
 create index if not exists rental_requests_created_at_idx on public.rental_requests(created_at desc);
+create index if not exists rental_requests_public_approved_idx on public.rental_requests(approval_status, created_at desc) where public_consent = true;
 
 create table if not exists public.admin_users (
   user_id uuid primary key references auth.users(id) on delete cascade,
@@ -87,11 +90,15 @@ for select to authenticated using (user_id = auth.uid());
 -- درخواست‌های اجاره خصوصی هستند: بازدیدکنندگان فقط اجازه ثبت دارند؛ فقط مدیر مجاز به خواندن و تغییر وضعیت است.
 alter table public.rental_requests enable row level security;
 grant insert on public.rental_requests to anon, authenticated;
-grant select, update on public.rental_requests to authenticated;
+grant select, update on public.rental_requests to anon, authenticated;
 
 drop policy if exists "public can submit rental requests" on public.rental_requests;
 create policy "public can submit rental requests" on public.rental_requests
 for insert to anon, authenticated with check (true);
+
+drop policy if exists "public can read approved consented rental requests" on public.rental_requests;
+create policy "public can read approved consented rental requests" on public.rental_requests
+for select to anon, authenticated using (approval_status = 'approved' and public_consent = true);
 
 drop policy if exists "admins can read rental requests" on public.rental_requests;
 create policy "admins can read rental requests" on public.rental_requests
