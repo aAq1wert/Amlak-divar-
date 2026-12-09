@@ -71,3 +71,57 @@ revoke all on function public.repost_property(text) from public,anon;
 grant execute on function public.repost_property(text) to authenticated;
 
 commit;
+
+
+-- وضعیت فعال/غیرفعال تقاضای خرید؛ کنترل فقط برای مالک همان آگهی
+begin;
+alter table public.properties
+  add column if not exists is_active boolean not null default true;
+
+-- بازدیدکنندگان فقط تقاضاهای فعال را می‌بینند؛ مدیر همچنان برای بررسی به همه آگهی‌های تأییدشده دسترسی دارد.
+drop policy if exists "public can read approved properties" on public.properties;
+create policy "public can read approved properties" on public.properties
+for select to anon, authenticated
+using (
+  (approval_status = 'approved' and (type <> 'خرید' or is_active = true))
+  or exists (select 1 from public.admin_users au where au.user_id = auth.uid())
+);
+
+create or replace function public.get_my_buy_request_status()
+returns table(property_id text, is_active boolean)
+language sql stable security definer set search_path = public
+as $$
+  select p.id::text, p.is_active
+  from public.properties p
+  where auth.uid() is not null
+    and p.owner_id = auth.uid()
+    and p.type = 'خرید';
+$$;
+revoke all on function public.get_my_buy_request_status() from public, anon;
+grant execute on function public.get_my_buy_request_status() to authenticated;
+
+create or replace function public.set_my_buy_request_active(p_property_id text, p_is_active boolean)
+returns boolean
+language plpgsql security definer set search_path = public
+as $$
+declare v_updated_id text;
+begin
+  if auth.uid() is null then
+    raise exception 'برای تغییر وضعیت ابتدا وارد حساب کاربری شوید';
+  end if;
+  update public.properties p
+     set is_active = coalesce(p_is_active, true)
+   where p.id::text = p_property_id
+     and p.owner_id = auth.uid()
+     and p.type = 'خرید'
+     and p.approval_status = 'approved'
+   returning p.id::text into v_updated_id;
+  if v_updated_id is null then
+    raise exception 'این تقاضا پیدا نشد یا متعلق به حساب شما نیست';
+  end if;
+  return true;
+end;
+$$;
+revoke all on function public.set_my_buy_request_active(text, boolean) from public, anon;
+grant execute on function public.set_my_buy_request_active(text, boolean) to authenticated;
+commit;
