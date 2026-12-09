@@ -1714,14 +1714,14 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
  };
  function showHome(){
   home.hidden=false;bar.hidden=true;
-  main.querySelectorAll(':scope>section').forEach(el=>{el.classList.add('rasa-dashboard-hidden')});
+  main.querySelectorAll(':scope>section').forEach(el=>{if(el!==home)el.classList.add('rasa-dashboard-hidden')});
   home.scrollIntoView({behavior:'smooth',block:'start'});
  }
  function openSection(key){
   if(key==='account'){const b=document.getElementById('rasa-member-fab');if(b)b.click();return}
   const cfg=targets[key];if(!cfg)return;
   home.hidden=true;bar.hidden=false;label.textContent=cfg.label;
-  main.querySelectorAll(':scope>section').forEach(el=>el.classList.add('rasa-dashboard-hidden'));
+  main.querySelectorAll(':scope>section').forEach(el=>{if(el!==home)el.classList.add('rasa-dashboard-hidden')});
   const section=main.querySelector(cfg.selector);
   if(section)section.classList.remove('rasa-dashboard-hidden');
   if(key==='search'){const results=document.getElementById('searchResultsPanel');if(results)results.classList.remove('rasa-dashboard-hidden')}
