@@ -847,7 +847,7 @@ function closePropertyDetail(){ $('propertyDetailOverlay').hidden=true;document.
 function openPhotoViewer(index){const pics=imagesOf(activeProperty||{});if(!pics.length)return;viewerIndex=(index+pics.length)%pics.length;$('viewerImage').src=pics[viewerIndex];$('viewerCount').textContent=(viewerIndex+1).toLocaleString('fa-IR')+' از '+pics.length.toLocaleString('fa-IR');$('photoViewer').hidden=false}
 function movePhotoViewer(step){const pics=imagesOf(activeProperty||{});if(!pics.length)return;viewerIndex=(viewerIndex+step+pics.length)%pics.length;$('viewerImage').src=pics[viewerIndex];$('viewerCount').textContent=(viewerIndex+1).toLocaleString('fa-IR')+' از '+pics.length.toLocaleString('fa-IR')}
 function closePhotoViewer(){$('photoViewer').hidden=true;$('viewerImage').removeAttribute('src')}
-document.addEventListener('click',e=>{const open=e.target.closest('[data-open-property]');if(open){openPropertyDetail(open.dataset.openProperty);return}const photo=e.target.closest('[data-view-photo]');if(photo){openPhotoViewer(Number(photo.dataset.viewPhoto));return}if(e.target.closest('#detailGalleryPrev')){detailGalleryMove(-1);return}if(e.target.closest('#detailGalleryNext')){detailGalleryMove(1);return}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-repost-id]'))return;const open=e.target.closest('[data-open-property]');if(open){openPropertyDetail(open.dataset.openProperty);return}const photo=e.target.closest('[data-view-photo]');if(photo){openPhotoViewer(Number(photo.dataset.viewPhoto));return}if(e.target.closest('#detailGalleryPrev')){detailGalleryMove(-1);return}if(e.target.closest('#detailGalleryNext')){detailGalleryMove(1);return}});
 document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-repost-id]');if(!b||b.disabled)return;
  const id=String(b.dataset.repostId),status=myRentalRepostStatus.get(id);
@@ -870,7 +870,15 @@ function rentalListHTML(a){
  const price=a.deposit?'رهن: '+money(a.deposit):a.rent?'اجاره: '+money(a.rent):a.price?'قیمت: '+money(a.price):'جهت اطلاع تماس بگیرید';
  const description=String(a.description||'').trim();
  const sub=[loc,specs,description].filter(Boolean).join(' · ');
- return '<article class="rasa-rental-list-item" data-open-property="'+esc(a.id)+'"><div class="rasa-rental-thumb">'+cover+(pics.length?'<span class="rasa-rental-count">📷 '+pics.length.toLocaleString('fa-IR')+'</span>':'')+'</div><div class="rasa-rental-info"><h3>'+esc(a.title||'آگهی ملک')+'</h3>'+(sub?'<p class="rasa-rental-desc">'+esc(sub)+'</p>':'')+'<div class="rasa-rental-price">'+esc(price)+'</div><div class="rasa-rental-status">'+esc(a.type||'رهن و اجاره')+'</div></div></article>';
+ const status=myRentalRepostStatus.get(String(a.id));
+ let repostButton='';
+ if(status){
+  const nextAt=status.can_repost_at?new Date(status.can_repost_at):new Date(0);
+  const canRepost=nextAt<=new Date();
+  const label=canRepost?'بازنشر رایگان':'بازنشر پس از '+nextAt.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
+  repostButton='<button type="button" class="rasa-list-repost" data-repost-id="'+esc(a.id)+'" '+(canRepost?'':'disabled')+'>'+label+'</button>';
+ }
+ return '<article class="rasa-rental-list-item" data-open-property="'+esc(a.id)+'"><div class="rasa-rental-thumb">'+cover+(pics.length?'<span class="rasa-rental-count">📷 '+pics.length.toLocaleString('fa-IR')+'</span>':'')+'</div><div class="rasa-rental-info"><h3>'+esc(a.title||'آگهی ملک')+'</h3>'+(sub?'<p class="rasa-rental-desc">'+esc(sub)+'</p>':'')+'<div class="rasa-rental-price">'+esc(price)+'</div><div class="rasa-rental-status">'+esc(a.type||'رهن و اجاره')+'</div>'+repostButton+'</div></article>';
 }
 function renderGroup(id,rows,label){$(id).innerHTML=rows.length?rows.map(cardHTML).join(''):'<div class="empty">فعلاً '+label+' ثبت و تأیید نشده است.</div>'}
 function renderAds(rows){const rentalRows=rows.filter(a=>['رهن','اجاره','رهن و اجاره'].includes(a.type));$('rentalCards').innerHTML=rentalRows.length?rentalRows.map(rentalListHTML).join(''):'<div class="empty">فعلاً آگهی اجاره ثبت و تأیید نشده است.</div>';renderGroup('buyCards',rows.filter(a=>a.type==='خرید'),'تقاضای خرید');renderGroup('saleCards',rows.filter(a=>a.type==='فروش'),'آگهی فروش')}
@@ -1476,4 +1484,9 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
 }
 </style>
 
+<style id="rasa-list-repost-button-v1">
+#rentals .rasa-list-repost{align-self:flex-end;margin-top:10px;padding:8px 13px;border:1px solid #b92727;border-radius:10px;background:#c62828;color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+#rentals .rasa-list-repost:disabled{background:#eee;color:#777;border-color:#ddd;cursor:not-allowed;opacity:1}
+#rentals .rasa-list-repost:not(:disabled):active{transform:scale(.98)}
+</style>
 </body></html>
