@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a0d">
+<title>ورود پیامکی | رسا ملک</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--gold:#d6ad58;--gold2:#f4d894;--bg:#090a0d;--panel:#171719;--line:#725a2c;--muted:#c4b99f}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:18px;background:radial-gradient(ellipse at 50% 0,#3b2b13 0,#111114 42%,#08090b 82%);font-family:Vazirmatn,Tahoma,sans-serif;color:#fff4dc}
+.card{width:min(460px,100%);padding:25px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#20201f,#101113);box-shadow:0 20px 55px #000b}
+.brand{text-align:center;margin-bottom:22px}.logo{width:62px;height:62px;margin:auto auto 10px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#ffe7a1,#a87518);color:#171108;font-size:32px;font-weight:900;box-shadow:0 5px 0 #69480f}.brand h1{margin:0;color:var(--gold2);font-size:25px}.brand p{margin:5px 0;color:var(--muted);font-size:13px}
+h2{font-size:18px;margin:0 0 12px;color:var(--gold2)}label{display:block;margin:13px 0 6px;font-size:13px;font-weight:700}
+input{width:100%;padding:13px;border:1px solid #69532b;border-radius:12px;background:#0b0c0e;color:#fff;font:inherit;outline:none}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d6ad5825}
+button,.back{display:block;width:100%;margin-top:15px;padding:12px;border:1px solid #f1d080;border-radius:12px;background:linear-gradient(145deg,#ffe7a1,#d4a33c 52%,#936313);color:#171108;font:inherit;font-weight:900;text-align:center;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}.secondary{background:#242018;color:#f5d894;border-color:#80652f}
+.note{font-size:12px;line-height:1.9;color:var(--muted);margin-top:13px}.msg{min-height:26px;margin-top:12px;color:#f4d894;font-size:13px;white-space:pre-wrap;line-height:1.8}.hidden{display:none!important}
+</style>
+</head>
+<body>
+<main class="card">
+ <div class="brand"><div class="logo">ر</div><h1>رَسا ملک</h1><p>ورود و ثبت‌نام امن با کد پیامکی</p></div>
+ <section id="phoneStep">
+  <h2>ورود یا ساخت حساب کاربری</h2>
+  <form id="requestForm">
+   <label for="fullName">نام و نام خانوادگی (برای حساب جدید)</label>
+   <input id="fullName" maxlength="100" autocomplete="name" placeholder="نام شما">
+   <label for="phone">شماره موبایل ایران</label>
+   <input id="phone" required inputmode="tel" autocomplete="tel" placeholder="09123456789" maxlength="16">
+   <button id="sendBtn" type="submit">ارسال کد تأیید پیامکی</button>
+  </form>
+  <p class="note">کد تأیید فقط به شماره موبایل واردشده ارسال می‌شود. کد را در اختیار هیچ‌کس قرار ندهید.</p>
+ </section>
+ <section id="codeStep" class="hidden">
+  <h2>تأیید شماره موبایل</h2>
+  <p id="sentTo" class="note"></p>
+  <form id="verifyForm">
+   <label for="otp">کد ۵ رقمی پیامک‌شده</label>
+   <input id="otp" required inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="کد پیامک">
+   <button id="verifyBtn" type="submit">تأیید کد و ورود</button>
+   <button id="resendBtn" class="secondary" type="button">ارسال دوباره کد</button>
+  </form>
+ </section>
+ <section id="profileStep" class="hidden">
+  <h2>تکمیل اطلاعات حساب</h2>
+  <p class="note">برای ساخت پنل کاربری، نام و نام خانوادگی را وارد کنید.</p>
+  <form id="profileForm">
+   <label for="profileName">نام و نام خانوادگی</label>
+   <input id="profileName" required minlength="2" maxlength="100" autocomplete="name">
+   <button id="profileBtn" type="submit">ثبت اطلاعات و ادامه</button>
+  </form>
+ </section>
+ <section id="successStep" class="hidden">
+  <h2>ورود با موفقیت انجام شد</h2>
+  <p class="note">حساب شما فعال است. در حال بازگشت به سایت رسا ملک…</p>
+  <a class="back" href="./">ورود به سایت رسا ملک</a>
+ </section>
+ <div id="msg" class="msg" role="status" aria-live="polite"></div>
+ <a class="back secondary" href="./">بازگشت به صفحه اصلی</a>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+ const URL='https://wbujwfjryikfvojlcuvz.supabase.co';
+ const KEY='sb_publishable_IpAHSbNGBvWqalQ66HBRiw_-4IxRkds';
+ const client=window.supabase.createClient(URL,KEY);
+ const $=id=>document.getElementById(id);
+ let phoneE164='',phoneLocal='',lastName='';
+ const msg=t=>$('msg').textContent=t||'';
+ const show=id=>$(id).classList.remove('hidden');
+ const hide=id=>$(id).classList.add('hidden');
+ function normalize(raw){
+  let s=String(raw||'').replace(/[\\s()-]/g,'');
+  if(s.startsWith('+98'))s='0'+s.slice(3);
+  else if(s.startsWith('0098'))s='0'+s.slice(4);
+  else if(s.startsWith('98'))s='0'+s.slice(2);
+  if(/^9[0-9]{9}$/.test(s))s='0'+s;
+  return /^09[0-9]{9}$/.test(s)?s:null;
+ }
+ async function requestCode(){
+  const local=normalize($('phone').value);
+  if(!local){msg('شماره موبایل معتبر وارد کنید؛ مانند 09123456789.');return}
+  phoneLocal=local;phoneE164='+98'+local.slice(1);lastName=$('fullName').value.trim();
+  if(lastName&&lastName.length<2){msg('نام و نام خانوادگی را کامل وارد کنید یا خالی بگذارید.');return}
+  $('sendBtn').disabled=true;msg('در حال ارسال کد تأیید…');
+  try{
+   const options={shouldCreateUser:true};
+   if(lastName)options.data={full_name:lastName,mobile:phoneLocal};
+   const {error}=await client.auth.signInWithOtp({phone:phoneE164,options});
+   if(error)throw error;
+   $('sentTo').textContent='کد تأیید به شماره '+phoneLocal+' ارسال شد. اعتبار کد محدود است.';
+   hide('phoneStep');show('codeStep');msg('کد ارسال شد. پیامک را بررسی کنید.');
+  }catch(e){msg('ارسال کد انجام نشد: '+(e.message||'خطای نامشخص'))}
+  finally{$('sendBtn').disabled=false}
+ }
+ $('requestForm').addEventListener('submit',e=>{e.preventDefault();requestCode()});
+ $('resendBtn').addEventListener('click',requestCode);
+ $('verifyForm').addEventListener('submit',async e=>{
+  e.preventDefault();const token=$('otp').value.replace(/[^0-9]/g,'');
+  if(token.length<4||token.length>8){msg('کد پیامکی را درست وارد کنید.');return}
+  $('verifyBtn').disabled=true;msg('در حال بررسی کد…');
+  try{
+   const {data,error}=await client.auth.verifyOtp({phone:phoneE164,token,type:'sms'});
+   if(error)throw error;
+   const user=data.user||data.session?.user;
+   if(!user)throw new Error('ورود تأیید شد اما حساب کاربری دریافت نشد.');
+   const {data:existing,error:readError}=await client.from('rasa_member_profiles').select('user_id').eq('user_id',user.id).maybeSingle();
+   if(readError)throw readError;
+   if(existing){finish();return}
+   const meta=user.user_metadata||{};
+   const name=String(meta.full_name||lastName||'').trim();
+   if(name.length>=2){await createProfile(user.id,name,phoneLocal||normalize(user.phone)||'');finish();return}
+   hide('codeStep');show('profileStep');msg('شماره تأیید شد؛ نام خود را برای ساخت پروفایل وارد کنید.');
+  }catch(e){msg('تأیید انجام نشد: '+(e.message||'کد اشتباه یا منقضی شده است.'))}
+  finally{$('verifyBtn').disabled=false}
+ });
+ async function createProfile(userId,name,mobile){
+  const {error}=await client.from('rasa_member_profiles').insert({user_id:userId,full_name:name,mobile});
+  if(error)throw error;
+  await client.auth.updateUser({data:{full_name:name,mobile}});
+ }
+ $('profileForm').addEventListener('submit',async e=>{
+  e.preventDefault();const name=$('profileName').value.trim();if(name.length<2){msg('نام و نام خانوادگی را کامل وارد کنید.');return}
+  $('profileBtn').disabled=true;msg('در حال ذخیره پروفایل…');
+  try{const {data:{user},error}=await client.auth.getUser();if(error||!user)throw error||new Error('نشست ورود پیدا نشد');await createProfile(user.id,name,phoneLocal);finish()}
+  catch(err){msg('ذخیره پروفایل انجام نشد: '+err.message)}
+  finally{$('profileBtn').disabled=false}
+ });
+ function finish(){hide('phoneStep');hide('codeStep');hide('profileStep');show('successStep');msg('ورود با موفقیت انجام شد.');setTimeout(()=>location.href='./',1800)}
+ client.auth.getSession().then(({data})=>{if(data.session){msg('این دستگاه از قبل وارد حساب شده است. برای ادامه به سایت برگردید.');show('successStep');hide('phoneStep');setTimeout(()=>location.href='./',1200)}});
+})();
+</script>
+</body>
+</html>
