@@ -603,14 +603,44 @@ hr{border-color:var(--demo-line)!important}
 <style id="rasa-rental-owner-toggle-style">.rasa-rental-owner-toggle{border:0;border-radius:10px;padding:9px 14px;font-weight:800;cursor:pointer;color:#fff}.rasa-rental-owner-toggle.is-active{background:linear-gradient(135deg,#16834b,#0d6638)}.rasa-rental-owner-toggle.is-inactive{background:linear-gradient(135deg,#a52b35,#7e1824)}.rasa-rental-owner-toggle:disabled{opacity:.55;cursor:not-allowed}</style><style>
 .rasa-member-badge{display:inline-flex;align-items:center;gap:5px;margin:5px 0 2px;padding:3px 9px;border:1px solid #c99b38;border-radius:20px;background:linear-gradient(135deg,#332713,#17130d);color:#f4d58d;font-size:11px;font-weight:700;line-height:1.7;vertical-align:middle;box-shadow:0 2px 8px #0005}
 </style>
+<style id="rasa-safety-notice-style">
+.rasa-safety-overlay{position:fixed!important;inset:0!important;z-index:2147483000!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:18px!important;background:rgba(0,0,0,.84)!important;backdrop-filter:blur(7px)!important;-webkit-backdrop-filter:blur(7px)!important;overflow-y:auto!important}
+.rasa-safety-overlay[hidden]{display:none!important}
+.rasa-safety-dialog{position:relative!important;width:min(100%,520px)!important;max-height:calc(100dvh - 36px)!important;overflow-y:auto!important;padding:clamp(20px,5vw,30px)!important;border:1px solid #d6ad58!important;border-radius:22px!important;background:radial-gradient(ellipse at 50% 0%,#3b2b13 0%,#191512 43%,#0d0e10 100%)!important;color:#fff2d5!important;text-align:center!important;box-shadow:0 22px 75px #000e,0 0 30px #d6a94324!important;font-family:Vazirmatn,Tahoma,sans-serif!important;line-height:2!important}
+.rasa-safety-icon{display:grid!important;place-items:center!important;width:54px!important;height:54px!important;margin:0 auto 9px!important;border:1px solid #e1b957!important;border-radius:50%!important;background:#4a3516!important;color:#ffe29a!important;font-size:30px!important;font-weight:900!important}
+.rasa-safety-kicker{color:#e6c77e!important;font-size:12px!important;font-weight:800!important}
+.rasa-safety-dialog h2{margin:3px 0 14px!important;color:#ffe09a!important;font-size:clamp(21px,5vw,27px)!important;font-weight:900!important}
+.rasa-safety-dialog p{margin:10px 0!important;color:#f5ead2!important;font-size:14px!important;text-align:right!important}
+.rasa-safety-responsibility{padding:12px!important;border:1px solid #8e6b30!important;border-radius:13px!important;background:#241b10!important;color:#ffe6aa!important}
+.rasa-safety-responsibility strong{color:#ffe6aa!important}
+.rasa-safety-accept{display:block!important;width:100%!important;min-height:49px!important;margin:18px 0 7px!important;padding:10px 16px!important;border:1px solid #ffe29a!important;border-radius:13px!important;background:linear-gradient(145deg,#ffe7a1,#d4a33c 52%,#936313)!important;color:#171108!important;font:900 14px Vazirmatn,Tahoma,sans-serif!important;cursor:pointer!important;box-shadow:0 4px 0 #69480f,0 8px 17px #0008!important}
+.rasa-safety-accept:focus-visible{outline:3px solid #fff!important;outline-offset:3px!important}
+.rasa-safety-foot{color:#cdbb94!important;font-size:11px!important}
+body.rasa-safety-open{overflow:hidden!important}
+@media(max-width:480px){.rasa-safety-overlay{padding:10px!important}.rasa-safety-dialog{max-height:calc(100dvh - 20px)!important;padding:19px 16px!important;border-radius:18px!important}.rasa-safety-dialog p{font-size:13px!important;line-height:1.9!important}}
+@media(prefers-reduced-motion:reduce){.rasa-safety-overlay{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+</style>
 </head>
 <body>
+<div id="rasaSafetyNotice" class="rasa-safety-overlay" role="dialog" aria-modal="true" aria-labelledby="rasaSafetyTitle" aria-describedby="rasaSafetyText">
+  <section class="rasa-safety-dialog">
+    <div class="rasa-safety-icon" aria-hidden="true">⚠</div>
+    <div class="rasa-safety-kicker">اطلاعیه مهم برای همه کاربران</div>
+    <h2 id="rasaSafetyTitle">هشدار امنیت معاملات</h2>
+    <p id="rasaSafetyText">کاربران گرامی، پیش از هرگونه پرداخت وجه، واریز بیعانه یا انجام معامله، شخصاً از صحت آگهی، هویت آگهی‌دهنده و مالکیت یا اختیار قانونی وی اطمینان حاصل کنید.</p>
+    <p>از پرداخت وجه به افراد ناشناس یا بدون بررسی و احراز مدارک خودداری نمایید.</p>
+    <p class="rasa-safety-responsibility"><strong>رَسا ملک صرفاً بستر معرفی آگهی و ارتباط کاربران است و هیچ‌گونه مسئولیتی در قبال پرداخت وجه، بیعانه، خسارات مالی یا توافقات مستقیم میان کاربران ندارد.</strong></p>
+    <button id="rasaSafetyAccept" class="rasa-safety-accept" type="button">متوجه شدم و ادامه می‌دهم</button>
+    <div class="rasa-safety-foot">لطفاً پیش از هر پرداخت، بررسی‌های لازم را انجام دهید.</div>
+  </section>
+</div>
 <header><div class="wrap"><div class="top"><div class="brand"><div class="logo">ر</div><div><span class="brand-name">رَسا ملک</span><div class="tag">بلوار فلسطین · همراه مطمئن معاملات ملکی</div><div class="visit-counter" aria-label="آمار بازدید سایت"><span class="visit-eye" aria-hidden="true">👁</span><span class="visit-label">بازدید سایت</span><span class="visit-number" id="visitCount">۳٬۴۵۶</span></div><div class="site-clock" aria-label="ساعت و تاریخ ایران"><span class="clock-time" id="tehranClock">۰۰:۰۰:۰۰</span><span class="clock-date" id="tehranDate">در حال دریافت تاریخ…</span></div></div></div><nav class="nav"><button class="btn light small" id="installAppBtn" type="button">⬇ نصب اپلیکیشن رَسا ملک</button><a class="support-link" href="https://wa.me/989922440413?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%BE%D8%B4%D8%AA%DB%8C%D8%A8%D8%A7%D9%86%DB%8C%20%D8%B1%D8%B3%D8%A7%20%D9%85%D9%84%DA%A9%20%D9%BE%DB%8C%D8%A7%D9%85%20%D8%AF%D8%A7%D8%B1%D9%85." target="_blank" rel="noopener noreferrer" aria-label="Rasa Malak Support - ارتباط با پشتیبانی رسا ملک">🟢 Rasa Malak Support</a><a href="#rentals">آگهی‌های اجاره</a><a href="#buy-requests">تقاضای خرید</a><a href="#tenant-public-requests">تقاضای اجاره</a><a href="#sales">آگهی‌های فروش</a><a href="#submit">ثبت آگهی</a><a href="#admin">مدیریت</a></nav></div><div class="hero"><h1>ملک مناسب خودت را با رَسا ملک پیدا کن</h1><p>آگهی‌های خرید، فروش، رهن و اجاره را ببین یا ملک خودت را برای بررسی ثبت کن.</p><a class="cta" href="#ads">مشاهده آگهی‌ها</a></div></div></header>
 <div class="rasa-demo-ticker" aria-label="تبلیغات متحرک رَسا ملک">
   <div class="rasa-demo-ticker-label"><span class="rasa-demo-live"></span> پیام ویژه رَسا ملک</div>
   <div class="rasa-demo-ticker-window"><div class="rasa-demo-ticker-track">
     <span><b>مالک محترم!</b> ملک‌تان را برای فروش یا اجاره به متقاضیان واقعی معرفی کنید؛ برای ثبت فایل و دریافت مشاوره با رَسا ملک همراه شوید.</span>
     <span>خریدار یا مستأجر هستید؟ درخواست خود را ثبت کنید تا جست‌وجوی ملک متناسب با نیازتان را هدفمندتر آغاز کنید.</span>
+    <span><b>⚠️ هشدار امنیت معاملات:</b> پیش از هرگونه پرداخت وجه یا بیعانه، صحت آگهی، هویت آگهی‌دهنده و مدارک مالکیت یا اختیار قانونی وی را شخصاً بررسی کنید. رَسا ملک مسئولیتی در قبال پرداخت‌ها، بیعانه‌ها، خسارات مالی یا توافقات مستقیم کاربران ندارد.</span>
     <span><b>معامله مطمئن با آگاهی آغاز می‌شود.</b> برای خرید، فروش و اجاره ملک در یزد، رَسا ملک همراه شماست.</span>
     <span><b>مالک محترم!</b> ملک‌تان را برای فروش یا اجاره به متقاضیان واقعی معرفی کنید؛ برای ثبت فایل و دریافت مشاوره با رَسا ملک همراه شوید.</span>
     <span>خریدار یا مستأجر هستید؟ درخواست خود را ثبت کنید تا جست‌وجوی ملک متناسب با نیازتان را هدفمندتر آغاز کنید.</span>
@@ -1675,4 +1705,18 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
 #tenantRequestForm .rasa-public-consent input{flex:0 0 auto!important;width:18px!important;height:18px!important;margin-top:5px!important;accent-color:#a53ce2!important}
 @media(max-width:480px){#tenant-public-requests{padding:7px 0!important}#tenant-public-requests .rasa-tenant-request-card{gap:9px!important;padding:10px 8px!important}#tenant-public-requests .rasa-tenant-request-art{flex-basis:52px!important;width:52px!important;height:62px!important;font-size:37px!important}#tenant-public-requests .rasa-tenant-request-head h3{font-size:13px!important}#tenant-public-requests .rasa-tenant-request-line{font-size:10px!important}#tenant-public-requests .rasa-tenant-budget{font-size:10px!important}}
 </style>
+<script id="rasa-safety-notice-script">
+(function(){
+  var notice=document.getElementById('rasaSafetyNotice');
+  var accept=document.getElementById('rasaSafetyAccept');
+  if(!notice||!accept)return;
+  document.body.classList.add('rasa-safety-open');
+  function closeNotice(){
+    notice.hidden=true;
+    document.body.classList.remove('rasa-safety-open');
+  }
+  accept.addEventListener('click',closeNotice);
+  accept.focus({preventScroll:true});
+})();
+</script>
 </body></html>
