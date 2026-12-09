@@ -72,7 +72,7 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#242018;color:#f5d
  const show=id=>$(id).classList.remove('hidden');
  const hide=id=>$(id).classList.add('hidden');
  function normalize(raw){
-  let s=String(raw||'').replace(/[\\s()-]/g,'');
+  let s=String(raw||'').replace(/[\s()-]/g,'');
   if(s.startsWith('+98'))s='0'+s.slice(3);
   else if(s.startsWith('0098'))s='0'+s.slice(4);
   else if(s.startsWith('98'))s='0'+s.slice(2);
