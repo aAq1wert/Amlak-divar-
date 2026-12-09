@@ -110,6 +110,29 @@ create trigger rasa_points_rental_approved
 after update of approval_status on public.rental_requests
 for each row execute function public.rasa_points_rental_approved_trigger();
 
+-- Compact, private summary endpoint for the signed-in member.
+create or replace function public.rasa_get_my_points_summary()
+returns jsonb language plpgsql stable security definer set search_path = public
+as $
+declare v_uid uuid := auth.uid(); v_total bigint; v_recent jsonb;
+begin
+  if v_uid is null then raise exception 'ابتدا وارد حساب کاربری شوید.'; end if;
+  select coalesce(sum(delta_points),0) into v_total
+    from public.rasa_member_points where user_id = v_uid;
+  select coalesce(jsonb_agg(x), '[]'::jsonb) into v_recent
+    from (
+      select delta_points, reason, created_at
+      from public.rasa_member_points
+      where user_id = v_uid
+      order by created_at desc
+      limit 10
+    ) x;
+  return jsonb_build_object('total_points', v_total, 'recent', v_recent);
+end;
+$;
+revoke all on function public.rasa_get_my_points_summary() from public, anon;
+grant execute on function public.rasa_get_my_points_summary() to authenticated;
+
 -- Admin-only manual adjustment, with a unique event key so the same adjustment cannot be replayed.
 create or replace function public.rasa_admin_adjust_member_points(
   p_user_id uuid, p_delta integer, p_reason text
