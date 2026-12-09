@@ -49,6 +49,7 @@ create table if not exists public.rental_requests (
   status text not null default 'new' check (status in ('new','contacted','visit','completed','closed')),
   created_at timestamptz not null default now()
 );
+alter table public.rental_requests add column if not exists province text;
 alter table public.rental_requests add column if not exists public_consent boolean not null default false;
 alter table public.rental_requests add column if not exists approval_status text not null default 'pending';
 create index if not exists rental_requests_created_at_idx on public.rental_requests(created_at desc);
@@ -94,7 +95,7 @@ grant select, update on public.rental_requests to anon, authenticated;
 
 drop policy if exists "public can submit rental requests" on public.rental_requests;
 create policy "public can submit rental requests" on public.rental_requests
-for insert to anon, authenticated with check (true);
+for insert to anon, authenticated with check (public_consent = true);
 
 drop policy if exists "public can read approved consented rental requests" on public.rental_requests;
 create policy "public can read approved consented rental requests" on public.rental_requests
