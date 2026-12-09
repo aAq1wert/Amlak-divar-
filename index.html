@@ -602,7 +602,6 @@ hr{border-color:var(--demo-line)!important}
 </style>
 <style id="rasa-rental-owner-toggle-style">.rasa-rental-owner-toggle{border:0;border-radius:10px;padding:9px 14px;font-weight:800;cursor:pointer;color:#fff}.rasa-rental-owner-toggle.is-active{background:linear-gradient(135deg,#16834b,#0d6638)}.rasa-rental-owner-toggle.is-inactive{background:linear-gradient(135deg,#a52b35,#7e1824)}.rasa-rental-owner-toggle:disabled{opacity:.55;cursor:not-allowed}</style><style id="rasa-home-dashboard-style">
 body.rasa-dashboard-mode .hero,body.rasa-dashboard-mode .rasa-demo-ticker,body.rasa-dashboard-mode nav.nav a:not(.support-link){display:none!important}
-body.rasa-dashboard-mode main.wrap>.category-grid:first-child,body.rasa-dashboard-mode main.wrap>.rasa-search-panel,body.rasa-dashboard-mode main.wrap>#searchResultsPanel,body.rasa-dashboard-mode main.wrap>#comparePanel,body.rasa-dashboard-mode main.wrap>#submit,body.rasa-dashboard-mode main.wrap>#ads,body.rasa-dashboard-mode main.wrap>#admin{display:none!important}
 .rasa-home-menu{max-width:760px;margin:18px auto 34px;padding:20px 14px;border:1px solid rgba(202,160,78,.4);border-radius:22px;background:linear-gradient(145deg,#17151a,#09090c 70%);box-shadow:0 18px 48px #0005;color:#fff}
 .rasa-home-welcome{text-align:center;margin:4px 0 20px}.rasa-home-welcome span{display:block;color:#e8c778;font-size:25px;font-weight:900}.rasa-home-welcome small{display:block;color:#c5bdad;margin-top:7px;font-size:13px}
 .rasa-home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
@@ -1729,7 +1728,7 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
    const forms=main.querySelector('#submit .form-choice');
    if(forms)forms.hidden=false;
   }
-  if(cfg.child){const child=document.querySelector(cfg.child);if(child)setTimeout(()=>child.scrollIntoView({behavior:'smooth',block:'start'}),80)}
+  if(cfg.child){document.querySelectorAll('#ads>.category-section').forEach(el=>el.classList.add('rasa-dashboard-hidden'));const child=document.querySelector(cfg.child);if(child){child.classList.remove('rasa-dashboard-hidden');setTimeout(()=>child.scrollIntoView({behavior:'smooth',block:'start'}),80)}}
   else section?.scrollIntoView({behavior:'smooth',block:'start'});
  }
  document.body.classList.add('rasa-dashboard-mode');
