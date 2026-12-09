@@ -1396,4 +1396,47 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
  client.auth.onAuthStateChange((event,session)=>{if(!session){member=null;profile=null;hide('rasa-member-dashboard');show('rasa-auth-forms')}});
 })();
 </script>
+
+<style id="rasa-rentals-divar-reference-v2">
+/* طراحی کارت‌های رهن و اجاره بر اساس تصویر ارسالی */
+#rentals{background:#e9edf3!important;color:#171717!important;border:0!important;border-radius:20px!important;padding:16px!important;margin:22px 0!important;box-shadow:none!important}
+#rentals>.section-head{padding:0 4px 12px!important;border-bottom:0!important}
+#rentals>.section-head h2{color:#171717!important;font-size:22px!important;font-weight:900!important}
+#rentals .cards{display:grid!important;grid-template-columns:1fr!important;gap:16px!important}
+#rentals .card{display:flex!important;flex-direction:row-reverse!important;align-items:stretch!important;width:100%!important;min-width:0!important;background:#fff!important;color:#171717!important;border:0!important;border-radius:22px!important;overflow:hidden!important;box-shadow:0 5px 18px rgba(20,35,55,.09)!important;transform:none!important}
+#rentals .card:hover{transform:none!important;box-shadow:0 7px 22px rgba(20,35,55,.12)!important}
+#rentals .card .gallery{position:relative!important;flex:0 0 37%!important;width:37%!important;min-width:0!important;min-height:270px!important;overflow:hidden!important;background:#e4e8ed!important;display:block!important}
+#rentals .card .gallery img{display:block!important;width:100%!important;height:100%!important;min-height:270px!important;max-height:none!important;object-fit:cover!important}
+#rentals .card .gallery .noimg{height:100%!important;min-height:270px!important}
+#rentals .card .body{flex:1 1 63%!important;min-width:0!important;padding:18px 17px!important;background:#fff!important;color:#171717!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:stretch!important}
+#rentals .card .body h3{color:#171717!important;font-size:21px!important;font-weight:900!important;line-height:1.6!important;margin:0 0 9px!important}
+#rentals .card .chip{display:inline-block!important;width:max-content!important;max-width:100%!important;margin:3px!important;padding:5px 13px!important;border:1px solid #d9dde1!important;border-radius:24px!important;background:#f4f5f6!important;color:#333!important;font-size:13px!important}
+#rentals .card .ad-location{color:#666!important;font-size:14px!important;margin:9px 0!important}
+#rentals .card .ad-specs{gap:9px!important;margin:10px 0!important}
+#rentals .card .ad-specs span{padding:8px 13px!important;border:1px solid #e1e3e6!important;border-radius:17px!important;background:#f6f6f6!important;color:#333!important;font-size:14px!important}
+#rentals .card .price{display:block!important;width:100%!important;box-sizing:border-box!important;margin:10px 0!important;padding:13px 14px!important;border:2px solid #d9dde0!important;border-radius:19px!important;background:#fafafa!important;color:#111!important;font-size:19px!important;font-weight:900!important;text-align:right!important}
+#rentals .card .actions{display:flex!important;flex-wrap:wrap!important;gap:9px!important;margin-top:10px!important;align-items:center!important}
+#rentals .card .actions .btn{border-radius:18px!important;padding:11px 13px!important;font-size:14px!important;font-weight:800!important;box-shadow:0 4px 10px rgba(0,0,0,.07)!important}
+#rentals .card [data-open-property]{background:#788ba2!important;color:#fff!important;border:1px solid #788ba2!important}
+#rentals .card [data-compare-id]{background:#edf1f7!important;color:#566578!important;border:1px solid #d4dce5!important}
+#rentals .card .repost-btn{background:#c62828!important;color:#fff!important;border:1px solid #b71c1c!important}
+#rentals .card .repost-btn:disabled{opacity:.55!important}
+#rentals .card .ad-photo-count{top:12px!important;left:12px!important;padding:7px 11px!important;border-radius:14px!important;background:#171717d9!important}
+#rentals .empty{background:#fff!important;color:#555!important;border:1px dashed #cbd1d9!important;border-radius:16px!important}
+@media(max-width:520px){
+ #rentals{padding:10px!important}
+ #rentals .card{flex-direction:row-reverse!important;min-height:245px!important}
+ #rentals .card .gallery{flex-basis:37%!important;width:37%!important;min-height:245px!important}
+ #rentals .card .gallery img,#rentals .card .gallery .noimg{min-height:245px!important;height:100%!important}
+ #rentals .card .body{padding:12px 10px!important}
+ #rentals .card .body h3{font-size:18px!important}
+ #rentals .card .chip{font-size:11px!important;padding:4px 9px!important}
+ #rentals .card .ad-location{font-size:12px!important}
+ #rentals .card .ad-specs span{font-size:12px!important;padding:6px 9px!important}
+ #rentals .card .price{font-size:15px!important;padding:10px 9px!important}
+ #rentals .card .actions{gap:6px!important}
+ #rentals .card .actions .btn{font-size:11px!important;padding:8px 9px!important}
+}
+</style>
+
 </body></html>
