@@ -1163,7 +1163,7 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
    const approved=p.approval_status==='approved',next=p.can_repost_at?new Date(p.can_repost_at):new Date(),ready=approved&&next<=new Date();
    const action=ready?'<button type="button" class="rasa-btn" data-member-repost-id="'+safe(p.property_id)+'">بازنشر رایگان</button>':approved?'<button type="button" class="rasa-btn secondary" disabled>بازنشر پس از '+next.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})+'</button>':'<span class="rasa-muted">پس از تأیید مدیر قابل بازنشر است</span>';
    const isBuy=p.type==='خرید',isActive=buyStatusMap.get(String(p.property_id))!==false;
-   const buyToggle=isBuy?'<button type="button" class="rasa-btn '+(isActive?'':'secondary')+'" data-toggle-buy-request="'+safe(p.property_id)+'" data-active="'+String(isActive)+'" '+(buyStatusError||!approved?'disabled':'')+'>'+(isActive?'● فعال؛ توقف نمایش':'○ غیرفعال؛ نمایش مجدد')+'</button>':'';
+   const buyToggle=isBuy?'<button type="button" class="rasa-btn '+(isActive?'rasa-buy-toggle-active':'rasa-buy-toggle-inactive')+'" data-toggle-buy-request="'+safe(p.property_id)+'" data-active="'+String(isActive)+'" '+(buyStatusError||!approved?'disabled':'')+'>'+(isActive?'● فعال؛ توقف نمایش':'○ غیرفعال؛ نمایش مجدد')+'</button>':'';
    const controls=isBuy?buyToggle:action;
    return '<div class="rasa-my-property-row"><div><strong>'+safe(p.title||'آگهی بدون عنوان')+'</strong><div class="rasa-my-property-meta">'+safe(p.type||'')+' · '+safe(p.city||'')+' · '+safe(labels[p.approval_status]||p.approval_status)+' · '+Number(p.repost_count||0).toLocaleString('fa-IR')+' بازنشر</div></div><div class="rasa-my-property-actions">'+controls+'</div></div>';
   }).join('');
@@ -1591,4 +1591,11 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
 @media(prefers-reduced-motion:no-preference){#buy-requests #buyCards .rasa-buy-request-card{transition:transform .22s ease,box-shadow .22s ease!important}#buy-requests #buyCards .rasa-buy-request-card:hover{transform:translateY(-3px)!important;box-shadow:0 10px 0 #050505,0 24px 40px #000d,0 0 22px #d6a94335!important}}
 </style>
 
+<style id="rasa-buy-toggle-status-colors">
+/* وضعیت تقاضای خرید: سبز هنگام فعال و قرمز هنگام غیرفعال */
+#rasa-my-properties .rasa-buy-toggle-active{background:linear-gradient(135deg,#16a34a,#08743a)!important;border:1px solid #5be38c!important;color:#fff!important;box-shadow:0 0 14px #16a34a55!important}
+#rasa-my-properties .rasa-buy-toggle-inactive{background:linear-gradient(135deg,#ef4444,#a80018)!important;border:1px solid #ff8585!important;color:#fff!important;box-shadow:0 0 14px #ef444455!important}
+#rasa-my-properties .rasa-buy-toggle-active:disabled,#rasa-my-properties .rasa-buy-toggle-inactive:disabled{opacity:.7!important}
+#buy-requests #buyCards .rasa-buy-request-card .rasa-buy-active-badge{background:linear-gradient(135deg,#16a34a,#08743a)!important;border-color:#65e795!important;color:#fff!important;box-shadow:0 0 16px #16a34a55,inset 0 1px 0 #ffffff44!important}
+</style>
 </body></html>
