@@ -435,6 +435,24 @@ hr{border-color:var(--demo-line)!important}
 .rasa-modal-close{background:transparent;color:#fff;border:0;font-size:24px;padding:3px 8px}
 .rasa-tabs{display:flex;gap:8px;margin:12px 0}
 .rasa-tabs button{flex:1}
+.rasa-points-panel{margin:14px 0;padding:14px;border:1px solid #80652f;border-radius:15px;background:linear-gradient(135deg,#24221d,#171719)}
+.rasa-points-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rasa-points-head>div{display:grid;gap:4px}
+.rasa-points-kicker{font-size:11px;color:#d9b866}
+.rasa-points-head strong{font-size:17px;color:#f5d894}
+.rasa-points-head small{font-size:11px;color:#c9c0ad}
+.rasa-points-total{font-size:25px;color:#f5d894;white-space:nowrap}
+.rasa-points-total small{font-size:11px}
+.rasa-points-refresh{margin-top:12px;font-size:12px}
+.rasa-points-rules{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.rasa-points-rules span{padding:6px 9px;border-radius:9px;background:#302b20;color:#e8dfcd;font-size:11px}
+.rasa-points-rules b,.rasa-points-history .positive{color:#8fda9c}
+.rasa-points-panel h4{margin:12px 0 6px;color:#e6c574}
+.rasa-points-history>div{display:grid;grid-template-columns:1fr auto;gap:3px 8px;padding:8px 0;border-top:1px solid #ffffff18;font-size:12px}
+.rasa-points-history small{grid-column:1/-1;color:#aaa08d}
+.rasa-points-history .negative{color:#ff9b9b}
+@media(max-width:520px){.rasa-tabs{flex-wrap:wrap}.rasa-tabs button{min-width:42%}.rasa-points-head{align-items:flex-start}}
+
 .rasa-msg{font-size:13px;line-height:1.9;margin-top:10px;color:#f5d894;white-space:pre-wrap}
 .rasa-wheel-wrap{display:flex;justify-content:center;align-items:center;padding:14px 0 20px}
 #rasa-wheel{width:min(78vw,340px);aspect-ratio:1;border-radius:50%;border:8px solid #d6b45e;position:relative;box-shadow:0 8px 24px #0008;transition:transform 5s cubic-bezier(.12,.72,.12,1);background:conic-gradient(#2c2922 0deg 45deg,#a17a2f 45deg 90deg,#40351f 90deg 135deg,#d0a64b 135deg 180deg,#2c2922 180deg 225deg,#a17a2f 225deg 270deg,#40351f 270deg 315deg,#d0a64b 315deg 360deg)}
@@ -761,7 +779,7 @@ body.rasa-safety-open{overflow:hidden!important}
   <div id="rasa-member-dashboard" hidden>
    <p id="rasa-member-welcome"></p>
    <div class="rasa-tabs"><button class="rasa-btn" id="rasa-open-wheel" type="button">چرخاندن گردونه</button><button class="rasa-btn secondary" id="rasa-load-wallet" type="button">کیف پول من</button><button class="rasa-btn secondary" id="rasa-load-history" type="button">سوابق چرخش</button><button class="rasa-btn secondary" id="rasa-load-my-properties" type="button">آگهی‌های من</button></div>
-   <div id="rasa-member-info"></div><div id="rasa-wallet-list"></div><div id="rasa-member-history"></div><div id="rasa-my-properties" hidden></div>
+   <div id="rasa-member-info"></div><div id="rasa-member-points" class="rasa-points-panel" aria-live="polite"></div><div id="rasa-wallet-list"></div><div id="rasa-member-history"></div><div id="rasa-my-properties" hidden></div>
    <button class="rasa-btn secondary" id="rasa-member-logout" type="button">خروج از حساب</button>
   </div>
   <div class="rasa-msg" id="rasa-member-msg" role="status" aria-live="polite"></div>
@@ -1193,6 +1211,7 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
   $('rasa-member-welcome').textContent='سلام '+profile.full_name+' عزیز؛ به حساب رسا ملک خوش آمدید.';
   $('rasa-member-info').innerHTML='<p class="rasa-muted">شماره ثبت‌شده: '+safe(profile.mobile)+' (تأییدنشده)</p>';
   await checkWeeklyStatus();
+  await loadPoints();
   return true;
  }
  async function checkWeeklyStatus(){
@@ -1203,6 +1222,17 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
   if(last){const d=new Date(last.created_at);msg('rasa-member-msg','آخرین جایزه ثبت‌شده: '+last.prize_title+' · '+d.toLocaleDateString('fa-IR')+'؛ مجوز چرخش مجدد توسط سرور کنترل می‌شود.')}
   else msg('rasa-member-msg','هنوز از گردونه استفاده نکرده‌اید. شانس این هفته در انتظار شماست.');
  }
+ async function loadPoints(){
+  if(!member)return;
+  const root=$('rasa-member-points');if(!root)return;
+  root.innerHTML='<p class="rasa-muted">در حال دریافت امتیازها…</p>';
+  const {data,error}=await client.rpc('rasa_get_my_points_summary');
+  if(error){root.innerHTML='<p class="rasa-muted">نمایش امتیازها پس از اجرای فایل rasa-member-points-setup.sql در Supabase فعال می‌شود.</p>';console.warn('Rasa points:',error.message);return}
+  const total=Number(data?.total_points||0);
+  const rows=Array.isArray(data?.recent)?data.recent:[];
+  root.innerHTML='<div class="rasa-points-head"><div><span class="rasa-points-kicker">باشگاه مشتریان رَسا ملک</span><strong>امتیازهای من</strong><small>امتیاز قابل جمع‌آوری برای فعالیت‌های تأییدشده</small></div><b class="rasa-points-total">'+total.toLocaleString('fa-IR')+' <small>امتیاز</small></b></div><button type="button" class="rasa-btn secondary rasa-points-refresh" id="rasa-load-points">به‌روزرسانی امتیازها</button><div class="rasa-points-rules"><span>تکمیل پروفایل: <b>۵+</b></span><span>تأیید آگهی یا تقاضا: <b>۱۰+</b></span><span>تأیید تقاضای اجاره: <b>۱۰+</b></span></div><h4>آخرین تغییرات امتیاز</h4>'+(rows.length?'<div class="rasa-points-history">'+rows.map(x=>'<div><span>'+safe(x.reason)+'</span><b class="'+(Number(x.delta_points)>=0?'positive':'negative')+'">'+(Number(x.delta_points)>0?'+':'')+Number(x.delta_points).toLocaleString('fa-IR')+'</b><small>'+new Date(x.created_at).toLocaleDateString('fa-IR')+'</small></div>').join('')+'</div>':'<p class="rasa-muted">هنوز امتیازی ثبت نشده است.</p>');
+ }
+ $('rasa-member-points').addEventListener('click',e=>{if(e.target.closest('#rasa-load-points'))loadPoints()});
  async function loadMyProperties(){
   const root=$('rasa-my-properties');root.hidden=false;root.innerHTML='<p class="rasa-muted">در حال دریافت درخواست‌ها و آگهی‌های شما…</p>';
   const [{data,error},{data:rentalRows,error:rentalError}]=await Promise.all([client.rpc('get_my_properties'),client.rpc('get_my_rental_requests')]);
@@ -1284,7 +1314,7 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
    profile=data;hide('rasa-auth-forms');show('rasa-member-dashboard');
    $('rasa-member-welcome').textContent='سلام '+profile.full_name+' عزیز؛ به حساب رسا ملک خوش آمدید.';
    $('rasa-member-info').innerHTML='<p class="rasa-muted">شماره ثبت‌شده: '+safe(profile.mobile)+' (تأییدنشده)</p>';
-   await checkWeeklyStatus();
+   await checkWeeklyStatus();await loadPoints();
   }catch(err){msg('rasa-member-msg','ذخیره پروفایل انجام نشد: '+err.message)}
   finally{if(btn)btn.disabled=false}
  });
