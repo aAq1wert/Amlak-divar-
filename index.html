@@ -790,7 +790,7 @@ body.rasa-safety-open{overflow:hidden!important}
    <div id="rasa-member-info"></div>
    <form id="rasa-link-phone-form" class="rasa-phone-verify" hidden>
     <p class="rasa-muted">برای فعال‌کردن ورود پیامکی روی همین حساب قدیمی، شماره ثبت‌شده را یک‌بار تأیید کنید. حساب، سوابق و گردونه شما حفظ می‌شود.</p>
-    <label for="rasa-link-phone">شماره موبایل ثبت‌شده</label><input id="rasa-link-phone" inputmode="tel" readonly>
+    <label for="rasa-link-phone">شماره موبایل</label><input id="rasa-link-phone" inputmode="tel" autocomplete="tel" pattern="09[0-9]{9}" maxlength="11" placeholder="09922440413" required>
     <button class="rasa-btn" id="rasa-link-phone-send" type="button">ارسال کد تأیید شماره</button>
     <label for="rasa-link-phone-code" id="rasa-link-phone-code-label" hidden>کد پیامک</label><input id="rasa-link-phone-code" hidden inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="کد ۶ رقمی">
     <button class="rasa-btn" id="rasa-link-phone-confirm" type="submit" hidden>تأیید شماره و فعال‌سازی ورود پیامکی</button>
@@ -1345,6 +1345,8 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
   try{
    const {error}=await client.auth.verifyOtp({phone:'+98'+mobile.slice(1),token,type:'phone_change'});
    if(error)throw error;
+   const {error:profileError}=await client.from('rasa_member_profiles').update({mobile}).eq('user_id',member.id);
+   if(profileError)throw new Error('شماره در حساب احراز هویت شد، اما به‌روزرسانی پروفایل انجام نشد: '+profileError.message);
    await loadProfile();msg('rasa-member-msg','شماره با موفقیت به همین حساب متصل شد. از این پس ورود پیامکی، گردونه و سوابق با همین حساب خواهد بود.');
   }catch(err){msg('rasa-member-msg','تأیید شماره انجام نشد: '+err.message)}
   finally{btn.disabled=false}
