@@ -129,7 +129,7 @@ begin
     ) x;
   return jsonb_build_object('total_points', v_total, 'recent', v_recent);
 end;
-$;
+$$;
 revoke all on function public.rasa_get_my_points_summary() from public, anon;
 grant execute on function public.rasa_get_my_points_summary() to authenticated;
 
