@@ -882,7 +882,7 @@ function rentalListHTML(a){
   const label=canRepost?'بازنشر رایگان':'بازنشر پس از '+nextAt.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
   repostButton='<button type="button" class="rasa-list-repost" data-repost-id="'+esc(a.id)+'" '+(canRepost?'':'disabled')+'>'+label+'</button>';
  }
- return '<article class="rasa-rental-list-item" data-open-property="'+esc(a.id)+'"><div class="rasa-rental-thumb">'+cover+(pics.length?'<span class="rasa-rental-count">📷 '+pics.length.toLocaleString('fa-IR')+'</span>':'')+'</div><div class="rasa-rental-info"><h3>'+esc(a.title||'آگهی ملک')+'</h3>'+registeredMemberBadge(a)'+(sub?'<p class="rasa-rental-desc">'+esc(sub)+'</p>':'')+'<div class="rasa-rental-price">'+esc(price)+'</div><div class="rasa-rental-status">'+esc(a.type||'رهن و اجاره')+'</div>'+repostButton+'</div></article>';
+ return '<article class="rasa-rental-list-item" data-open-property="'+esc(a.id)+'"><div class="rasa-rental-thumb">'+cover+(pics.length?'<span class="rasa-rental-count">📷 '+pics.length.toLocaleString('fa-IR')+'</span>':'')+'</div><div class="rasa-rental-info"><h3>'+esc(a.title||'آگهی ملک')+'</h3>'+registeredMemberBadge(a)+(sub?'<p class="rasa-rental-desc">'+esc(sub)+'</p>':'')+'<div class="rasa-rental-price">'+esc(price)+'</div><div class="rasa-rental-status">'+esc(a.type||'رهن و اجاره')+'</div>'+repostButton+'</div></article>';
 }
 function buyRequestListHTML(a){
  const loc=[a.province,a.city,a.area].filter(Boolean).join('، ');
