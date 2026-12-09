@@ -1,5 +1,5 @@
 -- Rasa Malak customer points v1
--- Run this file once in the Supabase SQL Editor AFTER rasa-wheel-setup.sql.
+-- Run once in Supabase SQL Editor after supabase-setup.sql, rasa-wheel-setup.sql, and rental-request-status-setup.sql.
 -- Points are awarded only by database triggers after a profile is saved or a request/listing is approved.
 begin;
 
