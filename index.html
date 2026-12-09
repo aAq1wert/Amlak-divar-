@@ -830,7 +830,7 @@ async function refreshMyRentalRepostStatus(render=true){
 }
 function cardHTML(a){
  const pics=imagesOf(a),loc=[a.province,a.city,a.area].filter(Boolean).join('، '),priceLabel=a.type==='خرید'?'بودجه پیشنهادی':(a.type==='فروش'?'قیمت فروش':'قیمت');
- const cover=a.type==='خرید'?'<div class="rasa-buy-hero"><div class="rasa-buy-hero-top">✓ فعال</div><div class="rasa-buy-hero-art"><span class="rasa-buy-roof">⌂</span><span class="rasa-buy-lens">⌕</span></div><div class="rasa-buy-hero-copy"><strong>تقاضای خرید ملک</strong><span>در یزد و مناطق اطراف</span></div><div class="rasa-buy-hero-foot">⌖ درخواست خرید ملک</div></div>':(pics.length?'<img loading="lazy" src="'+esc(pics[0])+'" alt="'+esc(a.title||'تصویر ملک')+'">':'<div class="noimg">🏡 تصویر ملک ثبت نشده</div>');
+ const cover=a.type==='خرید'?'<div class="rasa-buy-hero"><div class="rasa-buy-hero-art"><span class="rasa-buy-roof">⌂</span><span class="rasa-buy-lens">⌕</span></div><div class="rasa-buy-hero-copy"><strong>تقاضای خرید ملک</strong><span>در یزد و مناطق اطراف</span></div><div class="rasa-buy-hero-foot">⌖ درخواست خرید ملک</div></div>':(pics.length?'<img loading="lazy" src="'+esc(pics[0])+'" alt="'+esc(a.title||'تصویر ملک')+'">':'<div class="noimg">🏡 تصویر ملک ثبت نشده</div>');
  const amount=a.price?priceLabel+': '+money(a.price):a.deposit?'رهن: '+money(a.deposit):a.rent?'اجاره: '+money(a.rent):'جهت اطلاع تماس بگیرید';
  const compareButton='<button type="button" class="btn light small" data-compare-id="'+esc(a.id)+'">'+(compareIds.has(String(a.id))?'حذف از مقایسه':'مقایسه ملک')+'</button>';
  const status=myRentalRepostStatus.get(String(a.id));
