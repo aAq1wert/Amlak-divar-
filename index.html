@@ -1721,7 +1721,7 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
 </script>
 
 <style id="rasa-buy-list-toggle-style">
-.rasa-buy-list-toggle{width:100%;font:inherit;cursor:pointer;text-align:center}
+.rasa-buy-list-toggle{appearance:none;-webkit-appearance:none;box-sizing:border-box;width:100%;min-height:76px;font:inherit;cursor:pointer;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}
 .rasa-buy-list-toggle:focus-visible,.rasa-buy-list-nav-toggle:focus-visible{outline:3px solid #f4d58d;outline-offset:3px}
 #buy-requests[hidden]{display:none!important}
 </style>
@@ -1729,16 +1729,22 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
 (function(){
   const section=document.getElementById("buy-requests");
   const button=document.getElementById("toggleBuyRequests");
-  const nav=document.querySelector(".rasa-buy-list-nav-toggle");
   if(!section||!button)return;
+  section.hidden=true;
   function setOpen(open,scroll){
     section.hidden=!open;
     button.setAttribute("aria-expanded",String(open));
-    button.querySelector("span").textContent=open?"برای بستن فهرست تقاضاها دوباره کلیک کنید":"برای مشاهده فهرست تقاضاها کلیک کنید";
+    const hint=button.querySelector("span");
+    if(hint)hint.textContent=open?"برای بستن فهرست، دوباره کلیک کنید":"برای مشاهده فهرست تقاضاها کلیک کنید";
     if(open&&scroll)section.scrollIntoView({behavior:"smooth",block:"start"});
   }
-  button.addEventListener("click",()=>setOpen(section.hidden,true));
-  if(nav)nav.addEventListener("click",event=>{event.preventDefault();setOpen(section.hidden,true);});
+  document.addEventListener("click",function(event){
+    const clickedButton=event.target.closest("#toggleBuyRequests");
+    const clickedNav=event.target.closest(".rasa-buy-list-nav-toggle");
+    if(!clickedButton&&!clickedNav)return;
+    event.preventDefault();
+    setOpen(section.hidden,true);
+  },true);
   if(location.hash==="#buy-requests")history.replaceState(null,"",location.pathname+location.search);
 })();
 </script>
