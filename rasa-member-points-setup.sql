@@ -114,7 +114,7 @@ for each row execute function public.rasa_points_rental_approved_trigger();
 create or replace function public.rasa_get_my_points_summary()
 returns jsonb language plpgsql stable security definer set search_path = public
 as $
-declare v_uid uuid := auth.uid(); v_total bigint; v_recent jsonb;
+ declare v_uid uuid := auth.uid(); v_total bigint; v_recent jsonb;
 begin
   if v_uid is null then raise exception 'ابتدا وارد حساب کاربری شوید.'; end if;
   select coalesce(sum(delta_points),0) into v_total
