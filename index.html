@@ -723,6 +723,29 @@ body.business-market-page-open{overflow:hidden!important}
 .business-admin-photos img{width:88px!important;height:72px!important}
 @media(max-width:560px){#business-market .business-photo-thumb{width:calc(33.333% - 7px)}#business-market .business-photo-thumb img{width:100%;height:84px}#business-market .business-card-gallery img{height:210px}}
 </style>
+
+<style id="rasa-business-register-fullscreen-v1">
+#business-register-page[hidden]{display:none!important}
+#business-register-page:not([hidden]){position:fixed!important;inset:0!important;z-index:2147482501!important;display:block!important;width:100vw!important;height:100vh!important;height:100dvh!important;overflow-y:auto!important;overscroll-behavior:contain;padding:clamp(12px,3vw,26px);background:radial-gradient(ellipse at 50% -15%,#3b2b13 0,#111114 48%,#08090b 90%);color:#f7f0df}
+#business-register-page .business-register-topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px;padding:10px 0 13px;border-bottom:1px solid #9a762f;background:#111114;color:#f2d48f}
+#business-register-page .business-register-topbar strong{font-size:18px;font-weight:900}
+#business-register-page .business-register-panel{display:block!important;max-width:980px;margin:0 auto;padding:18px;border:1px solid #a17b36;border-radius:16px;background:linear-gradient(145deg,#211b10,#111214)}
+#business-register-page .business-form-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+#business-register-page .business-form-heading h3{margin:0;color:#f4d58d}
+#business-register-page .business-form-heading p{margin:4px 0;color:#cbbd9e;font-size:12px}
+#business-register-page .field label{color:#ead9b8}
+#business-register-page .field input,#business-register-page .field select,#business-register-page .field textarea{background:#0d0e10!important;color:#fff4dc!important;border-color:#65502b!important}
+#business-register-page .msg{color:#e6d5b5}
+#business-register-page .business-photo-help{display:block;color:#cbbd9e;font-size:12px;line-height:1.8;margin-top:5px}
+#business-register-page #businessPhotos{padding:12px;border:1px dashed #b58a3b;border-radius:12px;background:#111!important;color:#f5e6c6!important}
+#business-register-page .business-photo-preview{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+#business-register-page .business-photo-thumb{position:relative;width:104px;min-width:0}
+#business-register-page .business-photo-thumb img{display:block;width:104px;height:86px;object-fit:cover;border:1px solid #8e6b30;border-radius:10px;background:#111}
+#business-register-page .business-photo-thumb button{position:absolute;top:4px;left:4px;width:25px;height:25px;border:1px solid #fff8;border-radius:50%;background:#a51e2b;color:#fff;font-size:18px;line-height:1;cursor:pointer}
+#business-register-page .business-photo-thumb small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#cbbd9e;font-size:10px;margin-top:3px}
+body.business-register-page-open{overflow:hidden!important}
+@media(max-width:600px){#business-register-page:not([hidden]){padding:10px 11px 24px}#business-register-page .business-register-topbar{padding:8px 0 11px;margin-bottom:12px}#business-register-page .business-register-topbar strong{font-size:15px}#business-register-page .business-register-panel{padding:13px}#business-register-page .business-photo-thumb{width:calc(33.333% - 7px)}#business-register-page .business-photo-thumb img{width:100%;height:84px}}
+</style>
 </head>
 <body>
 <div id="rasaSafetyNotice" class="rasa-safety-overlay" role="dialog" aria-modal="true" aria-labelledby="rasaSafetyTitle" aria-describedby="rasaSafetyText">
@@ -737,7 +760,7 @@ body.business-market-page-open{overflow:hidden!important}
     <div class="rasa-safety-foot">لطفاً پیش از هر پرداخت، بررسی‌های لازم را انجام دهید.</div>
   </section>
 </div>
-<header><div class="wrap"><div class="top"><div class="brand"><div class="logo">ر</div><div><span class="brand-name">رَسا ملک</span><div class="tag">بلوار فلسطین · همراه مطمئن معاملات ملکی</div><div class="visit-counter" aria-label="آمار بازدید سایت"><span class="visit-eye" aria-hidden="true">👁</span><span class="visit-label">بازدید سایت</span><span class="visit-number" id="visitCount">۳٬۴۵۶</span></div><div class="site-clock" aria-label="ساعت و تاریخ ایران"><span class="clock-time" id="tehranClock">۰۰:۰۰:۰۰</span><span class="clock-date" id="tehranDate">در حال دریافت تاریخ…</span></div></div></div><nav class="nav"><button class="btn light small" id="installAppBtn" type="button">⬇ نصب اپلیکیشن رَسا ملک</button><a class="support-link" href="https://wa.me/989922440413?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%BE%D8%B4%D8%AA%DB%8C%D8%A8%D8%A7%D9%86%DB%8C%20%D8%B1%D8%B3%D8%A7%20%D9%85%D9%84%DA%A9%20%D9%BE%DB%8C%D8%A7%D9%85%20%D8%AF%D8%A7%D8%B1%D9%85." target="_blank" rel="noopener noreferrer" aria-label="Rasa Malak Support - ارتباط با پشتیبانی رسا ملک">🟢 Rasa Malak Support</a><a href="#rentals">آگهی‌های اجاره</a><a href="#buy-requests" class="rasa-buy-list-nav-toggle">تقاضای خرید</a><a href="#tenant-public-requests" class="rasa-tenant-list-nav-toggle" aria-controls="tenant-public-requests" aria-expanded="false">تقاضای اجاره</a><a href="#sales">آگهی‌های فروش</a><a href="#submit">ثبت آگهی</a><a href="#business-market" class="business-market-open" aria-controls="business-market">مشاهده بازار مشاغل</a><a href="#admin">مدیریت</a></nav></div><div class="hero"><h1>ملک مناسب خودت را با رَسا ملک پیدا کن</h1><p>آگهی‌های خرید، فروش، رهن و اجاره را ببین یا ملک خودت را برای بررسی ثبت کن.</p><a class="cta" href="#ads">مشاهده آگهی‌ها</a> <a class="cta business-market-open" href="#business-market" aria-controls="business-market">🏪 مشاهده بازار مشاغل</a></div></div></header>
+<header><div class="wrap"><div class="top"><div class="brand"><div class="logo">ر</div><div><span class="brand-name">رَسا ملک</span><div class="tag">بلوار فلسطین · همراه مطمئن معاملات ملکی</div><div class="visit-counter" aria-label="آمار بازدید سایت"><span class="visit-eye" aria-hidden="true">👁</span><span class="visit-label">بازدید سایت</span><span class="visit-number" id="visitCount">۳٬۴۵۶</span></div><div class="site-clock" aria-label="ساعت و تاریخ ایران"><span class="clock-time" id="tehranClock">۰۰:۰۰:۰۰</span><span class="clock-date" id="tehranDate">در حال دریافت تاریخ…</span></div></div></div><nav class="nav"><button class="btn light small" id="installAppBtn" type="button">⬇ نصب اپلیکیشن رَسا ملک</button><a class="support-link" href="https://wa.me/989922440413?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%BE%D8%B4%D8%AA%DB%8C%D8%A8%D8%A7%D9%86%DB%8C%20%D8%B1%D8%B3%D8%A7%20%D9%85%D9%84%DA%A9%20%D9%BE%DB%8C%D8%A7%D9%85%20%D8%AF%D8%A7%D8%B1%D9%85." target="_blank" rel="noopener noreferrer" aria-label="Rasa Malak Support - ارتباط با پشتیبانی رسا ملک">🟢 Rasa Malak Support</a><a href="#rentals">آگهی‌های اجاره</a><a href="#buy-requests" class="rasa-buy-list-nav-toggle">تقاضای خرید</a><a href="#tenant-public-requests" class="rasa-tenant-list-nav-toggle" aria-controls="tenant-public-requests" aria-expanded="false">تقاضای اجاره</a><a href="#sales">آگهی‌های فروش</a><a href="#submit">ثبت آگهی</a><a href="#business-market" class="business-market-open" aria-controls="business-market">مشاهده بازار مشاغل</a><a href="#admin">مدیریت</a></nav></div><div class="hero"><h1>ملک مناسب خودت را با رَسا ملک پیدا کن</h1><p>آگهی‌های خرید، فروش، رهن و اجاره را ببین یا ملک خودت را برای بررسی ثبت کن.</p><a class="cta" href="#ads">مشاهده آگهی‌ها</a> <a class="cta business-market-open" href="#business-market" aria-controls="business-market">🏪 مشاهده بازار مشاغل</a><br><a class="cta business-register-home-open" href="#business-register-page" aria-controls="business-register-page">＋ ثبت کسب‌وکار</a></div></div></header>
 <div class="rasa-demo-ticker" aria-label="تبلیغات متحرک رَسا ملک">
   <div class="rasa-demo-ticker-label"><span class="rasa-demo-live"></span> پیام ویژه رَسا ملک</div>
   <div class="rasa-demo-ticker-window"><div class="rasa-demo-ticker-track">
@@ -778,7 +801,6 @@ body.business-market-page-open{overflow:hidden!important}
   <div class="business-market-head">
     <div><span class="business-kicker">خدمات و کسب‌وکارهای معتبر</span><h2 id="businessMarketTitle">🏪 بازار مشاغل رَسا</h2>
     <p class="muted">کسب‌وکارهای شهر را پیدا کنید و خدمات موردنیازتان را مستقیم بشناسید.</p></div>
-    <button class="btn business-register-toggle" id="businessRegisterToggle" type="button" aria-expanded="false" aria-controls="businessRegisterPanel">＋ ثبت کسب‌وکار</button>
   </div>
   <div class="business-tools">
     <div class="field"><label for="businessSearch">جست‌وجوی کسب‌وکار</label><input id="businessSearch" type="search" placeholder="نام کسب‌وکار، خدمات یا محله..."></div>
@@ -793,8 +815,12 @@ body.business-market-page-open{overflow:hidden!important}
   </div>
   <div class="business-market-status" id="businessMarketStatus" role="status" aria-live="polite">در حال دریافت کسب‌وکارها…</div>
   <div class="business-cards" id="businessDirectoryCards"><div class="empty">در حال دریافت اطلاعات…</div></div>
-  <div class="business-register-panel" id="businessRegisterPanel" hidden>
-    <div class="business-form-heading"><div><h3>معرفی کسب‌وکار شما</h3><p>اطلاعات را کامل وارد کنید؛ پس از بررسی و تأیید مدیر در بازار مشاغل نمایش داده می‌شود.</p></div><button type="button" class="btn light small" id="businessRegisterClose">✕ بستن</button></div>
+</section>
+
+<section id="business-register-page" aria-label="ثبت کسب‌وکار" aria-hidden="true" hidden>
+ <div class="business-register-topbar"><strong>＋ ثبت کسب‌وکار در بازار مشاغل رَسا</strong><button type="button" class="btn light small" id="businessRegisterClose">✕ بازگشت</button></div>
+   <div class="business-register-panel" id="businessRegisterPanel">
+    <div class="business-form-heading"><div><h3>معرفی کسب‌وکار شما</h3><p>اطلاعات را کامل وارد کنید؛ پس از بررسی و تأیید مدیر در بازار مشاغل نمایش داده می‌شود.</p></div><button type="button" class="btn light small" id="businessRegisterCloseInner>✕ بستن</button></div>
     <form id="businessRegisterForm">
       <div class="formgrid">
         <div class="field"><label for="businessName">نام کسب‌وکار *</label><input id="businessName" name="business_name" required maxlength="120" placeholder="نام فروشگاه یا مجموعه"></div>
@@ -810,6 +836,7 @@ body.business-market-page-open{overflow:hidden!important}
       <div class="actions"><button class="btn" type="submit" id="businessSubmitBtn">ارسال برای بررسی</button><span class="msg" id="businessFormMessage" role="status"></span></div>
     </form>
   </div>
+
 </section>
 <section class="panel" id="submit"><h2>ثبت درخواست یا آگهی</h2><p class="muted">هر گزینه فرم جداگانه دارد. اطلاعات پس از بررسی مدیر منتشر می‌شود.</p>
 <div class="category-grid form-choice"><a class="category-link" href="#rentForm"><strong>🏠 ثبت آگهی اجاره و رهن</strong><span>برای موجرها و مالکان</span></a><a class="category-link" href="#buyForm"><strong>🔎 ثبت تقاضای خرید</strong><span>برای خریداران ملک</span></a><a class="category-link" href="#saleForm"><strong>🏡 ثبت آگهی فروش</strong><span>برای فروشندگان ملک</span></a><a class="category-link" href="#tenantRequestForm"><strong>🔎 درخواست اجاره خانه یا مغازه</strong><span>برای مستأجران و متقاضیان اجاره</span></a></div>
@@ -1194,12 +1221,15 @@ async function loadBusinessDirectory(){
  businessDirectoryRows=data||[];renderBusinessDirectory();
 }
 function setBusinessRegisterOpen(open){
- const panel=$('businessRegisterPanel'),button=$('businessRegisterToggle');if(!panel||!button)return;
- panel.hidden=!open;button.setAttribute('aria-expanded',String(open));button.textContent=open?'✕ بستن فرم':'＋ ثبت کسب‌وکار';
- if(open)panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+ const page=$('business-register-page');if(!page)return;
+ page.hidden=!open;page.setAttribute('aria-hidden',String(!open));
+ document.body.classList.toggle('business-register-page-open',open);
+ if(open){history.replaceState(null,'',location.pathname+location.search+'#business-register-page');$('businessRegisterClose').focus({preventScroll:true});}
+ else{history.replaceState(null,'',location.pathname+location.search);}
 }
-$('businessRegisterToggle').addEventListener('click',()=>setBusinessRegisterOpen($('businessRegisterPanel').hidden));
+document.querySelectorAll('.business-register-home-open').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();setBusinessRegisterOpen(true)}));
 $('businessRegisterClose').addEventListener('click',()=>setBusinessRegisterOpen(false));
+$('businessRegisterCloseInner').addEventListener('click',()=>setBusinessRegisterOpen(false));
 $('businessSearch').addEventListener('input',renderBusinessDirectory);
 $('businessCategoryToggle').addEventListener('click',()=>{const list=$('businessCategoryList');list.hidden=!list.hidden;$('businessCategoryToggle').setAttribute('aria-expanded',String(!list.hidden));if(!list.hidden){renderBusinessCategoryOptions($('businessCategorySearch').value);$('businessCategorySearch').focus()}});
 $('businessCategorySearch').addEventListener('input',e=>renderBusinessCategoryOptions(e.target.value));
@@ -1261,7 +1291,7 @@ loadBusinessDirectory();
  }
  document.querySelectorAll('.business-market-open').forEach(el=>el.addEventListener('click',openBusinessMarket));
  close.addEventListener('click',closeBusinessMarket);
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&page.classList.contains('business-fullscreen-open'))closeBusinessMarket()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&page.classList.contains('business-fullscreen-open'))closeBusinessMarket();if(e.key==='Escape'&&!$('business-register-page').hidden)setBusinessRegisterOpen(false)});
 })();
 
 
