@@ -2968,4 +2968,50 @@ html body .nav > button:hover{
 })();
 </script>
 
+
+<script id="rasa-featured-independent-recovery-v1">
+/* پشتیبان مستقل بخش آگهی منتخب؛ فقط وقتی پیام بارگذاری اصلی باقی مانده باشد اجرا می‌شود. */
+(function(){
+  function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
+  async function recoverFeatured(){
+    var root=document.getElementById('businessFeaturedCards');
+    if(!root || !/در حال دریافت آگهی منتخب/.test(root.textContent||''))return;
+    try{
+      var client=window.rasaSupabaseClient;
+      if(!client){root.replaceChildren(el('div','empty','هنوز آگهی منتخب ثبت نشده است.'));return;}
+      var result=await client.from('business_directory')
+        .select('id,business_name,category,phone,area,address,work_experience,description,image_urls,is_featured')
+        .eq('approval_status','approved').eq('is_active',true).eq('is_featured',true)
+        .order('created_at',{ascending:false}).limit(10);
+      if(result.error)throw result.error;
+      var rows=result.data||[];
+      if(!rows.length){root.replaceChildren(el('div','empty','هنوز کسب‌وکاری به‌عنوان آگهی منتخب انتخاب نشده است.'));return;}
+      root.replaceChildren();
+      rows.forEach(function(b){
+        var card=el('article','business-card business-card-featured');
+        var media=el('div','business-card-media');
+        var gallery=el('div','business-card-gallery');
+        var urls=Array.isArray(b.image_urls)?b.image_urls:[];
+        if(urls.length){urls.forEach(function(url,i){var img=el('img');img.src=url;img.alt=(b.business_name||'کسب‌وکار')+' - تصویر '+(i+1);img.loading='lazy';gallery.appendChild(img);});}
+        else{gallery.appendChild(el('div','business-card-no-photo','🏪'));}
+        media.appendChild(gallery);
+        var content=el('div','business-card-content');
+        content.appendChild(el('h3','',b.business_name||'کسب‌وکار'));
+        content.appendChild(el('span','business-category-chip',b.category||''));
+        if(b.description)content.appendChild(el('p','',b.description));
+        var meta=[b.area,b.work_experience?'سابقه '+b.work_experience:''].filter(Boolean).join(' · ');
+        if(meta)content.appendChild(el('div','business-meta','📍 '+meta));
+        if(b.phone){var a=el('a','business-call','تماس');a.href='tel:'+b.phone;content.appendChild(a);}
+        card.appendChild(media);card.appendChild(content);root.appendChild(card);
+      });
+    }catch(error){
+      console.warn('بازیابی مستقل آگهی منتخب:',error);
+      root.replaceChildren(el('div','empty','دریافت آگهی منتخب ممکن نشد؛ لطفاً کمی بعد دوباره تلاش کنید.'));
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(recoverFeatured,2500);},{once:true});
+  else setTimeout(recoverFeatured,2500);
+})();
+</script>
+
 </body></html>
