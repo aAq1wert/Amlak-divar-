@@ -1042,6 +1042,11 @@ body.business-register-page-open{overflow:hidden!important}
   </div>
   <div class="business-directory-layout">
     <section class="business-featured-section" aria-label="آگهی منتخب">
+      <div id="rasa-featured-voice-controls" dir="rtl" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 8px;padding:7px 9px;border:1px solid #9b742d;border-radius:10px;background:linear-gradient(110deg,#211708,#111);color:#f7d77e;font-size:11px">
+        <button type="button" id="rasaFeaturedVoiceToggle" style="border:1px solid #d6a83c;border-radius:8px;background:linear-gradient(120deg,#ffe58a,#c98914);color:#241600;font-weight:900;padding:6px 10px">🔊 فعال‌سازی گوینده</button>
+        <label for="rasaFeaturedVoiceVolume" style="display:flex;align-items:center;gap:6px;flex:1;min-width:120px">بلندی صدا <input id="rasaFeaturedVoiceVolume" type="range" min="0" max="1" step="0.05" value="1" style="accent-color:#ffc52c;flex:1;min-width:70px"><b id="rasaFeaturedVoiceVolumeValue">۱۰۰٪</b></label>
+        <span id="rasaFeaturedVoiceStatus" aria-live="polite" style="color:#e8c66c">گوینده خاموش است</span>
+      </div>
       <div class="business-featured-track" id="businessFeaturedCards"><div class="empty">در حال دریافت آگهی منتخب…</div></div>
     </section>
     <section class="business-community-section" aria-label="آگهی‌های کاربران">
@@ -4085,6 +4090,31 @@ html body .nav > button:hover{
   await loadBusinessDirectory();
   alert('آگهی با موفقیت و به‌صورت رایگان به ابتدای فهرست منتقل شد. بازنشر بعدی پس از ۲۴ ساعت امکان‌پذیر است.');
  });
+})();
+</script>
+
+
+<style id="rasa-featured-voice-ui-v1">
+#rasa-featured-voice-controls button:focus-visible,#rasa-featured-voice-controls input:focus-visible{outline:2px solid #fff2a8;outline-offset:2px}
+#rasa-featured-voice-controls button{cursor:pointer;white-space:nowrap}
+#rasa-featured-voice-controls label{font-weight:800}
+@media(max-width:420px){#rasa-featured-voice-controls{font-size:10px!important}#rasaFeaturedVoiceStatus{width:100%;text-align:center}}
+</style>
+<script id="rasa-featured-voice-engine-v1">
+(function(){
+ if(window.__rasaFeaturedVoiceReady)return;window.__rasaFeaturedVoiceReady=true;
+ const toggle=document.getElementById('rasaFeaturedVoiceToggle'),slider=document.getElementById('rasaFeaturedVoiceVolume'),value=document.getElementById('rasaFeaturedVoiceVolumeValue'),status=document.getElementById('rasaFeaturedVoiceStatus'),track=document.getElementById('businessFeaturedCards');
+ if(!toggle||!slider||!track)return;
+ const synth=window.speechSynthesis;let enabled=false,voiceTurn=0,lastTitle='',speakTimer=null;
+ let volume=1;try{const saved=localStorage.getItem('rasaFeaturedVoiceVolume');if(saved!==null)volume=Math.max(0,Math.min(1,Number(saved)||0));}catch(e){}
+ slider.value=String(volume);value.textContent=Math.round(volume*100).toLocaleString('fa-IR')+'٪';
+ function currentTitle(){const h=track.querySelector('.business-card-featured h3');return h?(h.textContent||'').trim():'';}
+ function choosePersianVoice(){const voices=synth?.getVoices?.()||[];return voices.find(v=>/^fa([-_]|$)/i.test(v.lang))||voices.find(v=>/persian|farsi/i.test(v.name))||null;}
+ function speakFeatured(){if(!enabled||!synth)return;const title=currentTitle();if(!title||title===lastTitle)return;lastTitle=title;clearTimeout(speakTimer);speakTimer=setTimeout(()=>{if(!enabled)return;synth.cancel();const female=(voiceTurn%2)===1;voiceTurn++;const utterance=new SpeechSynthesisUtterance((female?'آگهی منتخب رسا ملک؛ ':'توجه، توجه! آگهی منتخب رسا ملک؛ ')+title+'؛ همین حالا مشاهده کنید.');utterance.lang='fa-IR';utterance.volume=volume;utterance.rate=0.92;utterance.pitch=female?1.18:0.82;const voice=choosePersianVoice();if(voice)utterance.voice=voice;utterance.onstart=()=>{status.textContent=female?'در حال پخش: گوینده زنانه':'در حال پخش: گوینده مردانه';};utterance.onend=()=>{if(enabled)status.textContent='گوینده فعال است';};utterance.onerror=()=>{status.textContent='صدای فارسی در این مرورگر در دسترس نیست';};synth.speak(utterance);},350);}
+ toggle.addEventListener('click',()=>{if(!synth){status.textContent='مرورگر از پخش گفتار پشتیبانی نمی‌کند';return;}enabled=!enabled;if(enabled){toggle.textContent='🔇 خاموش‌کردن گوینده';status.textContent='گوینده فعال است';lastTitle='';speakFeatured();}else{synth.cancel();toggle.textContent='🔊 فعال‌سازی گوینده';status.textContent='گوینده خاموش است';lastTitle='';}});
+ slider.addEventListener('input',()=>{volume=Math.max(0,Math.min(1,Number(slider.value)));value.textContent=Math.round(volume*100).toLocaleString('fa-IR')+'٪';try{localStorage.setItem('rasaFeaturedVoiceVolume',String(volume));}catch(e){};});
+ const observer=new MutationObserver(()=>{if(enabled){lastTitle='';speakFeatured();}});observer.observe(track,{childList:true,subtree:true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&enabled)synth?.cancel();});
 })();
 </script>
 
