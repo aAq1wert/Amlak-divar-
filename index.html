@@ -4105,71 +4105,54 @@ html body .nav > button:hover{
 #rasa-featured-voice-controls label{font-weight:800}
 @media(max-width:420px){#rasa-featured-voice-controls{font-size:10px!important}#rasaFeaturedVoiceStatus{width:100%;text-align:center}}
 </style>
-<script id="rasa-featured-voice-engine-v3">
+<script id="rasa-featured-voice-engine-v4">
 (function(){
- if(window.__rasaFeaturedVoiceReadyV3)return;window.__rasaFeaturedVoiceReadyV3=true;
+ if(window.__rasaFeaturedVoiceReadyV4)return;window.__rasaFeaturedVoiceReadyV4=true;
  const toggle=document.getElementById('rasaFeaturedVoiceToggle');
  const slider=document.getElementById('rasaFeaturedVoiceVolume');
  const value=document.getElementById('rasaFeaturedVoiceVolumeValue');
  const status=document.getElementById('rasaFeaturedVoiceStatus');
  const track=document.getElementById('businessFeaturedCards');
  if(!toggle||!slider||!track)return;
- const synth=window.speechSynthesis;
- if(!synth){toggle.disabled=true;status.textContent='این مرورگر از خواندن خودکار متن پشتیبانی نمی‌کند';return;}
- let enabled=false,lastTitle='',speakTimer=null,volume=1,selectedVoice=null;
+ const clips=['./ai_sada_output%20(23).mp3','./ai_sada_output%20(24).mp3'];
+ let enabled=false,volume=1,nextClip=0,lastTitle='',audio=null,playTimer=null;
  try{const saved=localStorage.getItem('rasaFeaturedVoiceVolume');if(saved!==null)volume=Math.max(0,Math.min(1,Number(saved)));}catch(e){}
  slider.value=String(volume);
  value.textContent=Math.round(volume*100).toLocaleString('fa-IR')+'٪';
- function loadPersianVoice(){
-  if(!synth)return null;
-  const list=synth.getVoices?synth.getVoices():[];
-  selectedVoice=list.find(v=>/^fa(-|_)?ir$/i.test(v.lang))||list.find(v=>/^fa([_-]|$)/i.test(v.lang))||null;
-  return selectedVoice;
- }
- loadPersianVoice();
- if(synth&&synth.onvoiceschanged!==undefined)synth.onvoiceschanged=loadPersianVoice;
- function currentTitle(){
+ audio=new Audio();
+ audio.preload='auto';
+ audio.volume=volume;
+ function stopAudio(){if(!audio)return;try{audio.pause();audio.currentTime=0;}catch(e){}}
+ function playVoice(force){
+  if(!enabled)return;
   const h=track.querySelector('.business-card-featured h3');
-  return h?(h.textContent||'').replace(/\s+/g,' ').trim():'';
- }
- function stopSpeech(){
-  if(synth){try{synth.cancel();}catch(e){}}
- }
- function speakFeatured(force){
-  if(!enabled||!synth)return;
-  const title=currentTitle();
-  if(!title||(!force&&title===lastTitle))return;
-  lastTitle=title;
-  clearTimeout(speakTimer);
-  speakTimer=setTimeout(()=>{
-   if(!enabled||!synth)return;
-   stopSpeech();
-   const utterance=new SpeechSynthesisUtterance('آگهی منتخب: '+title);
-   utterance.lang='fa-IR';
-   utterance.rate=0.88;
-   utterance.pitch=1;
-   utterance.volume=volume;
-   const voice=loadPersianVoice();
-   if(voice)utterance.voice=voice;
-   utterance.onstart=()=>{status.textContent='در حال خواندن عنوان: '+title;};
-   utterance.onend=()=>{if(enabled)status.textContent='عنوان آگهی خوانده شد';};
-   utterance.onerror=()=>{
-    if(enabled)status.textContent='پخش گفتار فارسی در گوشی فعال نیست؛ موتور گفتار فارسی را در تنظیمات گوشی نصب یا فعال کنید';
-   };
-   try{synth.speak(utterance);}catch(error){
-    status.textContent='امکان پخش گفتار در این مرورگر وجود ندارد';
+  const title=h?(h.textContent||'').replace(/\s+/g,' ').trim():'';
+  if(!force&&(!title||title===lastTitle))return;
+  if(title)lastTitle=title;
+  clearTimeout(playTimer);
+  playTimer=setTimeout(()=>{
+   if(!enabled)return;
+   const src=clips[nextClip%clips.length];nextClip++;
+   stopAudio();
+   audio.src=src;audio.volume=volume;
+   status.textContent='در حال پخش صدای گوینده…';
+   const p=audio.play();
+   if(p&&typeof p.then==='function'){
+    p.then(()=>{status.textContent='صدای آگهی منتخب در حال پخش است';})
+     .catch(()=>{status.textContent='پخش صدا انجام نشد؛ یک بار دیگر دکمه فعال‌سازی را بزنید یا اتصال اینترنت را بررسی کنید';});
    }
-  },300);
+  },150);
  }
+ audio.addEventListener('ended',()=>{if(enabled)status.textContent='صدای گوینده آماده پخش آگهی بعدی است';});
+ audio.addEventListener('error',()=>{if(enabled)status.textContent='فایل صوتی بارگذاری نشد؛ اتصال اینترنت را بررسی کنید';});
  toggle.addEventListener('click',()=>{
   enabled=!enabled;
   if(enabled){
    toggle.textContent='🔇 خاموش‌کردن گوینده';
-   status.textContent='در حال آماده‌سازی گفتار فارسی…';
    lastTitle='';
-   speakFeatured(true);
+   playVoice(true);
   }else{
-   clearTimeout(speakTimer);stopSpeech();
+   clearTimeout(playTimer);stopAudio();
    toggle.textContent='🔊 فعال‌سازی گوینده';
    status.textContent='گوینده خاموش است';
    lastTitle='';
@@ -4177,14 +4160,13 @@ html body .nav > button:hover{
  });
  slider.addEventListener('input',()=>{
   volume=Math.max(0,Math.min(1,Number(slider.value)));
+  if(audio)audio.volume=volume;
   value.textContent=Math.round(volume*100).toLocaleString('fa-IR')+'٪';
   try{localStorage.setItem('rasaFeaturedVoiceVolume',String(volume));}catch(e){}
  });
- const observer=new MutationObserver(()=>{if(enabled)speakFeatured(false);});
+ const observer=new MutationObserver(()=>{if(enabled)playVoice(false);});
  observer.observe(track,{childList:true,subtree:true,characterData:true});
- document.addEventListener('visibilitychange',()=>{
-  if(document.hidden&&enabled)stopSpeech();
- });
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&enabled)stopAudio();});
 })();
 </script>
 
