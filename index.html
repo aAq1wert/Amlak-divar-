@@ -872,14 +872,8 @@ body.business-register-page-open{overflow:hidden!important}
     </div>
   </div>
   <div class="business-directory-layout">
-    <section class="business-featured-section" aria-label="آگهی‌های منتخب بازار مشاغل">
-      <div class="business-market-head business-featured-intro">
-        <span class="business-kicker">خدمات و کسب‌وکارهای معتبر</span>
-        <h2 id="businessMarketTitle">🏪 بازار مشاغل رَسا</h2>
-        <p class="muted">کسب‌وکارهای شهر را پیدا کنید و خدمات موردنیازتان را مستقیم بشناسید.</p>
-      </div>
-      <div class="business-list-heading"><h3>⭐ آگهی منتخب</h3><span>انتخاب‌شده توسط مدیریت رَسا</span></div>
-      <div class="business-featured-track" id="businessFeaturedCards"><div class="empty">در حال دریافت آگهی‌های منتخب…</div></div>
+    <section class="business-featured-section" aria-label="آگهی منتخب">
+      <div class="business-featured-track" id="businessFeaturedCards"><div class="empty">در حال دریافت آگهی منتخب…</div></div>
     </section>
     <section class="business-community-section" aria-label="آگهی‌های کاربران">
       <div class="business-list-heading"><h3>آگهی‌های بازار مشاغل</h3><span>آگهی‌های واقعی و ۲۰ نمونه نمایشی</span></div>
@@ -2565,5 +2559,17 @@ html body .nav > button:hover{
 #business-market .business-featured-section[hidden]{display:block!important}
 #business-market .business-featured-track[hidden]{display:none!important}
 #business-market .business-featured-section .business-list-heading[hidden]{display:none!important}
+</style>
+
+<style id="rasa-business-featured-ad-only-v1">
+/* در بخش منتخب فقط خود کارت آگهی دیده شود؛ عنوان‌ها و توضیحات سربخش حذف شده‌اند */
+#business-market .business-featured-section{margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#business-market .business-featured-track{margin:0!important;padding:0!important}
+#business-market .business-featured-track .business-card-featured{grid-template-columns:minmax(0,40%) minmax(0,1fr)!important;gap:16px!important;padding:14px!important}
+#business-market .business-card-featured .business-card-media{height:190px!important}
+@media(max-width:560px){
+ #business-market .business-featured-track .business-card-featured{grid-template-columns:minmax(0,38%) minmax(0,1fr)!important;gap:10px!important;padding:9px!important}
+ #business-market .business-card-featured .business-card-media{height:145px!important}
+}
 </style>
 </body></html>
