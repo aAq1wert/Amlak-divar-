@@ -4100,21 +4100,76 @@ html body .nav > button:hover{
 #rasa-featured-voice-controls label{font-weight:800}
 @media(max-width:420px){#rasa-featured-voice-controls{font-size:10px!important}#rasaFeaturedVoiceStatus{width:100%;text-align:center}}
 </style>
-<script id="rasa-featured-voice-engine-v1">
+<script id="rasa-featured-voice-engine-v2">
 (function(){
- if(window.__rasaFeaturedVoiceReady)return;window.__rasaFeaturedVoiceReady=true;
- const toggle=document.getElementById('rasaFeaturedVoiceToggle'),slider=document.getElementById('rasaFeaturedVoiceVolume'),value=document.getElementById('rasaFeaturedVoiceVolumeValue'),status=document.getElementById('rasaFeaturedVoiceStatus'),track=document.getElementById('businessFeaturedCards');
+ if(window.__rasaFeaturedVoiceReadyV2)return;window.__rasaFeaturedVoiceReadyV2=true;
+ const toggle=document.getElementById('rasaFeaturedVoiceToggle');
+ const slider=document.getElementById('rasaFeaturedVoiceVolume');
+ const value=document.getElementById('rasaFeaturedVoiceVolumeValue');
+ const status=document.getElementById('rasaFeaturedVoiceStatus');
+ const track=document.getElementById('businessFeaturedCards');
  if(!toggle||!slider||!track)return;
- const synth=window.speechSynthesis;let enabled=false,voiceTurn=0,lastTitle='',speakTimer=null;
- let volume=1;try{const saved=localStorage.getItem('rasaFeaturedVoiceVolume');if(saved!==null)volume=Math.max(0,Math.min(1,Number(saved)||0));}catch(e){}
- slider.value=String(volume);value.textContent=Math.round(volume*100).toLocaleString('fa-IR')+'٪';
- function currentTitle(){const h=track.querySelector('.business-card-featured h3');return h?(h.textContent||'').trim():'';}
- function choosePersianVoice(){const voices=synth?.getVoices?.()||[];return voices.find(v=>/^fa([-_]|$)/i.test(v.lang))||voices.find(v=>/persian|farsi/i.test(v.name))||null;}
- function speakFeatured(){if(!enabled||!synth)return;const title=currentTitle();if(!title||title===lastTitle)return;lastTitle=title;clearTimeout(speakTimer);speakTimer=setTimeout(()=>{if(!enabled)return;synth.cancel();const female=(voiceTurn%2)===1;voiceTurn++;const utterance=new SpeechSynthesisUtterance((female?'آگهی منتخب رسا ملک؛ ':'توجه، توجه! آگهی منتخب رسا ملک؛ ')+title+'؛ همین حالا مشاهده کنید.');utterance.lang='fa-IR';utterance.volume=volume;utterance.rate=0.92;utterance.pitch=female?1.18:0.82;const voice=choosePersianVoice();if(voice)utterance.voice=voice;utterance.onstart=()=>{status.textContent=female?'در حال پخش: گوینده زنانه':'در حال پخش: گوینده مردانه';};utterance.onend=()=>{if(enabled)status.textContent='گوینده فعال است';};utterance.onerror=()=>{status.textContent='صدای فارسی در این مرورگر در دسترس نیست';};synth.speak(utterance);},350);}
- toggle.addEventListener('click',()=>{if(!synth){status.textContent='مرورگر از پخش گفتار پشتیبانی نمی‌کند';return;}enabled=!enabled;if(enabled){toggle.textContent='🔇 خاموش‌کردن گوینده';status.textContent='گوینده فعال است';lastTitle='';speakFeatured();}else{synth.cancel();toggle.textContent='🔊 فعال‌سازی گوینده';status.textContent='گوینده خاموش است';lastTitle='';}});
- slider.addEventListener('input',()=>{volume=Math.max(0,Math.min(1,Number(slider.value)));value.textContent=Math.round(volume*100).toLocaleString('fa-IR')+'٪';try{localStorage.setItem('rasaFeaturedVoiceVolume',String(volume));}catch(e){};});
- const observer=new MutationObserver(()=>{if(enabled){lastTitle='';speakFeatured();}});observer.observe(track,{childList:true,subtree:true});
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&enabled)synth?.cancel();});
+ const voices=[
+  new Audio('./ai_sada_output%20(23).mp3'),
+  new Audio('./ai_sada_output%20(24).mp3')
+ ];
+ voices.forEach(a=>{a.preload='auto';a.loop=false;});
+ let enabled=false,turn=0,lastTitle='',speakTimer=null,volume=1;
+ try{const saved=localStorage.getItem('rasaFeaturedVoiceVolume');if(saved!==null)volume=Math.max(0,Math.min(1,Number(saved)));}catch(e){}
+ slider.value=String(volume);
+ value.textContent=Math.round(volume*100).toLocaleString('fa-IR')+'٪';
+ voices.forEach(a=>a.volume=volume);
+ function currentTitle(){
+  const h=track.querySelector('.business-card-featured h3');
+  return h?(h.textContent||'').trim():'';
+ }
+ async function playFeatured(force){
+  if(!enabled)return;
+  const title=currentTitle();
+  if(!title||(!force&&title===lastTitle))return;
+  lastTitle=title;
+  clearTimeout(speakTimer);
+  speakTimer=setTimeout(async()=>{
+   if(!enabled)return;
+   const audio=voices[turn%2];
+   turn++;
+   voices.forEach(a=>{a.pause();a.currentTime=0;});
+   audio.volume=volume;
+   try{
+    await audio.play();
+    status.textContent=(turn%2===1?'در حال پخش: گوینده مردانه':'در حال پخش: گوینده زنانه');
+   }catch(error){
+    status.textContent='برای پخش صدا دوباره دکمه فعال‌سازی را لمس کنید';
+    enabled=false;toggle.textContent='🔊 فعال‌سازی گوینده';
+   }
+  },250);
+ }
+ toggle.addEventListener('click',()=>{
+  enabled=!enabled;
+  if(enabled){
+   toggle.textContent='🔇 خاموش‌کردن گوینده';
+   status.textContent='در حال آماده‌سازی صدا…';
+   lastTitle='';
+   playFeatured(true);
+  }else{
+   clearTimeout(speakTimer);
+   voices.forEach(a=>{a.pause();a.currentTime=0;});
+   toggle.textContent='🔊 فعال‌سازی گوینده';
+   status.textContent='گوینده خاموش است';
+   lastTitle='';
+  }
+ });
+ slider.addEventListener('input',()=>{
+  volume=Math.max(0,Math.min(1,Number(slider.value)));
+  value.textContent=Math.round(volume*100).toLocaleString('fa-IR')+'٪';
+  voices.forEach(a=>a.volume=volume);
+  try{localStorage.setItem('rasaFeaturedVoiceVolume',String(volume));}catch(e){}
+ });
+ const observer=new MutationObserver(()=>{if(enabled)playFeatured(false);});
+ observer.observe(track,{childList:true,subtree:true,characterData:true});
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&enabled)voices.forEach(a=>a.pause());
+ });
 })();
 </script>
 
