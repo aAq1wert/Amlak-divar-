@@ -687,7 +687,13 @@ body.rasa-safety-open{overflow:hidden!important}
  box-shadow:none!important;color:#f7f0df!important
 }
 #business-market .business-fullscreen-topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-2px 0 18px;padding:10px 0 13px;border-bottom:1px solid #9a762f;background:linear-gradient(180deg,#111114 75%,#111114ee);color:#f2d48f}
+#business-market .business-fullscreen-heading{display:flex;flex-direction:column;gap:5px;min-width:0}
 #business-market .business-fullscreen-topbar strong{font-size:18px;font-weight:900}
+#business-market .business-fullscreen-meta{display:flex;align-items:center;gap:7px 12px;flex-wrap:wrap;color:#f2dca8;font-size:11px;line-height:1.6}
+#business-market .business-clock{display:inline-flex;align-items:center;gap:5px;color:#ffe4a0;font-size:13px;font-weight:900;font-variant-numeric:tabular-nums}
+#business-market .business-clock-date{color:#e8d6b1;font-weight:600}
+#business-market .business-visit-counter{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border:1px solid #9a762f;border-radius:20px;background:#d6a94316;color:#f2dca8;white-space:nowrap}
+#business-market .business-visit-counter b{color:#ffe7a8;font-size:12px;font-weight:900;font-variant-numeric:tabular-nums}
 #business-market .business-market-head{margin-top:8px}
 #business-market .business-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:16px}
 #business-market .business-card{min-width:0;padding:17px;border:1px solid #8e6b30;border-radius:17px;background:linear-gradient(145deg,#242322,#111214);color:#f7f1e4;box-shadow:0 8px 22px #0008}
@@ -699,9 +705,11 @@ body.rasa-safety-open{overflow:hidden!important}
 body.business-market-page-open{overflow:hidden!important}
 @media(max-width:600px){
  #business-market.business-fullscreen-open{padding:10px 11px 24px!important}
- #business-market .business-fullscreen-topbar{margin:0 0 12px;padding:8px 0 11px}
+ #business-market .business-fullscreen-topbar{margin:0 0 12px;padding:8px 0 11px;align-items:flex-start}
  #business-market .business-fullscreen-topbar strong{font-size:16px}
- #business-market .business-fullscreen-topbar .btn{font-size:11px;padding:7px 9px}
+ #business-market .business-fullscreen-meta{gap:4px 8px;font-size:10px}
+ #business-market .business-clock{font-size:12px}
+ #business-market .business-fullscreen-topbar .btn{font-size:11px;padding:7px 9px;white-space:nowrap}
  #business-market .business-market-head{align-items:flex-start}
  #business-market .business-market-head h2{font-size:19px}
  #business-market .business-tools{grid-template-columns:1fr;gap:10px}
@@ -861,7 +869,14 @@ body.business-register-page-open{overflow:hidden!important}
 <section class="panel" id="searchResultsPanel" hidden><h2>نتایج جست‌وجو</h2><div class="cards" id="searchResults"></div></section><section class="panel" id="comparePanel" hidden><div class="section-head"><h2>مقایسه ملک‌های انتخاب‌شده</h2><button class="btn light small" id="clearCompare" type="button">پاک کردن مقایسه</button></div><div id="compareContent"></div></section>
 
 <section class="panel" id="business-market" aria-labelledby="businessMarketTitle" aria-hidden="true">
-  <div class="business-fullscreen-topbar"><strong>🏪 بازار مشاغل رَسا</strong><button type="button" class="btn light small" id="businessMarketClose">✕ بازگشت به صفحه اصلی</button></div>
+  <div class="business-fullscreen-topbar">
+  <div class="business-fullscreen-heading"><strong>🏪 بازار مشاغل رَسا</strong><div class="business-fullscreen-meta">
+    <span class="business-clock"><span aria-hidden="true">🕒</span><span id="businessTehranClock">۰۰:۰۰:۰۰</span></span>
+    <span class="business-clock-date" id="businessTehranDate">در حال دریافت تاریخ…</span>
+    <span class="business-visit-counter">👁 بازدید سایت <b id="businessVisitCount">۲٬۳۴۷</b></span>
+  </div></div>
+  <button type="button" class="btn light small" id="businessMarketClose">✕ بازگشت به صفحه اصلی</button>
+</div>
   <div class="business-tools">
     <div class="field"><label for="businessSearch">جست‌وجوی کسب‌وکار</label><input id="businessSearch" type="search" placeholder="نام کسب‌وکار، خدمات یا محله..."></div>
     <div class="business-category-picker">
@@ -1053,29 +1068,29 @@ let allAds=[],adminUser=null;const compareIds=new Set();let myRentalRepostStatus
 
 /* ساعت زنده و تاریخ شمسی ایران؛ مستقل از دیتابیس */
 function updateIranClock(){
-  const timeEl=$('tehranClock'),dateEl=$('tehranDate');
-  if(!timeEl||!dateEl)return;
   const now=new Date();
   const timeOptions={timeZone:'Asia/Tehran',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'};
   const dateOptions={timeZone:'Asia/Tehran',calendar:'persian',weekday:'long',year:'numeric',month:'long',day:'numeric'};
-  timeEl.textContent=new Intl.DateTimeFormat('fa-IR',timeOptions).format(now);
-  dateEl.textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',dateOptions).format(now);
+  const timeText=new Intl.DateTimeFormat('fa-IR',timeOptions).format(now);
+  const dateText=new Intl.DateTimeFormat('fa-IR-u-ca-persian',dateOptions).format(now);
+  ['tehranClock','businessTehranClock'].forEach(id=>{const el=$(id);if(el)el.textContent=timeText;});
+  ['tehranDate','businessTehranDate'].forEach(id=>{const el=$(id);if(el)el.textContent=dateText;});
 }
 updateIranClock();
 setInterval(updateIranClock,1000);
 
 /* هر بار که سایت بارگذاری شود، شمارنده Supabase یک واحد زیاد می‌شود. */
 async function updateVisitCounter(){
-  const el=$('visitCount');
-  if(!db||!el)return;
+  const els=[$('visitCount'),$('businessVisitCount')].filter(Boolean);
+  if(!db||!els.length)return;
   try{
     const {data,error}=await db.rpc('count_site_visit');
     if(error)throw error;
     const total=Number(data);
-    if(Number.isFinite(total))el.textContent=total.toLocaleString('fa-IR');
+    if(Number.isFinite(total))els.forEach(el=>el.textContent=total.toLocaleString('fa-IR'));
   }catch(error){
     console.error('خطا در شمارنده بازدید:',error);
-    el.textContent='۳٬۴۵۶';
+    els.forEach(el=>el.textContent='۲٬۳۴۷');
   }
 }
 const faNum=s=>String(s??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
