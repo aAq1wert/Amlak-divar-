@@ -1300,7 +1300,7 @@ function businessDirectoryCardMarkup(b,featured){
   {name:'مشاوره مالی و حسابداری',category:'حقوقی و امور مالی',area:'یزد',description:'نمونه معرفی خدمات حسابداری و امور مالی کسب‌وکار.',image:'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=640&q=80'}
 ];
 function businessDemoCardMarkup(b){
- return '<article class="business-card business-card-compact business-demo-card"><div class="business-card-media"><img src="'+esc(b.image)+'" alt="'+esc(b.name)+'؛ تصویر نمونه نمایشی" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.parentElement.classList.add('business-demo-image-failed')"></div><div class="business-card-content"><div class="business-demo-label">نمونه نمایشی</div><h3>'+esc(b.name)+'</h3><span class="business-category-chip">'+esc(b.category)+'</span><p>'+esc(b.description)+'</p><div class="business-meta">📍 '+esc(b.area)+'</div><span class="business-demo-note">اطلاعات تماس ثبت نشده</span></div></article>';
+ return '<article class="business-card business-card-compact business-demo-card"><div class="business-card-media"><img src="'+esc(b.image)+'" alt="'+esc(b.name)+'؛ تصویر نمونه نمایشی" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.parentElement.classList.add(&quot;business-demo-image-failed&quot;)"></div><div class="business-card-content"><div class="business-demo-label">نمونه نمایشی</div><h3>'+esc(b.name)+'</h3><span class="business-category-chip">'+esc(b.category)+'</span><p>'+esc(b.description)+'</p><div class="business-meta">📍 '+esc(b.area)+'</div><span class="business-demo-note">اطلاعات تماس ثبت نشده</span></div></article>';
 }
 function renderBusinessDirectory(){
   const root=$('businessDirectoryCards'),featuredRoot=$('businessFeaturedCards');if(!root||!featuredRoot)return;
@@ -1538,14 +1538,14 @@ if ("serviceWorker" in navigator) {
   {name:'نقره‌ای',bg:'#e8ebef',panel:'#fff',card:'#fff',header:'#414c5b',accent:'#74879e',accent2:'#4d6076',soft:'#edf1f5',text:'#303b47',muted:'#74808d',line:'#d1d8e0',input:'#fff',footer:'#dce1e7'},
   {name:'مشکی طلایی',bg:'#e8e1d2',panel:'#fffaf0',card:'#fffdf7',header:'#171614',accent:'#b88a35',accent2:'#72501c',soft:'#f2e8d2',text:'#332b1e',muted:'#796d59',line:'#d9c9a8',input:'#fffdf8',footer:'#ddd1b9'}
  ];
- let i=0;
+ let i=9;
  function change(){
   const t=themes[i],root=document.documentElement;
   Object.keys(t).forEach(k=>{if(k!=='name')root.style.setProperty('--demo-'+k,t[k])});
   document.body.dataset.demoTheme=t.name;
   i=(i+1)%themes.length;
  }
- change();setInterval(change,1000);
+ change();
 })();
 </script>
 <script id="rasa-multi-photo-picker">
