@@ -196,7 +196,7 @@ async function connectSelectedBusiness(){
   const {data:business,error}=await designDb.from('business_directory').select('id,business_name,category,description,image_urls,is_featured,approval_status,is_active').eq('id',selectedBusinessId).maybeSingle();
   if(error)throw error;
   if(!business||business.approval_status!=='approved'||!business.is_active){if(status)status.textContent='این آگهی تأییدشده و فعال نیست یا دیگر در دسترس نیست.';return}
-  selectedBusiness=business;st.title=business.business_name||st.title;st.desc=business.description||st.desc;st.cta='مشاهده جزئیات آگهی';
+  selectedBusiness=business;st=JSON.parse(JSON.stringify(defaults));st.title=business.business_name||st.title;st.desc=business.description||st.desc;st.cta='مشاهده جزئیات آگهی';
   const pics=Array.isArray(business.image_urls)?business.image_urls.filter(x=>typeof x==='string'&&x.startsWith('http')):[];
   const photo=$('photo');
   if(photo){photo.replaceChildren();if(pics.length){const img=document.createElement('img');img.src=pics[0];img.alt=business.business_name||'تصویر آگهی';photo.appendChild(img);if(pics.length>1){const count=document.createElement('span');count.textContent='+'+(pics.length-1)+' عکس دیگر';count.style.cssText='position:absolute;bottom:8px;left:8px;background:#000b;color:#fff;padding:4px 8px;border-radius:8px;font-size:11px';photo.style.position='relative';photo.appendChild(count)}}else photo.textContent='برای این آگهی عکسی ثبت نشده است'}
