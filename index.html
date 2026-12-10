@@ -638,6 +638,42 @@ body.rasa-safety-open{overflow:hidden!important}
 @media(max-width:480px){.rasa-safety-overlay{padding:10px!important}.rasa-safety-dialog{max-height:calc(100dvh - 20px)!important;padding:19px 16px!important;border-radius:18px!important}.rasa-safety-dialog p{font-size:13px!important;line-height:1.9!important}}
 @media(prefers-reduced-motion:reduce){.rasa-safety-overlay{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 </style>
+
+<style id="rasa-business-market-style">
+#business-market{border:1px solid #9a762f;background:linear-gradient(145deg,#191817,#0e0e0f);color:#f7f0df}
+#business-market .business-market-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+#business-market .business-market-head h2{margin:2px 0;color:#f2d48f;font-size:22px}
+#business-market .business-kicker{font-size:11px;font-weight:800;letter-spacing:.3px;color:#c9a85d}
+#business-market .business-market-head .muted{margin:3px 0}
+#business-market .business-register-toggle{white-space:nowrap}
+#business-market .business-tools{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr);gap:12px;align-items:end}
+#business-market .business-category-picker{position:relative;min-width:0}
+#business-market .business-picker-label{display:block;font-size:13px;font-weight:700;color:#ead9b8;margin-bottom:5px}
+#business-market .business-category-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #70582e;border-radius:12px;background:#0d0e10;color:#fff0d0;font:inherit;cursor:pointer}
+#business-market .business-category-list{position:absolute;z-index:20;top:calc(100% + 6px);right:0;left:0;max-height:300px;overflow:auto;padding:9px;border:1px solid #a17b36;border-radius:13px;background:#151515;box-shadow:0 15px 35px #000b}
+#business-market .business-category-list[hidden],#business-market .business-register-panel[hidden]{display:none!important}
+#business-market .business-category-list input{width:100%;padding:9px 10px;margin-bottom:7px;border:1px solid #65502b;border-radius:9px;background:#090a0b;color:#fff}
+#business-market .business-category-option{display:block;width:100%;padding:8px 10px;text-align:right;border:0;border-bottom:1px solid #ffffff12;background:transparent;color:#eee1c4;font:inherit;cursor:pointer}
+#business-market .business-category-option:hover,#business-market .business-category-option[aria-pressed=true]{background:#342817;color:#ffdf91}
+#business-market .business-market-status{font-size:12px;color:#c6b995;margin:13px 0 8px}
+#business-market .business-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#business-market .business-card{min-width:0;padding:14px;border:1px solid #6f562a;border-radius:15px;background:linear-gradient(145deg,#25221b,#111214);box-shadow:0 7px 17px #0007}
+#business-market .business-card h3{margin:0 0 6px;color:#f5d894;font-size:16px}
+#business-market .business-card .business-category-chip{display:inline-block;padding:3px 8px;border-radius:20px;background:#392c17;color:#f3d48a;border:1px solid #70572b;font-size:11px}
+#business-market .business-card p{margin:8px 0;color:#d0c4aa;font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+#business-market .business-card .business-meta{font-size:11px;color:#b9ad94}
+#business-market .business-card .business-call{display:inline-flex;margin-top:8px;padding:7px 12px;border-radius:9px;background:linear-gradient(145deg,#f6d98e,#b98424);color:#171108;text-decoration:none;font-size:12px;font-weight:900}
+#business-market .business-register-panel{margin-top:17px;padding:16px;border:1px solid #a17b36;border-radius:15px;background:linear-gradient(145deg,#211b10,#111214)}
+#business-market .business-form-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+#business-market .business-form-heading h3{margin:0;color:#f4d58d}
+#business-market .business-form-heading p{margin:4px 0;color:#cbbd9e;font-size:12px}
+#business-market .field label{color:#ead9b8}
+#business-market .field input,#business-market .field select,#business-market .field textarea{background:#0d0e10!important;color:#fff4dc!important;border-color:#65502b!important}
+#business-market .msg{color:#e6d5b5}
+#business-market .empty{background:#171719!important;color:#c9bea8!important;border-color:#80622e!important}
+@media(max-width:800px){#business-market .business-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#business-market .business-tools{grid-template-columns:1fr}#business-market .business-cards{grid-template-columns:1fr}#business-market .business-market-head{align-items:stretch}#business-market .business-register-toggle{width:100%}#business-market .business-form-heading{align-items:center}}
+</style>
 </head>
 <body>
 <div id="rasaSafetyNotice" class="rasa-safety-overlay" role="dialog" aria-modal="true" aria-labelledby="rasaSafetyTitle" aria-describedby="rasaSafetyText">
@@ -652,7 +688,7 @@ body.rasa-safety-open{overflow:hidden!important}
     <div class="rasa-safety-foot">لطفاً پیش از هر پرداخت، بررسی‌های لازم را انجام دهید.</div>
   </section>
 </div>
-<header><div class="wrap"><div class="top"><div class="brand"><div class="logo">ر</div><div><span class="brand-name">رَسا ملک</span><div class="tag">بلوار فلسطین · همراه مطمئن معاملات ملکی</div><div class="visit-counter" aria-label="آمار بازدید سایت"><span class="visit-eye" aria-hidden="true">👁</span><span class="visit-label">بازدید سایت</span><span class="visit-number" id="visitCount">۳٬۴۵۶</span></div><div class="site-clock" aria-label="ساعت و تاریخ ایران"><span class="clock-time" id="tehranClock">۰۰:۰۰:۰۰</span><span class="clock-date" id="tehranDate">در حال دریافت تاریخ…</span></div></div></div><nav class="nav"><button class="btn light small" id="installAppBtn" type="button">⬇ نصب اپلیکیشن رَسا ملک</button><a class="support-link" href="https://wa.me/989922440413?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%BE%D8%B4%D8%AA%DB%8C%D8%A8%D8%A7%D9%86%DB%8C%20%D8%B1%D8%B3%D8%A7%20%D9%85%D9%84%DA%A9%20%D9%BE%DB%8C%D8%A7%D9%85%20%D8%AF%D8%A7%D8%B1%D9%85." target="_blank" rel="noopener noreferrer" aria-label="Rasa Malak Support - ارتباط با پشتیبانی رسا ملک">🟢 Rasa Malak Support</a><a href="#rentals">آگهی‌های اجاره</a><a href="#buy-requests" class="rasa-buy-list-nav-toggle">تقاضای خرید</a><a href="#tenant-public-requests" class="rasa-tenant-list-nav-toggle" aria-controls="tenant-public-requests" aria-expanded="false">تقاضای اجاره</a><a href="#sales">آگهی‌های فروش</a><a href="#submit">ثبت آگهی</a><a href="#admin">مدیریت</a></nav></div><div class="hero"><h1>ملک مناسب خودت را با رَسا ملک پیدا کن</h1><p>آگهی‌های خرید، فروش، رهن و اجاره را ببین یا ملک خودت را برای بررسی ثبت کن.</p><a class="cta" href="#ads">مشاهده آگهی‌ها</a></div></div></header>
+<header><div class="wrap"><div class="top"><div class="brand"><div class="logo">ر</div><div><span class="brand-name">رَسا ملک</span><div class="tag">بلوار فلسطین · همراه مطمئن معاملات ملکی</div><div class="visit-counter" aria-label="آمار بازدید سایت"><span class="visit-eye" aria-hidden="true">👁</span><span class="visit-label">بازدید سایت</span><span class="visit-number" id="visitCount">۳٬۴۵۶</span></div><div class="site-clock" aria-label="ساعت و تاریخ ایران"><span class="clock-time" id="tehranClock">۰۰:۰۰:۰۰</span><span class="clock-date" id="tehranDate">در حال دریافت تاریخ…</span></div></div></div><nav class="nav"><button class="btn light small" id="installAppBtn" type="button">⬇ نصب اپلیکیشن رَسا ملک</button><a class="support-link" href="https://wa.me/989922440413?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%BE%D8%B4%D8%AA%DB%8C%D8%A8%D8%A7%D9%86%DB%8C%20%D8%B1%D8%B3%D8%A7%20%D9%85%D9%84%DA%A9%20%D9%BE%DB%8C%D8%A7%D9%85%20%D8%AF%D8%A7%D8%B1%D9%85." target="_blank" rel="noopener noreferrer" aria-label="Rasa Malak Support - ارتباط با پشتیبانی رسا ملک">🟢 Rasa Malak Support</a><a href="#rentals">آگهی‌های اجاره</a><a href="#buy-requests" class="rasa-buy-list-nav-toggle">تقاضای خرید</a><a href="#tenant-public-requests" class="rasa-tenant-list-nav-toggle" aria-controls="tenant-public-requests" aria-expanded="false">تقاضای اجاره</a><a href="#sales">آگهی‌های فروش</a><a href="#submit">ثبت آگهی</a><a href="#business-market">بازار مشاغل</a><a href="#admin">مدیریت</a></nav></div><div class="hero"><h1>ملک مناسب خودت را با رَسا ملک پیدا کن</h1><p>آگهی‌های خرید، فروش، رهن و اجاره را ببین یا ملک خودت را برای بررسی ثبت کن.</p><a class="cta" href="#ads">مشاهده آگهی‌ها</a></div></div></header>
 <div class="rasa-demo-ticker" aria-label="تبلیغات متحرک رَسا ملک">
   <div class="rasa-demo-ticker-label"><span class="rasa-demo-live"></span> پیام ویژه رَسا ملک</div>
   <div class="rasa-demo-ticker-window"><div class="rasa-demo-ticker-track">
@@ -687,6 +723,43 @@ body.rasa-safety-open{overflow:hidden!important}
   <p id="searchMsg" class="muted rasa-search-message" role="status" aria-live="polite">برای جست‌وجو، عبارت یا فیلتر را وارد کنید.</p>
 </section>
 <section class="panel" id="searchResultsPanel" hidden><h2>نتایج جست‌وجو</h2><div class="cards" id="searchResults"></div></section><section class="panel" id="comparePanel" hidden><div class="section-head"><h2>مقایسه ملک‌های انتخاب‌شده</h2><button class="btn light small" id="clearCompare" type="button">پاک کردن مقایسه</button></div><div id="compareContent"></div></section>
+
+<section class="panel" id="business-market" aria-labelledby="businessMarketTitle">
+  <div class="business-market-head">
+    <div><span class="business-kicker">خدمات و کسب‌وکارهای معتبر</span><h2 id="businessMarketTitle">🏪 بازار مشاغل رَسا</h2>
+    <p class="muted">کسب‌وکارهای شهر را پیدا کنید و خدمات موردنیازتان را مستقیم بشناسید.</p></div>
+    <button class="btn business-register-toggle" id="businessRegisterToggle" type="button" aria-expanded="false" aria-controls="businessRegisterPanel">＋ ثبت کسب‌وکار</button>
+  </div>
+  <div class="business-tools">
+    <div class="field"><label for="businessSearch">جست‌وجوی کسب‌وکار</label><input id="businessSearch" type="search" placeholder="نام کسب‌وکار، خدمات یا محله..."></div>
+    <div class="business-category-picker">
+      <label class="business-picker-label">دسته‌بندی مشاغل</label>
+      <button type="button" id="businessCategoryToggle" class="business-category-toggle" aria-expanded="false">همه دسته‌بندی‌ها <span>⌄</span></button>
+      <div id="businessCategoryList" class="business-category-list" hidden>
+        <input id="businessCategorySearch" type="search" placeholder="جست‌وجوی دسته‌بندی...">
+        <div id="businessCategoryOptions"></div>
+      </div>
+    </div>
+  </div>
+  <div class="business-market-status" id="businessMarketStatus" role="status" aria-live="polite">در حال دریافت کسب‌وکارها…</div>
+  <div class="business-cards" id="businessDirectoryCards"><div class="empty">در حال دریافت اطلاعات…</div></div>
+  <div class="business-register-panel" id="businessRegisterPanel" hidden>
+    <div class="business-form-heading"><div><h3>معرفی کسب‌وکار شما</h3><p>اطلاعات را کامل وارد کنید؛ پس از بررسی و تأیید مدیر در بازار مشاغل نمایش داده می‌شود.</p></div><button type="button" class="btn light small" id="businessRegisterClose">✕ بستن</button></div>
+    <form id="businessRegisterForm">
+      <div class="formgrid">
+        <div class="field"><label for="businessName">نام کسب‌وکار *</label><input id="businessName" name="business_name" required maxlength="120" placeholder="نام فروشگاه یا مجموعه"></div>
+        <div class="field"><label for="businessFormCategory">دسته‌بندی *</label><select id="businessFormCategory" name="category" required><option value="">انتخاب دسته‌بندی</option></select></div>
+        <div class="field"><label for="businessContactName">نام مسئول *</label><input id="businessContactName" name="contact_name" required maxlength="100" placeholder="نام و نام خانوادگی"></div>
+        <div class="field"><label for="businessPhone">شماره تماس *</label><input id="businessPhone" name="phone" required inputmode="tel" maxlength="11" placeholder="09xxxxxxxxx"></div>
+        <div class="field"><label for="businessArea">محله / محدوده</label><input id="businessArea" name="area" maxlength="120" placeholder="مثلاً صفائیه، بلوار فلسطین"></div>
+        <div class="field"><label for="businessExperience">سابقه کار</label><input id="businessExperience" name="work_experience" maxlength="80" placeholder="مثلاً ۵ سال سابقه فعالیت"></div>
+        <div class="field span4"><label for="businessAddress">نشانی</label><input id="businessAddress" name="address" maxlength="300" placeholder="نشانی محل کسب‌وکار"></div>
+        <div class="field span4"><label for="businessDescription">توضیحات و معرفی خدمات</label><textarea id="businessDescription" name="description" maxlength="1200" placeholder="خدمات، محصولات و ویژگی‌های کسب‌وکار را معرفی کنید..."></textarea></div>
+      </div>
+      <div class="actions"><button class="btn" type="submit" id="businessSubmitBtn">ارسال برای بررسی</button><span class="msg" id="businessFormMessage" role="status"></span></div>
+    </form>
+  </div>
+</section>
 <section class="panel" id="submit"><h2>ثبت درخواست یا آگهی</h2><p class="muted">هر گزینه فرم جداگانه دارد. اطلاعات پس از بررسی مدیر منتشر می‌شود.</p>
 <div class="category-grid form-choice"><a class="category-link" href="#rentForm"><strong>🏠 ثبت آگهی اجاره و رهن</strong><span>برای موجرها و مالکان</span></a><a class="category-link" href="#buyForm"><strong>🔎 ثبت تقاضای خرید</strong><span>برای خریداران ملک</span></a><a class="category-link" href="#saleForm"><strong>🏡 ثبت آگهی فروش</strong><span>برای فروشندگان ملک</span></a><a class="category-link" href="#tenantRequestForm"><strong>🔎 درخواست اجاره خانه یا مغازه</strong><span>برای مستأجران و متقاضیان اجاره</span></a></div>
 <form class="listing-form" id="rentForm" hidden data-kind="rent"><h3>فرم ثبت آگهی اجاره و رهن</h3><div class="formgrid">
@@ -723,7 +796,7 @@ body.rasa-safety-open{overflow:hidden!important}
 </form></section>
 <section id="ads"><div class="section-head"><h2 class="section-title">آگهی‌های تأییدشده</h2><button class="btn light small" id="reload">تازه‌سازی</button></div><div class="msg" id="loadMsg">در حال دریافت آگهی‌ها…</div><div class="category-section" id="rentals"><div class="section-head"><h2>🏠 آگهی‌های اجاره و رهن</h2></div><div class="cards" id="rentalCards"></div></div><div class="category-section rasa-tenant-modal" id="tenant-public-requests" hidden role="dialog" aria-modal="true" aria-labelledby="rasaTenantModalTitle"><div class="rasa-buy-modal-panel"><div class="section-head rasa-buy-modal-head"><h2 id="rasaTenantModalTitle">🏠 فهرست تقاضاهای اجاره</h2><button type="button" class="rasa-buy-modal-close" id="closeTenantRequests" aria-label="بستن فهرست تقاضاهای اجاره">✕ بستن</button></div><div class="cards" id="tenantPublicCards"><div class="empty">در حال دریافت تقاضاها…</div></div></div></div><div class="category-section rasa-buy-modal" id="buy-requests" hidden role="dialog" aria-modal="true" aria-labelledby="rasaBuyModalTitle"><div class="rasa-buy-modal-panel"><div class="section-head rasa-buy-modal-head"><h2 id="rasaBuyModalTitle">🔎 فهرست تقاضاهای خرید</h2><button type="button" class="rasa-buy-modal-close" id="closeBuyRequests" aria-label="بستن فهرست تقاضاها">✕ بستن</button></div><div class="cards" id="buyCards"></div></div></div><div class="category-section" id="sales"><div class="section-head"><h2>🏡 آگهی‌های فروش</h2></div><div class="cards" id="saleCards"></div></div></section>
 <section class="panel admin" id="admin"><h2>پنل مدیریت و بررسی آگهی‌ها</h2><p class="muted">انتشار آگهی‌ها پس از بررسی و تأیید دستی مدیر انجام می‌شود. ورود فقط برای مدیر سایت است. برای فعال شدن مدیریت، ابتدا مدیر را طبق راهنمای فایل supabase-setup.sql معرفی کنید.</p>
-<form id="loginForm"><div class="filters"><div class="field"><label for="email">ایمیل مدیر</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" required></div></div><div class="actions"><button class="btn blue" id="loginBtn">ورود مدیر</button><button class="btn light" type="button" id="logoutBtn" hidden>خروج</button></div><div class="msg" id="adminMsg" role="status"></div></form><div id="adminArea" hidden><h3 id="pendingTitle">آگهی‌های در انتظار بررسی</h3><p class="muted" id="pendingHelp">آگهی‌های ثبت‌شده پس از بررسی مدیر منتشر می‌شوند.</p><div id="pendingList"></div><hr><h3>مدیریت و حذف آگهی‌ها</h3><p class="muted">آگهی موردنظر را با دقت انتخاب کنید. حذف آگهی برگشت‌پذیر نیست.</p><div id="managePropertiesList"></div><hr><h3>درخواست‌های اجاره مشتریان (خصوصی)</h3><p class="muted">این درخواست‌ها در آگهی‌های عمومی نمایش داده نمی‌شوند.</p><div id="rentalRequestsList"></div></div></section>
+<form id="loginForm"><div class="filters"><div class="field"><label for="email">ایمیل مدیر</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" required></div></div><div class="actions"><button class="btn blue" id="loginBtn">ورود مدیر</button><button class="btn light" type="button" id="logoutBtn" hidden>خروج</button></div><div class="msg" id="adminMsg" role="status"></div></form><div id="adminArea" hidden><h3 id="pendingTitle">آگهی‌های در انتظار بررسی</h3><p class="muted" id="pendingHelp">آگهی‌های ثبت‌شده پس از بررسی مدیر منتشر می‌شوند.</p><div id="pendingList"></div><hr><h3>مدیریت و حذف آگهی‌ها</h3><p class="muted">آگهی موردنظر را با دقت انتخاب کنید. حذف آگهی برگشت‌پذیر نیست.</p><div id="managePropertiesList"></div><hr><h3>درخواست‌های اجاره مشتریان (خصوصی)</h3><p class="muted">این درخواست‌ها در آگهی‌های عمومی نمایش داده نمی‌شوند.</p><div id="rentalRequestsList"></div><hr><h3>درخواست‌های ثبت کسب‌وکار</h3><p class="muted">کسب‌وکارها پس از تأیید مدیر در بازار مشاغل نمایش داده می‌شوند.</p><div id="businessPendingList"></div></div></section>
 </main>
 <section id="propertyDetailOverlay" class="property-detail-overlay" hidden aria-modal="true" role="dialog" aria-label="جزئیات فایل ملک">
  <div class="property-detail-page">
@@ -992,6 +1065,74 @@ document.getElementById('tenantRequestForm').addEventListener('submit',async e=>
 
 document.querySelectorAll('.listing-form:not(#tenantRequestForm)').forEach(form=>form.addEventListener('submit',async e=>{e.preventDefault();const msg=form.querySelector('.msg'),btn=form.querySelector('button[type="submit"]'),v=n=>(form.elements[n]?.value||'').trim(),n=n=>{const z=faNum(v(n)).replace(/[^0-9]/g,'');return z?Number(z):null};if(!db){msg.textContent='اتصال سایت هنوز فعال نیست.';return}const {data:{session:ownerSession}}=await db.auth.getSession();if(!ownerSession){msg.textContent='برای ثبت آگهی ابتدا وارد حساب کاربری خود شوید.';const memberFab=$('rasa-member-fab');if(memberFab)memberFab.click();return}const {error:ownerFeatureError}=await db.rpc('get_my_rental_repost_status');if(ownerFeatureError){msg.textContent='اتصال مالکیت آگهی هنوز آماده نیست. لطفاً ابتدا فایل owner-repost-setup.sql را در Supabase اجرا کنید.';return}const kind=form.dataset.kind,files=Array.from(form.elements.photos?.files||[]);if(files.length>20){msg.textContent='حداکثر ۲۰ عکس برای هر آگهی انتخاب کنید.';return}if(files.some(f=>!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>20*1024*1024)){msg.textContent='فرمت مجاز JPG، PNG و WebP است؛ حجم هر عکس اولیه نباید بیشتر از ۲۰ مگابایت باشد.';return}if(!/^\+?[0-9۰-۹٠-٩\s-]{8,20}$/.test(v('phone'))){msg.textContent='شماره تماس را درست وارد کنید.';return}btn.disabled=true;let uploadedPhotos=null;msg.textContent='در حال ثبت اطلاعات…';try{uploadedPhotos=files.length?await uploadPhotos(files,(done,total,status)=>{msg.textContent=status+'؛ لطفاً صفحه را نبندید.'}):{urls:[],paths:[]};const image_urls=uploadedPhotos.urls;let type=kind==='rent'?v('type'):kind==='buy'?'خرید':'فروش';let title=kind==='buy'?'تقاضای خرید '+v('propertyType')+' - '+v('city'):v('title');let description=v('description');if(kind==='buy')description='نام خریدار: '+v('buyerName')+'\nبودجه: '+(n('price')||'')+' تومان\n'+description;const payload={p_title:title,p_type:type,p_property_type:v('propertyType')||null,p_province:v('province'),p_city:v('city'),p_area:v('area')||null,p_area_size:n('areaSize'),p_rooms:v('rooms')||null,p_price:kind==='buy'||kind==='sale'?n('price'):null,p_deposit:kind==='rent'?n('deposit'):null,p_rent:kind==='rent'?n('rent'):null,p_phone:v('phone'),p_description:description||null,p_image_urls:JSON.stringify(image_urls)};const {data:propertyId,error}=await db.rpc('create_property_pending_v2',payload);if(error)throw error;if(!propertyId)throw new Error('شناسه آگهی از دیتابیس دریافت نشد');if(kind==='buy'){msg.textContent='تقاضای خرید با موفقیت ثبت شد و هم‌اکنون برای همه کاربران قابل مشاهده است.';form.reset();}else if(!PAYMENT_ENABLED){msg.textContent='آگهی شما با موفقیت و به‌صورت رایگان ثبت شد. پس از بررسی مدیر منتشر می‌شود.';form.reset();}else{msg.textContent='اطلاعات ثبت شد؛ در حال انتقال به صفحه پرداخت…';window.location.href='./payment.html?property='+encodeURIComponent(String(propertyId));}}catch(err){if(uploadedPhotos?.paths?.length)await db.storage.from(BUCKET).remove(uploadedPhotos.paths);msg.textContent='ثبت ناموفق بود: '+err.message+' | تنظیمات اتصال و Storage را بررسی کنید.'}finally{btn.disabled=false}}));
 
+
+/* بازار مشاغل رَسا؛ مستقل از منطق آگهی‌های ملکی */
+const BUSINESS_CATEGORIES=['رستوران و کافه','ساختمان و دکوراسیون','خودرو و حمل‌ونقل','پوشاک و مد','زیبایی و آرایشی','پزشکی و سلامت','موبایل و کامپیوتر','لوازم خانگی','آموزش و آموزشگاه','تبلیغات و بازاریابی','حقوقی و امور مالی','خدمات فنی و تعمیرات','گردشگری و اقامت','گل و گیاه و کشاورزی','ورزش و تفریح','صنایع دستی و هنر','سایر مشاغل'];
+let businessDirectoryRows=[],businessCategoryFilter='';
+function renderBusinessCategoryOptions(query=''){
+ const root=$('businessCategoryOptions');if(!root)return;
+ const q=normalizeSearch(query);
+ const rows=BUSINESS_CATEGORIES.filter(x=>!q||normalizeSearch(x).includes(q));
+ root.innerHTML=rows.map(x=>'<button type="button" class="business-category-option" data-business-category="'+esc(x)+'" aria-pressed="'+(businessCategoryFilter===x)+'">'+esc(x)+(businessCategoryFilter===x?'　✓':'')+'</button>').join('')||'<p class="muted">دسته‌بندی پیدا نشد.</p>';
+}
+function renderBusinessDirectory(){
+ const root=$('businessDirectoryCards');if(!root)return;
+ const q=normalizeSearch($('businessSearch')?.value||'');
+ const rows=businessDirectoryRows.filter(b=>(!businessCategoryFilter||b.category===businessCategoryFilter)&&(!q||normalizeSearch([b.business_name,b.category,b.area,b.address,b.description].join(' ')).includes(q)));
+ $('businessMarketStatus').textContent=rows.length?rows.length.toLocaleString('fa-IR')+' کسب‌وکار تأییدشده':'در این جست‌وجو کسب‌وکاری پیدا نشد.';
+ root.innerHTML=rows.length?rows.map(b=>'<article class="business-card"><h3>'+esc(b.business_name)+'</h3><span class="business-category-chip">'+esc(b.category)+'</span>'+(b.description?'<p>'+esc(b.description)+'</p>':'')+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+(b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+'<a class="business-call" href="tel:'+esc(b.phone)+'">تماس با کسب‌وکار</a></article>').join(''):'<div class="empty">هنوز کسب‌وکار تأییدشده‌ای در این دسته ثبت نشده است. شما می‌توانید اولین معرفی را ثبت کنید.</div>';
+}
+async function loadBusinessDirectory(){
+ const root=$('businessDirectoryCards');if(!root)return;
+ if(!db){root.innerHTML='<div class="empty">اتصال پایگاه داده در دسترس نیست.</div>';$('businessMarketStatus').textContent='اتصال برقرار نیست';return}
+ $('businessMarketStatus').textContent='در حال دریافت کسب‌وکارها…';
+ const {data,error}=await db.from('business_directory').select('id,business_name,category,phone,area,address,work_experience,description,created_at').eq('approval_status','approved').eq('is_active',true).order('created_at',{ascending:false}).limit(100);
+ if(error){root.innerHTML='<div class="empty">دریافت فهرست مشاغل ناموفق بود. تنظیمات جدول بازار مشاغل را بررسی کنید.</div>';$('businessMarketStatus').textContent='خطا در دریافت اطلاعات';return}
+ businessDirectoryRows=data||[];renderBusinessDirectory();
+}
+function setBusinessRegisterOpen(open){
+ const panel=$('businessRegisterPanel'),button=$('businessRegisterToggle');if(!panel||!button)return;
+ panel.hidden=!open;button.setAttribute('aria-expanded',String(open));button.textContent=open?'✕ بستن فرم':'＋ ثبت کسب‌وکار';
+ if(open)panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('businessRegisterToggle').addEventListener('click',()=>setBusinessRegisterOpen($('businessRegisterPanel').hidden));
+$('businessRegisterClose').addEventListener('click',()=>setBusinessRegisterOpen(false));
+$('businessSearch').addEventListener('input',renderBusinessDirectory);
+$('businessCategoryToggle').addEventListener('click',()=>{const list=$('businessCategoryList');list.hidden=!list.hidden;$('businessCategoryToggle').setAttribute('aria-expanded',String(!list.hidden));if(!list.hidden){renderBusinessCategoryOptions($('businessCategorySearch').value);$('businessCategorySearch').focus()}});
+$('businessCategorySearch').addEventListener('input',e=>renderBusinessCategoryOptions(e.target.value));
+$('businessCategoryOptions').addEventListener('click',e=>{const b=e.target.closest('[data-business-category]');if(!b)return;businessCategoryFilter=b.dataset.businessCategory;$('businessCategoryToggle').innerHTML=esc(businessCategoryFilter)+' <span>⌄</span>'; $('businessCategoryList').hidden=true;$('businessCategoryToggle').setAttribute('aria-expanded','false');renderBusinessCategoryOptions($('businessCategorySearch').value);renderBusinessDirectory()});
+document.addEventListener('click',e=>{if(!e.target.closest('#business-market .business-category-picker')){$('businessCategoryList').hidden=true;$('businessCategoryToggle').setAttribute('aria-expanded','false')}});
+$('businessFormCategory').innerHTML='<option value="">انتخاب دسته‌بندی</option>'+BUSINESS_CATEGORIES.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
+$('businessRegisterForm').addEventListener('submit',async e=>{
+ e.preventDefault();const form=e.currentTarget,msg=$('businessFormMessage'),btn=$('businessSubmitBtn');
+ if(!db){msg.textContent='اتصال سایت در دسترس نیست.';return}
+ const {data:{session}}=await db.auth.getSession();
+ if(!session){msg.textContent='برای ثبت کسب‌وکار ابتدا وارد حساب کاربری خود شوید.';const fab=$('rasa-member-fab');if(fab)fab.click();return}
+ const phone=faNum(form.elements.phone.value).replace(/[^0-9]/g,'');
+ if(!/^09[0-9]{9}$/.test(phone)){msg.textContent='شماره تماس باید ۱۱ رقم و با ۰۹ شروع شود.';return}
+ const payload={owner_id:session.user.id,business_name:form.elements.business_name.value.trim(),category:form.elements.category.value,contact_name:form.elements.contact_name.value.trim(),phone,area:form.elements.area.value.trim()||null,address:form.elements.address.value.trim()||null,work_experience:form.elements.work_experience.value.trim()||null,description:form.elements.description.value.trim()||null};
+ btn.disabled=true;msg.textContent='در حال ارسال درخواست…';
+ const {error}=await db.from('business_directory').insert(payload);
+ if(error){msg.textContent='ثبت درخواست انجام نشد: '+error.message;btn.disabled=false;return}
+ form.reset();msg.textContent='درخواست شما ثبت شد و پس از بررسی مدیر در بازار مشاغل نمایش داده می‌شود.';btn.disabled=false;setBusinessRegisterOpen(false);
+});
+async function loadBusinessPending(){
+ const root=$('businessPendingList');if(!root||!adminUser)return;
+ const {data,error}=await db.from('business_directory').select('id,business_name,category,contact_name,phone,area,address,work_experience,description,approval_status,created_at').order('created_at',{ascending:false}).limit(200);
+ if(error){root.textContent='خطا در دریافت درخواست‌های کسب‌وکار: '+error.message;return}
+ root.innerHTML=(data||[]).length?(data||[]).map(b=>'<div class="adminrow"><div style="min-width:220px;flex:1"><h3>'+esc(b.business_name)+' · '+esc(b.category)+'</h3><div class="meta">مسئول: '+esc(b.contact_name)+' · <a href="tel:'+esc(b.phone)+'">'+esc(b.phone)+'</a> · '+esc(b.area||'محدوده ثبت نشده')+'</div><div class="meta">سابقه کار: '+esc(b.work_experience||'ثبت نشده')+' · وضعیت: '+esc(b.approval_status)+' · '+esc(new Date(b.created_at).toLocaleString('fa-IR'))+'</div><p class="desc">'+esc(b.description||'بدون توضیحات')+'</p></div><div class="adminactions"><button class="btn small" data-business-review="approved" data-id="'+b.id+'">تأیید و انتشار</button><button class="btn red small" data-business-review="rejected" data-id="'+b.id+'">رد درخواست</button></div></div>').join(''):'<p class="muted">درخواست ثبت کسب‌وکاری وجود ندارد.</p>';
+}
+$('businessPendingList').addEventListener('click',async e=>{
+ const b=e.target.closest('button[data-business-review]');if(!b||!adminUser)return;
+ if(!confirm(b.dataset.businessReview==='approved'?'این کسب‌وکار تأیید و در سایت منتشر شود؟':'این درخواست رد شود؟'))return;
+ b.disabled=true;const {error}=await db.from('business_directory').update({approval_status:b.dataset.businessReview}).eq('id',b.dataset.id);
+ if(error){$('adminMsg').textContent='تغییر وضعیت کسب‌وکار انجام نشد: '+error.message;b.disabled=false;return}
+ $('adminMsg').textContent=b.dataset.businessReview==='approved'?'کسب‌وکار تأیید و منتشر شد.':'درخواست کسب‌وکار رد شد.';
+ await loadBusinessPending();await loadBusinessDirectory();
+});
+renderBusinessCategoryOptions();
+loadBusinessDirectory();
+
 function renderCompare(){
  const panel=$('comparePanel'),root=$('compareContent');
  const chosen=allAds.filter(a=>compareIds.has(String(a.id)));
@@ -1035,7 +1176,7 @@ $('managePropertiesList').addEventListener('click',async e=>{
  $('adminMsg').textContent='آگهی شماره '+id+' حذف شد.';
  await loadManageProperties();await loadPending();await loadAds();
 });
-async function checkAdmin(){if(!db)return;const {data:{session}}=await db.auth.getSession();adminUser=session?.user||null;if(!adminUser){$('adminArea').hidden=true;$('logoutBtn').hidden=true;return}const {data,error}=await db.from('admin_users').select('user_id').eq('user_id',adminUser.id).maybeSingle();if(error||!data){$('adminMsg').textContent='این حساب دسترسی مدیریت ندارد؛ ورود کاربر عادی برقرار می‌ماند.';adminUser=null;$('adminArea').hidden=true;$('logoutBtn').hidden=true;return}$('adminMsg').textContent='ورود مدیر با موفقیت انجام شد.';$('logoutBtn').hidden=false;$('adminArea').hidden=false;await loadPending();await loadManageProperties();await loadRentalRequests()}
+async function checkAdmin(){if(!db)return;const {data:{session}}=await db.auth.getSession();adminUser=session?.user||null;if(!adminUser){$('adminArea').hidden=true;$('logoutBtn').hidden=true;return}const {data,error}=await db.from('admin_users').select('user_id').eq('user_id',adminUser.id).maybeSingle();if(error||!data){$('adminMsg').textContent='این حساب دسترسی مدیریت ندارد؛ ورود کاربر عادی برقرار می‌ماند.';adminUser=null;$('adminArea').hidden=true;$('logoutBtn').hidden=true;return}$('adminMsg').textContent='ورود مدیر با موفقیت انجام شد.';$('logoutBtn').hidden=false;$('adminArea').hidden=false;await loadPending();await loadManageProperties();await loadRentalRequests();await loadBusinessPending()}
 
 async function loadRentalRequests(){
  const root=$('rentalRequestsList');if(!root)return;
