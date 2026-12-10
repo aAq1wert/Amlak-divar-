@@ -1316,7 +1316,9 @@ function renderBusinessDirectory(){
   const featured=rows.filter(b=>b.is_featured===true),regular=rows.filter(b=>b.is_featured!==true);
   $('businessMarketStatus').textContent=(regular.length+demos.length).toLocaleString('fa-IR')+' آگهی در بخش کاربران؛ شامل '+demos.length.toLocaleString('fa-IR')+' نمونه نمایشی';
   const featuredSection=featuredRoot.closest('.business-featured-section');
-  if(featuredSection)featuredSection.hidden=featured.length===0;
+  const featuredHeading=featuredSection?.querySelector('.business-list-heading');
+  if(featuredHeading)featuredHeading.hidden=featured.length===0;
+  featuredRoot.hidden=featured.length===0;
   featuredRoot.innerHTML=featured.length?businessDirectoryCardMarkup(featured[0],true):'';
   root.innerHTML=(regular.length||demos.length)?regular.map(b=>businessDirectoryCardMarkup(b,false)).join('')+demos.map(b=>businessDemoCardMarkup(b)).join(''):'<div class="empty">'+(rows.length?'همه آگهی‌های این فهرست در بخش منتخب نمایش داده می‌شوند.':'در این دسته آگهی‌ای پیدا نشد. شما می‌توانید اولین کسب‌وکار را ثبت کنید.')+'</div>';
 }
@@ -2557,4 +2559,11 @@ html body .nav > button:hover{
 }
 </style>
 
+
+<style id="rasa-business-featured-empty-state-v2">
+/* عنوان بازار همیشه داخل قاب منتخب بماند؛ فقط قسمت آگهی در نبود منتخب مخفی شود */
+#business-market .business-featured-section[hidden]{display:block!important}
+#business-market .business-featured-track[hidden]{display:none!important}
+#business-market .business-featured-section .business-list-heading[hidden]{display:none!important}
+</style>
 </body></html>
