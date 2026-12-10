@@ -1315,7 +1315,19 @@ function renderBusinessDirectory(){
   const featuredHeading=featuredSection?.querySelector('.business-list-heading');
   if(featuredHeading)featuredHeading.hidden=featured.length===0;
   featuredRoot.hidden=featured.length===0;
-  featuredRoot.innerHTML=featured.length?businessDirectoryCardMarkup(featured[0],true):'';
+  if(window.rasaBusinessFeaturedTimer){clearInterval(window.rasaBusinessFeaturedTimer);window.rasaBusinessFeaturedTimer=null;}
+  const featuredCycle=featured.slice(0,5);
+  let featuredIndex=0;
+  featuredRoot.innerHTML=featuredCycle.length?businessDirectoryCardMarkup(featuredCycle[0],true):'';
+  if(featuredCycle.length>1){
+    window.rasaBusinessFeaturedTimer=setInterval(()=>{
+      featuredIndex=(featuredIndex+1)%featuredCycle.length;
+      featuredRoot.classList.remove('rasa-featured-switch');
+      void featuredRoot.offsetWidth;
+      featuredRoot.innerHTML=businessDirectoryCardMarkup(featuredCycle[featuredIndex],true);
+      featuredRoot.classList.add('rasa-featured-switch');
+    },15000);
+  }
   root.innerHTML=(regular.length||demos.length)?regular.map(b=>businessDirectoryCardMarkup(b,false)).join('')+demos.map(b=>businessDemoCardMarkup(b)).join(''):'<div class="empty">'+(rows.length?'همه آگهی‌های این فهرست در بخش منتخب نمایش داده می‌شوند.':'در این دسته آگهی‌ای پیدا نشد. شما می‌توانید اولین کسب‌وکار را ثبت کنید.')+'</div>';
 }
  async function loadBusinessDirectory(){
@@ -2987,7 +2999,8 @@ html body .nav > button:hover{
       var rows=result.data||[];
       if(!rows.length){root.replaceChildren(el('div','empty','هنوز کسب‌وکاری به‌عنوان آگهی منتخب انتخاب نشده است.'));return;}
       root.replaceChildren();
-      rows.forEach(function(b){
+      var recoveryCards=[];
+      rows.slice(0,5).forEach(function(b){
         var card=el('article','business-card business-card-featured');
         var media=el('div','business-card-media');
         var gallery=el('div','business-card-gallery');
@@ -3002,8 +3015,22 @@ html body .nav > button:hover{
         var meta=[b.area,b.work_experience?'سابقه '+b.work_experience:''].filter(Boolean).join(' · ');
         if(meta)content.appendChild(el('div','business-meta','📍 '+meta));
         if(b.phone){var a=el('a','business-call','تماس');a.href='tel:'+b.phone;content.appendChild(a);}
-        card.appendChild(media);card.appendChild(content);root.appendChild(card);
+        card.appendChild(media);card.appendChild(content);recoveryCards.push(card);
       });
+      if(recoveryCards.length){
+        var recoveryIndex=0;
+        root.appendChild(recoveryCards[0]);
+        if(recoveryCards.length>1){
+          if(window.rasaBusinessFeaturedTimer)clearInterval(window.rasaBusinessFeaturedTimer);
+          window.rasaBusinessFeaturedTimer=setInterval(function(){
+            recoveryIndex=(recoveryIndex+1)%recoveryCards.length;
+            root.classList.remove('rasa-featured-switch');
+            void root.offsetWidth;
+            root.replaceChildren(recoveryCards[recoveryIndex]);
+            root.classList.add('rasa-featured-switch');
+          },15000);
+        }
+      }
     }catch(error){
       console.warn('بازیابی مستقل آگهی منتخب:',error);
       root.replaceChildren(el('div','empty','دریافت آگهی منتخب ممکن نشد؛ لطفاً کمی بعد دوباره تلاش کنید.'));
@@ -3688,4 +3715,20 @@ html body .nav > button:hover{
 }
 </style>
 
+
+<style id="rasa-featured-15-second-rotation-v1">
+#business-market .business-featured-track.rasa-featured-switch .business-card-featured{
+  animation:rasaFeaturedCardSwitch .85s cubic-bezier(.2,.8,.2,1) both;
+  transform-origin:center;
+  backface-visibility:hidden;
+}
+@keyframes rasaFeaturedCardSwitch{
+  0%{opacity:0;transform:perspective(900px) rotateY(-16deg) translateY(12px) scale(.97);filter:brightness(.78)}
+  60%{opacity:1;transform:perspective(900px) rotateY(3deg) translateY(-2px) scale(1.01);filter:brightness(1.12)}
+  100%{opacity:1;transform:perspective(900px) rotateY(0) translateY(0) scale(1);filter:brightness(1)}
+}
+@media(prefers-reduced-motion:reduce){
+ #business-market .business-featured-track.rasa-featured-switch .business-card-featured{animation:none}
+}
+</style>
 </body></html>
