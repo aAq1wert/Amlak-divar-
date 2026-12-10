@@ -1314,7 +1314,9 @@ function renderBusinessDirectory(){
   const demos=BUSINESS_DEMO_ADS.filter(b=>matches(b)&&matchesQuery(b));
   const featured=rows.filter(b=>b.is_featured===true),regular=rows.filter(b=>b.is_featured!==true);
   $('businessMarketStatus').textContent=(regular.length+demos.length).toLocaleString('fa-IR')+' آگهی در بخش کاربران؛ شامل '+demos.length.toLocaleString('fa-IR')+' نمونه نمایشی';
-  featuredRoot.innerHTML=featured.length?featured.map(b=>businessDirectoryCardMarkup(b,true)).join(''):'<div class="business-featured-empty">هنوز آگهی منتخبی نمایش داده نشده است. انتخاب آگهی‌های این بخش با مدیریت است.</div>';
+  const featuredSection=featuredRoot.closest('.business-featured-section');
+  if(featuredSection)featuredSection.hidden=featured.length===0;
+  featuredRoot.innerHTML=featured.length?businessDirectoryCardMarkup(featured[0],true):'';
   root.innerHTML=(regular.length||demos.length)?regular.map(b=>businessDirectoryCardMarkup(b,false)).join('')+demos.map(b=>businessDemoCardMarkup(b)).join(''):'<div class="empty">'+(rows.length?'همه آگهی‌های این فهرست در بخش منتخب نمایش داده می‌شوند.':'در این دسته آگهی‌ای پیدا نشد. شما می‌توانید اولین کسب‌وکار را ثبت کنید.')+'</div>';
 }
  async function loadBusinessDirectory(){
@@ -2496,4 +2498,39 @@ html body .nav > button:hover{
 }
 </style>
 
+
+<style id="rasa-business-market-single-column-v3">
+/* فهرست یک‌ستونه و کارت منتخب تک‌آگهی */
+#business-market .business-featured-section[hidden]{display:none!important}
+#business-market .business-directory-layout{display:flex!important;flex-direction:column!important;gap:14px!important}
+#business-market .business-featured-section{width:100%;max-height:none!important;min-height:0!important;height:auto!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+#business-market .business-featured-track{display:block!important;min-height:0!important;padding:0!important;overflow:visible!important}
+#business-market .business-featured-track .business-card-featured{display:grid!important;width:100%!important;max-width:none!important;min-height:0!important;max-height:none!important;grid-template-columns: minmax(112px, 30%) minmax(0,1fr)!important;gap:14px!important;align-items:center!important;padding:12px!important;border:1px solid #c39a4a!important;border-radius:15px!important;background:linear-gradient(120deg,#302516,#111214 72%)!important;box-shadow:0 5px 16px #0006!important}
+#business-market .business-card-featured .business-card-media{width:100%!important;height:145px!important}
+#business-market .business-card-featured h3{font-size:16px!important;white-space:normal!important}
+#business-market .business-card-featured p{font-size:12px!important;-webkit-line-clamp:3!important}
+#business-market .business-card-featured .business-meta{font-size:11px!important;white-space:normal!important}
+#business-market .business-community-section{min-height:0!important}
+#business-market .business-cards{display:flex!important;flex-direction:column!important;gap:11px!important;margin-top:10px!important}
+#business-market .business-cards .business-card-compact{display:grid!important;width:100%!important;grid-template-columns:112px minmax(0,1fr)!important;gap:12px!important;align-items:center!important;padding:11px!important;border-radius:14px!important}
+#business-market .business-card-compact .business-card-media{width:112px!important;height:112px!important}
+#business-market .business-card-compact .business-card-gallery img{height:112px!important}
+#business-market .business-card-compact h3{font-size:14px!important;white-space:normal!important}
+#business-market .business-card-compact p{font-size:11px!important;-webkit-line-clamp:3!important}
+#business-market .business-card-compact .business-category-chip{font-size:10px!important;padding:2px 7px!important}
+#business-market .business-card-compact .business-meta{font-size:10px!important;white-space:normal!important}
+#business-market .business-card-compact .business-call{grid-column:2!important;justify-self:start!important;min-width:100px!important;margin-top:5px!important;padding:6px 15px!important;font-size:11px!important}
+#business-market .business-demo-card .business-card-media img{width:100%!important;height:100%!important;object-fit:cover!important}
+#business-market .business-demo-card .business-card-content{min-width:0!important}
+@media(max-width:560px){
+ #business-market .business-featured-track .business-card-featured{grid-template-columns:100px minmax(0,1fr)!important;gap:10px!important;padding:9px!important}
+ #business-market .business-card-featured .business-card-media{height:118px!important}
+ #business-market .business-cards .business-card-compact{grid-template-columns:92px minmax(0,1fr)!important;gap:10px!important;padding:9px!important}
+ #business-market .business-card-compact .business-card-media{width:92px!important;height:96px!important}
+ #business-market .business-card-compact .business-card-gallery img{height:96px!important}
+ #business-market .business-card-compact h3{font-size:12px!important}
+ #business-market .business-card-compact p{font-size:10px!important}
+ #business-market .business-card-compact .business-call{grid-column:2!important;min-width:88px!important;padding:5px 10px!important;font-size:10px!important}
+}
+</style>
 </body></html>
