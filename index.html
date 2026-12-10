@@ -1214,7 +1214,7 @@ document.querySelectorAll('.listing-form:not(#tenantRequestForm)').forEach(form=
 
 /* بازار مشاغل رَسا؛ مستقل از منطق آگهی‌های ملکی */
 const BUSINESS_CATEGORIES=['مشاور املاک','بنگاه بازار خودرو','بنگاه بازار موتورسیکلت','رستوران و کافه','ساختمان و دکوراسیون','خودرو و حمل‌ونقل','پوشاک و مد','زیبایی و آرایشی','پزشکی و سلامت','موبایل و کامپیوتر','لوازم خانگی','آموزش و آموزشگاه','تبلیغات و بازاریابی','حقوقی و امور مالی','خدمات فنی و تعمیرات','گردشگری و اقامت','گل و گیاه و کشاورزی','ورزش و تفریح','صنایع دستی و هنر','سایر مشاغل'];
-let businessDirectoryRows=[],businessCategoryFilter='',businessSelectedPhotos=[];
+let businessDirectoryRows=[],businessCategoryFilter='',businessSelectedPhotos=[],businessDirectoryRepostStatus=new Map();
  const BUSINESS_PHOTO_LIMIT=10,BUSINESS_PHOTO_MAX_BYTES=15*1024*1024;
  const BUSINESS_IMAGE_EXTENSIONS=new Set(['jpg','jpeg','png','webp','gif','avif','heic','heif','bmp','tif','tiff']);
  function businessPhotoType(file){
@@ -1273,14 +1273,39 @@ function renderBusinessCategoryOptions(query=''){
  const rows=BUSINESS_CATEGORIES.filter(x=>!q||normalizeSearch(x).includes(q));
  root.innerHTML=rows.map(x=>'<button type="button" class="business-category-option" data-business-category="'+esc(x)+'" aria-pressed="'+(businessCategoryFilter===x)+'">'+esc(x)+(businessCategoryFilter===x?'　✓':'')+'</button>').join('')||'<p class="muted">دسته‌بندی پیدا نشد.</p>';
 }
+function formatBusinessRepostRemaining(dateValue){
+ const minutes=Math.max(1,Math.ceil((new Date(dateValue).getTime()-Date.now())/60000));
+ const hours=Math.floor(minutes/60),remaining=minutes%60;
+ return hours?hours.toLocaleString('fa-IR')+' ساعت'+(remaining?' و '+remaining.toLocaleString('fa-IR')+' دقیقه':''):minutes.toLocaleString('fa-IR')+' دقیقه';
+}
+function businessDirectoryRepostButton(b){
+ const status=businessDirectoryRepostStatus.get(String(b.id));
+ if(!status)return '';
+ const nextAt=status.can_repost_at?new Date(status.can_repost_at):new Date();
+ const canRepost=nextAt.getTime()<=Date.now();
+ const label=canRepost?'↻ بازنشر آگهی':'بازنشر مجدد تا '+formatBusinessRepostRemaining(nextAt)+' دیگر';
+ return '<button type="button" class="business-repost-btn" data-business-repost-id="'+esc(b.id)+'" '+(canRepost?'':'disabled')+'>'+label+'</button>';
+}
+async function refreshMyBusinessRepostStatus(){
+ businessDirectoryRepostStatus=new Map();
+ if(!db)return;
+ try{
+  const {data:{session}}=await db.auth.getSession();
+  if(!session)return;
+  const {data,error}=await db.rpc('get_my_business_repost_status');
+  if(error)throw error;
+  (data||[]).forEach(row=>businessDirectoryRepostStatus.set(String(row.business_id),row));
+ }catch(error){console.warn('وضعیت بازنشر کسب‌وکارها دریافت نشد:',error.message);}
+}
 function businessDirectoryCardMarkup(b,featured){
   const imageList=Array.isArray(b.image_urls)?b.image_urls.filter(url=>typeof url==='string'&&/^https?:\/\//i.test(url)).slice(0,20):[];
   const photos=imageList.length?(featured
     ?'<div class="business-card-gallery business-card-gallery-featured" style="--photo-count:'+imageList.length+';--photo-cycle-duration:'+(imageList.length*3)+'s">'+imageList.map((url,i)=>'<img class="'+(i===0?'rasa-photo-active':'')+'" src="'+esc(url)+'" alt="'+esc(b.business_name)+' - تصویر '+(i+1)+'" loading="eager" decoding="async" style="--photo-index:'+i+'">').join('')+'</div>'
     :'<div class="business-card-gallery">'+imageList.map((url,i)=>'<img src="'+esc(url)+'" alt="'+esc(b.business_name)+' - تصویر '+(i+1)+'" loading="lazy">').join('')+'</div>'
   ):'<div class="business-card-no-photo">🏪</div>';
-  return '<article class="business-card '+(featured?'business-card-featured':'business-card-compact')+'"><div class="business-card-media">'+photos+'</div><div class="business-card-content"><h3>'+esc(b.business_name)+'</h3><span class="business-category-chip">'+esc(b.category)+'</span>'+(b.description?'<p>'+esc(b.description)+'</p>':'')+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+(featured&&b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+'<a class="business-call" href="tel:'+esc(b.phone)+'">تماس</a></div></article>';
- }
+  const repostButton=featured?'':businessDirectoryRepostButton(b);
+  return '<article class="business-card '+(featured?'business-card-featured':'business-card-compact')+'"><div class="business-card-media">'+photos+'</div><div class="business-card-content"><h3>'+esc(b.business_name)+'</h3><span class="business-category-chip">'+esc(b.category)+'</span>'+(b.description?'<p>'+esc(b.description)+'</p>':'')+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+(featured&&b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+'<a class="business-call" href="tel:'+esc(b.phone)+'">تماس</a>'+repostButton+'</div></article>';
+}
  const BUSINESS_DEMO_ADS = [
   {name:'رستوران سنتی بهشت',category:'رستوران و کافه',area:'یزد',description:'فضایی دلنشین برای تجربه غذاهای سنتی و ایرانی.',image:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=640&q=80'},
   {name:'کافه دنج یزد',category:'رستوران و کافه',area:'صفائیه، یزد',description:'قهوه، نوشیدنی‌های گرم و فضای آرام برای دورهمی.',image:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=640&q=80'},
@@ -1342,11 +1367,12 @@ function renderBusinessDirectory(){
  if(!db){$('businessMarketStatus').textContent='نمایش نمونه‌ها؛ اتصال پایگاه داده برقرار نیست';return}
  $('businessMarketStatus').textContent='در حال به‌روزرسانی آگهی‌های واقعی…';
  try{
-  const request=db.from('business_directory').select('id,business_name,category,phone,area,address,work_experience,description,image_urls,is_featured,created_at').eq('approval_status','approved').eq('is_active',true).order('created_at',{ascending:false}).limit(100);
+  const request=db.from('business_directory').select('id,owner_id,business_name,category,phone,area,address,work_experience,description,image_urls,is_featured,created_at,reposted_at,repost_count,display_order_at').eq('approval_status','approved').eq('is_active',true).order('display_order_at',{ascending:false}).order('created_at',{ascending:false}).limit(100);
   const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error('timeout')),12000));
   const {data,error}=await Promise.race([request,timeout]);
   if(error)throw error;
   businessDirectoryRows=data||[];
+  await refreshMyBusinessRepostStatus();
   renderBusinessDirectory();
  }catch(error){
   console.warn('بارگذاری بازار مشاغل:',error);
@@ -3845,6 +3871,52 @@ html body .nav > button:hover{
     photos.forEach(function(img,i){img.classList.toggle('rasa-photo-active',i===0)});
   });
   window.rasaFeaturedPhotoReliableTimer=setInterval(rotateFeaturedPhotos,3000);
+})();
+</script>
+
+
+<style id="rasa-business-repost-24h-v1">
+#business-market .business-card-compact .business-repost-btn{
+ display:flex;align-items:center;justify-content:center;width:100%;min-height:36px;
+ margin-top:7px;padding:7px 10px;border:1px solid #e0bd69;border-radius:9px;
+ background:linear-gradient(135deg,#f3d889 0%,#c09236 52%,#8c6421 100%);
+ color:#17120a;font-size:11px;font-weight:900;line-height:1.5;
+ box-shadow:0 3px 10px #0006;cursor:pointer;transition:filter .2s,transform .2s;
+}
+#business-market .business-card-compact .business-repost-btn:not(:disabled):active{transform:scale(.98);filter:brightness(1.08)}
+#business-market .business-card-compact .business-repost-btn:disabled{
+ border-color:#665632;background:linear-gradient(135deg,#28251f,#171615);
+ color:#d5bd83;box-shadow:none;cursor:not-allowed;opacity:1;
+}
+</style>
+<script id="rasa-business-repost-24h-handler-v1">
+(function(){
+ if(!window.rasaBusinessRepostAuthListener && window.rasaSupabaseClient){
+  window.rasaBusinessRepostAuthListener=true;
+  window.rasaSupabaseClient.auth.onAuthStateChange(function(){
+   window.setTimeout(async function(){
+    try{await refreshMyBusinessRepostStatus();renderBusinessDirectory();}catch(error){console.warn('به‌روزرسانی وضعیت بازنشر:',error);}
+   },0);
+  });
+ }
+ document.addEventListener('click',async function(event){
+  const button=event.target.closest('[data-business-repost-id]');
+  if(!button||button.disabled)return;
+  event.preventDefault();event.stopPropagation();
+  if(!window.rasaSupabaseClient){alert('اتصال سایت در دسترس نیست.');return;}
+  const id=button.dataset.businessRepostId;
+  const status=businessDirectoryRepostStatus.get(String(id));
+  if(!status){alert('برای بازنشر باید با همان حسابی وارد شوید که این آگهی را ثبت کرده است.');return;}
+  const nextAt=status.can_repost_at?new Date(status.can_repost_at):new Date();
+  if(nextAt.getTime()>Date.now()){alert('برای بازنشر دوباره باید ۲۴ ساعت کامل از بازنشر قبلی بگذرد.');await refreshMyBusinessRepostStatus();renderBusinessDirectory();return;}
+  if(!confirm('آگهی شما به ابتدای فهرست آگهی‌های کاربران منتقل شود؟ بازنشر بعدی پس از ۲۴ ساعت امکان‌پذیر است.'))return;
+  button.disabled=true;button.textContent='در حال بازنشر…';
+  const {error}=await window.rasaSupabaseClient.rpc('repost_business_listing',{p_business_id:id});
+  if(error){alert('بازنشر انجام نشد: '+error.message);await refreshMyBusinessRepostStatus();renderBusinessDirectory();return;}
+  await refreshMyBusinessRepostStatus();
+  await loadBusinessDirectory();
+  alert('آگهی با موفقیت و به‌صورت رایگان به ابتدای فهرست منتقل شد. بازنشر بعدی پس از ۲۴ ساعت امکان‌پذیر است.');
+ });
 })();
 </script>
 
