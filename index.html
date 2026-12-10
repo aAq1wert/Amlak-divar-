@@ -1276,7 +1276,7 @@ function renderBusinessCategoryOptions(query=''){
 function businessDirectoryCardMarkup(b,featured){
   const imageList=Array.isArray(b.image_urls)?b.image_urls.filter(url=>typeof url==='string'&&/^https?:\\/\\//i.test(url)).slice(0,20):[];
   const photos=imageList.length?(featured
-    ?'<div class="business-card-gallery business-card-gallery-featured" style="--photo-count:'+imageList.length+'">'+imageList.map((url,i)=>'<img src="'+esc(url)+'" alt="'+esc(b.business_name)+' - تصویر '+(i+1)+'" loading="lazy" style="--photo-index:'+i+'">').join('')+'</div>'
+    ?'<div class="business-card-gallery business-card-gallery-featured" style="--photo-count:'+imageList.length+';--photo-cycle-duration:'+(imageList.length*3)+'s">'+imageList.map((url,i)=>'<img src="'+esc(url)+'" alt="'+esc(b.business_name)+' - تصویر '+(i+1)+'" loading="lazy" style="--photo-index:'+i+'">').join('')+'</div>'
     :'<div class="business-card-gallery">'+imageList.map((url,i)=>'<img src="'+esc(url)+'" alt="'+esc(b.business_name)+' - تصویر '+(i+1)+'" loading="lazy">').join('')+'</div>'
   ):'<div class="business-card-no-photo">🏪</div>';
   return '<article class="business-card '+(featured?'business-card-featured':'business-card-compact')+'"><div class="business-card-media">'+photos+'</div><div class="business-card-content"><h3>'+esc(b.business_name)+'</h3><span class="business-category-chip">'+esc(b.category)+'</span>'+(b.description?'<p>'+esc(b.description)+'</p>':'')+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+(featured&&b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+'<a class="business-call" href="tel:'+esc(b.phone)+'">تماس</a></div></article>';
