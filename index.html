@@ -818,6 +818,49 @@ body.business-register-page-open{overflow:hidden!important}
 @media(max-width:600px){#business-register-page:not([hidden]){padding:10px 11px 24px}#business-register-page .business-register-topbar{padding:8px 0 11px;margin-bottom:12px}#business-register-page .business-register-topbar strong{font-size:15px}#business-register-page .business-register-panel{padding:13px}#business-register-page .business-photo-thumb{width:calc(33.333% - 7px)}#business-register-page .business-photo-thumb img{width:100%;height:84px}}
 </style>
 <style id="business-register-home-button-visibility">#businessRegisterHomeButton{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:46px!important;box-shadow:0 5px 16px #0008!important}</style>
+<style id="rasa-featured-orbit-glow-v1">
+/* افکت نور چرخان فقط دور کارت‌های آگهی منتخب در بازار مشاغل */
+@property --rasa-featured-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+#business-market .business-featured-track .business-card-featured{
+  position:relative!important;
+  isolation:isolate!important;
+}
+#business-market .business-featured-track .business-card-featured::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:20;
+  pointer-events:none;
+  padding:2px;
+  border-radius:inherit;
+  background:conic-gradient(
+    from var(--rasa-featured-angle),
+    transparent 0deg 285deg,
+    #9c6d20 310deg,
+    #ffe7a0 326deg,
+    #fffdf0 333deg,
+    #e8b94f 342deg,
+    transparent 360deg
+  );
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  filter:drop-shadow(0 0 3px #f2c65caa);
+  animation:rasaFeaturedOrbit 4.8s linear infinite;
+}
+@keyframes rasaFeaturedOrbit{
+  to{--rasa-featured-angle:360deg}
+}
+@media(prefers-reduced-motion:reduce){
+  #business-market .business-featured-track .business-card-featured::after{
+    animation:none!important;
+  }
+}
+</style>
 </head>
 <body>
 <div id="rasaSafetyNotice" class="rasa-safety-overlay" role="dialog" aria-modal="true" aria-labelledby="rasaSafetyTitle" aria-describedby="rasaSafetyText">
