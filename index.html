@@ -900,6 +900,31 @@ body.business-register-page-open{overflow:hidden!important}
 }
 </style>
 
+<style id="rasa-featured-frame-orbit-v1">
+/* نور چرخشی دور قاب کارت منتخب؛ بدون تغییر ابعاد یا چیدمان */
+#business-market .business-featured-track .business-card-featured{
+ position:relative!important;isolation:isolate!important;
+}
+#business-market .business-featured-track .business-card-featured::before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:4!important;
+ border-radius:inherit!important;padding:2px!important;pointer-events:none!important;
+ background:conic-gradient(from 0deg,
+  transparent 0deg,transparent 245deg,
+  #a96d12 265deg,#ffe6a0 280deg,#fff8d8 290deg,
+  #ffbd36 302deg,#d58b19 316deg,transparent 338deg,transparent 360deg
+ )!important;
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+ -webkit-mask-composite:xor!important;
+ mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+ mask-composite:exclude!important;
+ filter:drop-shadow(0 0 3px #e9ad35aa)!important;
+ animation:rasaFeaturedFrameOrbit 6.5s linear infinite!important;
+}
+@keyframes rasaFeaturedFrameOrbit{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){
+ #business-market .business-featured-track .business-card-featured::before{animation:none!important}
+}
+</style>
 </head>
 <body>
 <div id="rasaSafetyNotice" class="rasa-safety-overlay" role="dialog" aria-modal="true" aria-labelledby="rasaSafetyTitle" aria-describedby="rasaSafetyText">
