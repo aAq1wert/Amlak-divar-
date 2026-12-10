@@ -1625,6 +1625,54 @@ $('businessPendingList').addEventListener('click',async e=>{
  $('adminMsg').textContent=b.dataset.businessReview==='approved'?'کسب‌وکار تأیید و منتشر شد.':'درخواست کسب‌وکار رد شد.';
  await loadBusinessPending();await loadBusinessDirectory();
 });
+
+/* اتصال کامل تنظیمات استودیو به کارت عمومی آگهی منتخب */
+featuredDesignPresentation=function(b){
+ const design=businessFeaturedDesigns.get(String(b.id))?.design;
+ if(!design)return null;
+ const colors=design.colors||{},hex=(v,f)=>/^#[0-9a-f]{6}$/i.test(String(v||''))?v:f;
+ const clamp=(v,min,max,f)=>{const n=Number(v);return Number.isFinite(n)?Math.min(max,Math.max(min,n)):f};
+ const style=[
+  '--rasa-design-frame:'+hex(colors.frame,'#d6ac43'),
+  '--rasa-design-bg:'+hex(colors.bg,'#17191e'),
+  '--rasa-design-title:'+hex(colors.title,'#ffffff'),
+  '--rasa-design-desc:'+hex(colors.desc,'#eeeeee'),
+  '--rasa-design-badge:'+hex(colors.badge,'#d6ac43'),
+  '--rasa-design-glow:'+hex(colors.glow,'#d6ac43'),
+  '--rasa-design-border:'+clamp(design.border,1,10,3)+'px',
+  '--rasa-design-radius:'+clamp(design.radius,0,36,14)+'px',
+  '--rasa-design-badge-scale:'+clamp(design.badgeScale,65,150,100)+'%',
+  '--rasa-design-badge-rotate:'+clamp(design.badgeRotate,-25,25,0)+'deg',
+  '--rasa-design-photo-brightness:'+clamp(design.brightness,40,160,100)+'%',
+  '--rasa-design-photo-contrast:'+clamp(design.contrast,40,180,100)+'%',
+  '--rasa-frame-glow:'+clamp(design.frameGlow,0,100,50)+'%',
+  '--rasa-frame-speed:'+clamp(design.frameSpeed,1,20,4)+'s',
+  '--rasa-crown-glow:'+clamp(design.crownGlow,0,100,50)+'%',
+  '--rasa-crown-speed:'+clamp(design.crownSpeed,1,20,6)+'s'
+ ].join(';');
+ const styles=['luxury','glass','neon','minimal','emerald','obsidian'],shapes=['rect','ribbon','circle','star','shield','hex','corner'];
+ const emblems={crown:'♛',crown2:'♕',laurel:'❧',medal:'✥',diamond:'◆',star:'✦',none:''};
+ return {
+  style,badgeClass:'rasa-badge-'+(styles.includes(design.badgeStyle)?design.badgeStyle:'luxury')+' rasa-shape-'+(shapes.includes(design.badgeShape)?design.badgeShape:'rect'),
+  badgeText:String(design.badgeText||'آگهی منتخب').slice(0,40),emblem:emblems[design.badgeEmblem]??'♛',
+  title:String(design.title||b.business_name||''),desc:String(design.desc??b.description??''),
+  hideDescription:design.show?.desc===false,hidePhoto:design.show?.photo===false,
+  hideBadge:design.show?.badge===false,frameMotion:design.frameMotion||'none',
+  crownMotion:design.crownMotion||'none',textFx:design.textFx||{}
+ };
+};
+businessDirectoryCardMarkup=function(b,featured){
+ const design=featured?featuredDesignPresentation(b):null;
+ const imageList=Array.isArray(b.image_urls)?b.image_urls.filter(url=>typeof url==='string'&&url.startsWith('http')).slice(0,20):[];
+ const photos=imageList.length?(featured?'<div class="business-card-gallery business-card-gallery-featured" style="--photo-count:'+imageList.length+';--photo-cycle-duration:'+(imageList.length*3)+'s">'+imageList.map((url,i)=>'<img class="'+(i===0?'rasa-photo-active':'')+'" src="'+esc(url)+'" alt="'+esc(b.business_name)+' - تصویر '+(i+1)+'" loading="eager" decoding="async" style="--photo-index:'+i+'">').join('')+'</div>':'<div class="business-card-gallery">'+imageList.map((url,i)=>'<img src="'+esc(url)+'" alt="'+esc(b.business_name)+' - تصویر '+(i+1)+'" loading="lazy">').join('')+'</div>'):'<div class="business-card-no-photo">🏪</div>';
+ const fx=(key)=>{const q=design?.textFx?.[key]||{};const allowed=['pulse','shimmer','swing','up','down','bounce','wave','glow','none'];const effect=allowed.includes(q.effect)?q.effect:'none';return ' class="rasa-design-text rasa-textfx-'+effect+'" style="--rasa-text-color:'+(/^#[0-9a-f]{6}$/i.test(q.color||'')?q.color:'#ffe08a')+';--rasa-text-speed:'+Math.max(1,Math.min(20,Number(q.speed)||2))+'s;--rasa-text-delay:'+Math.max(0,Math.min(10,Number(q.delay)||0))+'s;--rasa-text-intensity:'+Math.max(0,Math.min(100,Number(q.intensity)||50))+'%"';};
+ const repostButton=featured?'':businessDirectoryRepostButton(b),styleAttr=design?' style="'+design.style+'"':'';
+ const badge=featured&&design&&!design.hideBadge?'<span class="business-featured-badge '+design.badgeClass+' rasa-designed-badge"'+fx('badge')+' aria-label="آگهی منتخب"><span class="business-featured-crown rasa-designed-crown" aria-hidden="true">'+esc(design.emblem)+'</span><span class="business-featured-badge-text">'+esc(design.badgeText)+'</span></span>':featured&&!design?'<span class="business-featured-badge" aria-label="آگهی منتخب"><span class="business-featured-crown" aria-hidden="true">♛</span><span class="business-featured-badge-text">★ آگهی منتخب</span></span>':'';
+ const photoStyle=design&&design.hidePhoto?' style="display:none"':'',descStyle=design&&design.hideDescription?' style="display:none"':'';
+ const title=design?design.title:b.business_name,description=design?design.desc:b.description;
+ return '<article data-business-id="'+esc(b.id||'')+'" class="business-card '+(featured?'business-card-featured':'business-card-compact')+(design?' rasa-designed-featured rasa-frame-'+esc(design.frameMotion)+' rasa-crown-'+esc(design.crownMotion):'')+'"'+styleAttr+'>'+badge+'<div class="business-card-media"'+photoStyle+'>'+photos+'</div><div class="business-card-content"><h3'+(design?fx('title'):'')+'>'+esc(title)+'</h3><span class="business-category-chip">'+esc(b.category)+'</span>'+(description?'<p'+(design?fx('desc')+descStyle:descStyle)+'>'+esc(description)+'</p>':'')+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+(featured&&b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+'<a class="business-call" href="tel:'+esc(b.phone)+'">تماس</a>'+repostButton+'</div></article>';
+};
+
 renderBusinessCategoryOptions();
 loadBusinessDirectory();
 /* باز و بسته کردن صفحه تمام‌صفحه بازار مشاغل */
@@ -4247,4 +4295,50 @@ html body .nav > button:hover{
 .business-card-featured.rasa-designed-featured .business-featured-badge.rasa-shape-shield{clip-path:polygon(8% 0,92% 0,88% 65%,50% 100%,12% 65%)}
 .business-card-featured.rasa-designed-featured .business-featured-badge.rasa-shape-hex{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
 .business-card-featured.rasa-designed-featured .business-featured-badge.rasa-shape-corner{clip-path:polygon(0 0,100% 0,100% 78%,82% 100%,0 100%)}
-</style></body></html>
+</style>
+<style id="rasa-featured-design-live-v2">
+#business-market .business-featured-track .business-card-featured.rasa-designed-featured{border:var(--rasa-design-border,3px) solid var(--rasa-design-frame,#d6ac43)!important;border-radius:var(--rasa-design-radius,14px)!important;background:var(--rasa-design-bg,#17191e)!important;box-shadow:0 0 0 calc(var(--rasa-frame-glow,50%)/20) var(--rasa-design-glow,#d6ac43),0 8px 26px #0007!important;overflow:hidden!important}
+#business-market .business-featured-track .business-card-featured.rasa-designed-featured .business-card-content{background:var(--rasa-design-bg,#17191e)!important;color:var(--rasa-design-desc,#eee)!important}
+#business-market .business-featured-track .business-card-featured.rasa-designed-featured .business-card-content h3{color:var(--rasa-design-title,#fff)!important}
+#business-market .business-featured-track .business-card-featured.rasa-designed-featured .business-card-content p{color:var(--rasa-design-desc,#eee)!important}
+#business-market .business-featured-track .business-card-featured.rasa-designed-featured .business-card-media img{filter:brightness(var(--rasa-design-photo-brightness,100%)) contrast(var(--rasa-design-photo-contrast,100%))}
+#business-market .business-featured-track .business-card-featured.rasa-designed-featured .business-featured-badge.rasa-designed-badge{background:var(--rasa-design-badge,#d6ac43)!important;color:#171717!important;transform:scale(var(--rasa-design-badge-scale,100%)) rotate(var(--rasa-design-badge-rotate,0deg))!important;border-radius:12px!important;box-shadow:0 0 18px var(--rasa-design-glow,#d6ac43)!important}
+#business-market .business-featured-track .business-card-featured.rasa-designed-featured .business-featured-badge.rasa-badge-luxury{background:linear-gradient(125deg,#fff2bf 0%,var(--rasa-design-badge,#d6ac43) 48%,#8d641e 100%)!important;color:#251b08!important}
+#business-market .business-featured-track .business-card-featured.rasa-designed-featured .business-featured-badge.rasa-badge-glass{background:#ffffff30!important;color:#fff!important;backdrop-filter:blur(10px)}
+#business-market .business-featured-track .business-card-featured.rasa-designed-featured .business-featured-badge.rasa-badge-neon{background:#17121f!important;color:#fff!important;box-shadow:0 0 8px var(--rasa-design-glow),0 0 20px var(--rasa-design-glow)!important}
+#business-market .business-featured-track .business-card-featured.rasa-designed-featured .business-featured-badge.rasa-badge-minimal{background:#f8f8f8!important;color:#171717!important;border-radius:5px!important}
+#business-market .business-featured-track .business-card-featured.rasa-designed-featured .business-featured-badge.rasa-badge-emerald{background:linear-gradient(130deg,#d9fff0,#168c68,#064c3a)!important;color:white!important}
+#business-market .business-featured-track .business-card-featured.rasa-designed-featured .business-featured-badge.rasa-badge-obsidian{background:linear-gradient(130deg,#555b68,#171a22,#08090c)!important;color:#f5d98b!important;border:1px solid #c9a85b!important}
+#business-market .business-featured-track .business-card-featured.rasa-designed-featured .business-featured-badge.rasa-shape-circle{width:82px!important;height:82px!important;border-radius:50%!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important}
+#business-market .business-featured-track .business-card-featured.rasa-designed-featured .business-featured-badge.rasa-shape-star{clip-path:polygon(50% 0,61% 34%,98% 35%,69% 58%,80% 95%,50% 74%,20% 95%,31% 58%,2% 35%,39% 34%)!important}
+#business-market .business-featured-track .business-card-featured.rasa-designed-featured .business-featured-badge.rasa-shape-shield{clip-path:polygon(8% 0,92% 0,88% 65%,50% 100%,12% 65%)!important}
+#business-market .business-featured-track .business-card-featured.rasa-designed-featured .business-featured-badge.rasa-shape-hex{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)!important}
+#business-market .business-featured-track .business-card-featured.rasa-designed-featured .business-featured-crown{color:var(--rasa-design-glow,#fff1b8)!important;filter:drop-shadow(0 0 5px var(--rasa-design-glow,#fff1b8)) drop-shadow(0 0 12px var(--rasa-design-glow,#fff1b8))!important}
+#business-market .business-featured-track .business-card-featured.rasa-frame-pulse{animation:rasaDesignFramePulse var(--rasa-frame-speed,4s) ease-in-out infinite!important}
+#business-market .business-featured-track .business-card-featured.rasa-crown-both .business-featured-crown{animation:rasaDesignCrownBoth var(--rasa-crown-speed,6s) ease-in-out infinite!important}
+#business-market .business-featured-track .business-card-featured.rasa-crown-spin .business-featured-crown{animation:rasaDesignCrownSpin var(--rasa-crown-speed,6s) linear infinite!important}
+#business-market .business-featured-track .business-card-featured.rasa-crown-pulse .business-featured-crown{animation:rasaDesignCrownPulse var(--rasa-crown-speed,6s) ease-in-out infinite!important}
+#business-market .business-featured-track .business-card-featured .rasa-design-text{color:var(--rasa-text-color,#ffe08a)!important}
+#business-market .business-featured-track .business-card-featured .rasa-textfx-pulse{animation:rasaDesignTextPulse var(--rasa-text-speed,2s) ease-in-out var(--rasa-text-delay,0s) infinite}
+#business-market .business-featured-track .business-card-featured .rasa-textfx-shimmer{background:linear-gradient(100deg,currentColor 25%,#fff 48%,currentColor 70%);background-size:220% 100%;background-clip:text;-webkit-background-clip:text;color:transparent!important;animation:rasaDesignTextShimmer var(--rasa-text-speed,2s) linear var(--rasa-text-delay,0s) infinite}
+#business-market .business-featured-track .business-card-featured .rasa-textfx-swing{transform-origin:center;animation:rasaDesignTextSwing var(--rasa-text-speed,2s) ease-in-out var(--rasa-text-delay,0s) infinite}
+#business-market .business-featured-track .business-card-featured .rasa-textfx-up{animation:rasaDesignTextUp .8s ease-out var(--rasa-text-delay,0s) both}
+#business-market .business-featured-track .business-card-featured .rasa-textfx-down{animation:rasaDesignTextDown .8s ease-out var(--rasa-text-delay,0s) both}
+#business-market .business-featured-track .business-card-featured .rasa-textfx-bounce{animation:rasaDesignTextBounce var(--rasa-text-speed,2s) ease-in-out var(--rasa-text-delay,0s) infinite}
+#business-market .business-featured-track .business-card-featured .rasa-textfx-wave{animation:rasaDesignTextWave var(--rasa-text-speed,2s) ease-in-out var(--rasa-text-delay,0s) infinite}
+#business-market .business-featured-track .business-card-featured .rasa-textfx-glow{text-shadow:0 0 7px currentColor,0 0 16px currentColor;animation:rasaDesignTextPulse var(--rasa-text-speed,2s) ease-in-out infinite}
+@keyframes rasaDesignFramePulse{0%,100%{filter:drop-shadow(0 0 2px var(--rasa-design-glow))}50%{filter:drop-shadow(0 0 15px var(--rasa-design-glow))}}
+@keyframes rasaDesignCrownBoth{0%,100%{transform:rotate(-12deg) scale(1)}50%{transform:rotate(12deg) scale(1.3)}}
+@keyframes rasaDesignCrownSpin{to{transform:rotate(360deg)}}
+@keyframes rasaDesignCrownPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+@keyframes rasaDesignTextPulse{0%,100%{opacity:1}50%{opacity:.55;filter:brightness(1.4)}}
+@keyframes rasaDesignTextShimmer{to{background-position:-220% 0}}
+@keyframes rasaDesignTextSwing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes rasaDesignTextUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rasaDesignTextDown{from{opacity:0;transform:translateY(-15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rasaDesignTextBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes rasaDesignTextWave{0%,100%{letter-spacing:0}50%{letter-spacing:2px}}
+@media(prefers-reduced-motion:reduce){#business-market .business-featured-track .business-card-featured.rasa-designed-featured,.rasa-designed-featured .rasa-design-text,.rasa-designed-featured .business-featured-crown{animation:none!important}}
+</style>
+
+</body></html>
