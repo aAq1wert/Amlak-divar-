@@ -1,4 +1,4 @@
-const CACHE_NAME = "rasa-melk-shell-v34";
+const CACHE_NAME = "rasa-melk-shell-v35";
 const APP_SHELL = [
   "./",
   "./manifest.webmanifest",
