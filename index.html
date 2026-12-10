@@ -860,10 +860,6 @@ body.business-register-page-open{overflow:hidden!important}
 
 <section class="panel" id="business-market" aria-labelledby="businessMarketTitle" aria-hidden="true">
   <div class="business-fullscreen-topbar"><strong>🏪 بازار مشاغل رَسا</strong><button type="button" class="btn light small" id="businessMarketClose">✕ بازگشت به صفحه اصلی</button></div>
-  <div class="business-market-head">
-    <div><span class="business-kicker">خدمات و کسب‌وکارهای معتبر</span><h2 id="businessMarketTitle">🏪 بازار مشاغل رَسا</h2>
-    <p class="muted">کسب‌وکارهای شهر را پیدا کنید و خدمات موردنیازتان را مستقیم بشناسید.</p></div>
-  </div>
   <div class="business-tools">
     <div class="field"><label for="businessSearch">جست‌وجوی کسب‌وکار</label><input id="businessSearch" type="search" placeholder="نام کسب‌وکار، خدمات یا محله..."></div>
     <div class="business-category-picker">
@@ -877,7 +873,12 @@ body.business-register-page-open{overflow:hidden!important}
   </div>
   <div class="business-directory-layout">
     <section class="business-featured-section" aria-label="آگهی‌های منتخب بازار مشاغل">
-      <div class="business-list-heading"><h3>⭐ آگهی‌های منتخب</h3><span>انتخاب‌شده توسط مدیریت رَسا</span></div>
+      <div class="business-market-head business-featured-intro">
+        <span class="business-kicker">خدمات و کسب‌وکارهای معتبر</span>
+        <h2 id="businessMarketTitle">🏪 بازار مشاغل رَسا</h2>
+        <p class="muted">کسب‌وکارهای شهر را پیدا کنید و خدمات موردنیازتان را مستقیم بشناسید.</p>
+      </div>
+      <div class="business-list-heading"><h3>⭐ آگهی منتخب</h3><span>انتخاب‌شده توسط مدیریت رَسا</span></div>
       <div class="business-featured-track" id="businessFeaturedCards"><div class="empty">در حال دریافت آگهی‌های منتخب…</div></div>
     </section>
     <section class="business-community-section" aria-label="آگهی‌های کاربران">
@@ -2533,4 +2534,27 @@ html body .nav > button:hover{
  #business-market .business-card-compact .business-call{grid-column:2!important;min-width:88px!important;padding:5px 10px!important;font-size:10px!important}
 }
 </style>
+
+<style id="rasa-business-featured-intro-v1">
+/* عنوان بازار درون کادر آگهی منتخب؛ کادر فقط به اندازه محتوای واقعی */
+#business-market .business-featured-section{
+  display:block!important;width:100%!important;min-height:0!important;height:auto!important;
+  max-height:none!important;padding:13px!important;border:1px solid #c39a4a!important;
+  border-radius:16px!important;background:linear-gradient(125deg,#302516,#111214 78%)!important;
+  box-shadow:0 6px 18px #0007!important;overflow:visible!important;
+}
+#business-market .business-featured-intro{margin:0 0 10px!important;padding:0!important}
+#business-market .business-featured-intro .business-kicker{display:inline-block;color:#e5c779!important;font-size:11px!important;font-weight:800!important;margin-bottom:2px!important}
+#business-market .business-featured-intro h2{margin:0!important;color:#ffe4a0!important;font-size:20px!important;line-height:1.6!important}
+#business-market .business-featured-intro p{margin:2px 0 0!important;color:#d0c4aa!important;font-size:12px!important;line-height:1.8!important}
+#business-market .business-featured-section .business-list-heading{margin:9px 0 8px!important;padding-top:9px!important;border-top:1px solid #c39a4a55!important}
+#business-market .business-featured-section .business-list-heading h3{font-size:14px!important}
+#business-market .business-featured-track{min-height:0!important;padding:0!important}
+@media(max-width:560px){
+ #business-market .business-featured-section{padding:10px!important}
+ #business-market .business-featured-intro h2{font-size:18px!important}
+ #business-market .business-featured-intro p{font-size:11px!important}
+}
+</style>
+
 </body></html>
