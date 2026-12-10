@@ -2849,4 +2849,49 @@ html body .nav > button:hover{
 }
 </style>
 
+
+<script id="rasa-business-market-click-guard-v1">
+/* مسیر مستقل و مقاوم برای باز و بسته کردن بازار مشاغل */
+(function(){
+  let lastBusinessMarketTrigger=null;
+  document.addEventListener('click',function(event){
+    const target=event.target;
+    if(!target||typeof target.closest!=='function')return;
+    const openTrigger=target.closest('.business-market-open');
+    const closeTrigger=target.closest('#businessMarketClose');
+    if(!openTrigger&&!closeTrigger)return;
+    const page=document.getElementById('business-market');
+    if(!page)return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if(openTrigger){
+      lastBusinessMarketTrigger=openTrigger;
+      page.classList.add('business-fullscreen-open');
+      page.setAttribute('aria-hidden','false');
+      document.body.classList.add('business-market-page-open');
+      try{history.replaceState(null,'',location.pathname+location.search+'#business-market')}catch(_){}
+      page.scrollTop=0;
+      const closeButton=document.getElementById('businessMarketClose');
+      if(closeButton)closeButton.focus({preventScroll:true});
+    }else{
+      page.classList.remove('business-fullscreen-open');
+      page.setAttribute('aria-hidden','true');
+      document.body.classList.remove('business-market-page-open');
+      try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}
+      if(lastBusinessMarketTrigger&&typeof lastBusinessMarketTrigger.focus==='function')lastBusinessMarketTrigger.focus({preventScroll:true});
+    }
+  },true);
+  document.addEventListener('keydown',function(event){
+    if(event.key!=='Escape')return;
+    const page=document.getElementById('business-market');
+    if(!page||!page.classList.contains('business-fullscreen-open'))return;
+    page.classList.remove('business-fullscreen-open');
+    page.setAttribute('aria-hidden','true');
+    document.body.classList.remove('business-market-page-open');
+    try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}
+    if(lastBusinessMarketTrigger&&typeof lastBusinessMarketTrigger.focus==='function')lastBusinessMarketTrigger.focus({preventScroll:true});
+  });
+})();
+</script>
+
 </body></html>
