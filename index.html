@@ -1477,7 +1477,7 @@ function businessDirectoryCardMarkup(b,featured){
     :'<div class="business-card-gallery">'+imageList.map((url,i)=>'<img src="'+esc(url)+'" alt="'+esc(b.business_name)+' - تصویر '+(i+1)+'" loading="lazy">').join('')+'</div>'
   ):'<div class="business-card-no-photo">🏪</div>';
   const repostButton=featured?'':businessDirectoryRepostButton(b);
-  return '<article class="business-card '+(featured?'business-card-featured':'business-card-compact')+'">'+(featured?'<span class="business-featured-badge" aria-label="آگهی منتخب"><span class="business-featured-crown" aria-hidden="true">♛</span><span class="business-featured-badge-text">★ آگهی منتخب</span></span>':'')+'<div class="business-card-media">'+photos+'</div><div class="business-card-content"><h3>'+esc(b.business_name)+'</h3><span class="business-category-chip">'+esc(b.category)+'</span>'+(b.description?'<p>'+esc(b.description)+'</p>':'')+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+(featured&&b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+'<a class="business-call" href="tel:'+esc(b.phone)+'">تماس</a>'+repostButton+'</div></article>';
+  return '<article data-business-id="'+esc(b.id||'')+'" class="business-card '+(featured?'business-card-featured':'business-card-compact')+'">'+(featured?'<span class="business-featured-badge" aria-label="آگهی منتخب"><span class="business-featured-crown" aria-hidden="true">♛</span><span class="business-featured-badge-text">★ آگهی منتخب</span></span>':'')+'<div class="business-card-media">'+photos+'</div><div class="business-card-content"><h3>'+esc(b.business_name)+'</h3><span class="business-category-chip">'+esc(b.category)+'</span>'+(b.description?'<p>'+esc(b.description)+'</p>':'')+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+(featured&&b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+'<a class="business-call" href="tel:'+esc(b.phone)+'">تماس</a>'+repostButton+'</div></article>';
 }
  const BUSINESS_DEMO_ADS = [
   {name:'رستوران سنتی بهشت',category:'رستوران و کافه',area:'یزد',description:'فضایی دلنشین برای تجربه غذاهای سنتی و ایرانی.',image:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=640&q=80'},
@@ -4105,46 +4105,49 @@ html body .nav > button:hover{
 #rasa-featured-voice-controls label{font-weight:800}
 @media(max-width:420px){#rasa-featured-voice-controls{font-size:10px!important}#rasaFeaturedVoiceStatus{width:100%;text-align:center}}
 </style>
-<script id="rasa-featured-voice-engine-v8">
+<script id="rasa-featured-voice-engine-v9">
 (function(){
- if(window.__rasaFeaturedVoiceReadyV8)return;window.__rasaFeaturedVoiceReadyV8=true;
+ if(window.__rasaFeaturedVoiceReadyV9)return;window.__rasaFeaturedVoiceReadyV9=true;
  const toggle=document.getElementById('rasaFeaturedVoiceToggle');
  const slider=document.getElementById('rasaFeaturedVoiceVolume');
  const value=document.getElementById('rasaFeaturedVoiceVolumeValue');
  const status=document.getElementById('rasaFeaturedVoiceStatus');
  const track=document.getElementById('businessFeaturedCards');
  if(!toggle||!slider||!track||!status)return;
- const clips=['./ai_sada_output%20(23).mp3','./ai_sada_output%20(24).mp3'];
- let enabled=false,volume=1,nextClip=0,lastTitle='',introAudio=new Audio(),playTimer=null;
+ const introClips=['./ai_sada_output%20(23).mp3','./ai_sada_output%20(24).mp3'];
+ // پس از دریافت فایل هر آگهی، آدرس فایل را با شناسه همان آگهی در این فهرست ثبت می‌کنیم.
+ const customAudioByBusinessId={};
+ let enabled=false,volume=1,nextClip=0,lastKey='',audio=new Audio(),playTimer=null;
  try{const saved=localStorage.getItem('rasaFeaturedVoiceVolume');if(saved!==null)volume=Math.max(0,Math.min(1,Number(saved)));}catch(e){}
- slider.value=String(volume);value.textContent=Math.round(volume*100).toLocaleString('fa-IR')+'٪';introAudio.preload='auto';introAudio.volume=volume;
- function stopAudio(){try{introAudio.pause();introAudio.currentTime=0;}catch(e){}}
- function getTitle(){const h=track.querySelector('.business-card-featured .business-card-content h3');return h?(h.innerText||h.textContent||'').replace(/\\s+/g,' ').trim():'';}
- function playIntro(force){
+ slider.value=String(volume);value.textContent=Math.round(volume*100).toLocaleString('fa-IR')+'٪';audio.preload='auto';audio.volume=volume;
+ function stopAudio(){try{audio.pause();audio.currentTime=0;}catch(e){}}
+ function getCurrent(){const card=track.querySelector('.business-card-featured');if(!card)return null;return {id:card.getAttribute('data-business-id')||'',title:(card.querySelector('.business-card-content h3')?.innerText||'').replace(/\\s+/g,' ').trim()};}
+ function playFeatured(force){
   if(!enabled)return;
-  const title=getTitle();
-  if(!force&&(!title||title===lastTitle))return;
-  if(title)lastTitle=title;
-  clearTimeout(playTimer);
+  const item=getCurrent();if(!item||!item.title)return;
+  const custom=item.id?customAudioByBusinessId[item.id]:'';
+  const key=item.id+'|'+(custom||item.title);
+  if(!force&&key===lastKey)return;
+  lastKey=key;clearTimeout(playTimer);
   playTimer=setTimeout(()=>{
    if(!enabled)return;stopAudio();
-   introAudio.src=clips[nextClip%clips.length];nextClip++;introAudio.volume=volume;
-   status.textContent='در حال پخش صدای گوینده آگهی منتخب';
-   introAudio.play().catch(()=>{if(enabled)status.textContent='پخش فایل صدای گوینده ممکن نشد';});
-  },180);
+   audio.src=custom||introClips[nextClip++%introClips.length];audio.volume=volume;
+   status.textContent=custom?'در حال پخش معرفی اختصاصی: '+item.title:'در حال پخش صدای گوینده آگهی منتخب';
+   audio.play().catch(()=>{if(enabled)status.textContent='برای شنیدن صدای آگهی، یک‌بار دکمه فعال‌سازی صدا را بزنید';});
+  },220);
  }
- introAudio.addEventListener('ended',()=>{if(enabled)status.textContent='صدای گوینده پخش شد';});
- introAudio.addEventListener('error',()=>{if(enabled)status.textContent='خطا در پخش فایل صدای گوینده';});
+ audio.addEventListener('ended',()=>{if(enabled)status.textContent='پخش صدای آگهی تمام شد';});
+ audio.addEventListener('error',()=>{if(enabled)status.textContent='فایل صوتی این آگهی قابل پخش نیست';});
  toggle.addEventListener('click',()=>{
   enabled=!enabled;
-  if(enabled){toggle.textContent='🔇 خاموش‌کردن گوینده';lastTitle='';playIntro(true);}
-  else{clearTimeout(playTimer);stopAudio();toggle.textContent='🔊 فعال‌سازی گوینده';status.textContent='گوینده خاموش است';lastTitle='';}
+  if(enabled){toggle.textContent='🔇 خاموش‌کردن گوینده';lastKey='';playFeatured(true);}
+  else{clearTimeout(playTimer);stopAudio();toggle.textContent='🔊 فعال‌سازی گوینده';status.textContent='گوینده خاموش است';lastKey='';}
  });
  slider.addEventListener('input',()=>{
-  volume=Math.max(0,Math.min(1,Number(slider.value)));introAudio.volume=volume;
+  volume=Math.max(0,Math.min(1,Number(slider.value)));audio.volume=volume;
   value.textContent=Math.round(volume*100).toLocaleString('fa-IR')+'٪';try{localStorage.setItem('rasaFeaturedVoiceVolume',String(volume));}catch(e){}
  });
- const observer=new MutationObserver(()=>{if(enabled)playIntro(false);});
+ const observer=new MutationObserver(()=>{if(enabled)playFeatured(false);});
  observer.observe(track,{childList:true,subtree:true,characterData:true});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&enabled)stopAudio();});
 })();
