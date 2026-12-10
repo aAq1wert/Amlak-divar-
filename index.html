@@ -866,9 +866,9 @@ body.business-register-page-open{overflow:hidden!important}
 #business-market .business-featured-track .business-card-featured .business-featured-badge{
  position:absolute!important;top:9px!important;right:9px!important;z-index:35!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;
  min-height:29px!important;padding:4px 11px!important;border:1px solid #fff2b0!important;border-radius:999px!important;
- background:linear-gradient(120deg,#fff4a8 0%,#ffdf32 16%,#ffb300 38%,#f57c00 62%,#ffc400 82%,#fff176 100%)!important;
- color:#291700!important;font-size:11px!important;font-weight:950!important;line-height:1.35!important;white-space:nowrap!important;
- box-shadow:0 3px 0 #80500a,0 5px 15px #000c,0 0 12px #ffea00,0 0 24px #ffc400,0 0 36px #ff8f00cc,inset 0 1px 5px #fff!important;
+ background:linear-gradient(120deg,#fffbd0 0%,#fff000 13%,#ffc400 29%,#ff9800 48%,#e87500 65%,#ffbf00 82%,#fff200 94%,#fffbd0 100%)!important;
+ color:#1d1000!important;border-color:#fff7a8!important;font-size:11px!important;font-weight:950!important;line-height:1.35!important;white-space:nowrap!important;
+ box-shadow:0 3px 0 #80500a,0 5px 15px #000c,0 0 14px #fff000,0 0 27px #ffc400,0 0 42px #ff8a00,0 0 56px #ff6d00aa,inset 0 1px 5px #fff!important;
  isolation:isolate!important;overflow:visible!important;pointer-events:none!important;
 }
 #business-market .business-featured-track .business-card-featured .business-featured-badge::before{
@@ -876,7 +876,7 @@ body.business-register-page-open{overflow:hidden!important}
  background:conic-gradient(from 0deg,#ff9d00 0deg,#fff8c7 38deg,#ffbd18 78deg,#fff 112deg,#e68b00 160deg,#ffec9c 205deg,#ff9d00 255deg,#fff 300deg,#ffb900 340deg,#ff9d00 360deg)!important;
  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;-webkit-mask-composite:xor!important;
  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;mask-composite:exclude!important;
- filter:drop-shadow(0 0 7px #fff176) drop-shadow(0 0 14px #ffb300) drop-shadow(0 0 20px #ff8f00)!important;animation:rasaFeaturedBadgeOrbit 2.8s linear infinite!important;
+ filter:drop-shadow(0 0 8px #fff000) drop-shadow(0 0 16px #ffc400) drop-shadow(0 0 24px #ff8f00) drop-shadow(0 0 30px #ff6d00)!important;animation:rasaFeaturedBadgeOrbit 2.8s linear infinite!important;
 }
 #business-market .business-featured-track .business-card-featured .business-featured-badge::after{
  content:""!important;position:absolute!important;inset:1px!important;border-radius:inherit!important;z-index:0!important;
@@ -930,6 +930,44 @@ body.business-register-page-open{overflow:hidden!important}
 @keyframes rasaFeaturedFrameLightTravel{to{--rasa-featured-frame-angle:360deg}}
 @media(prefers-reduced-motion:reduce){
  #business-market .business-featured-track .business-card-featured::before{animation:none!important}
+}
+</style>
+
+<style id="rasa-featured-section-border-orbit-v1">
+/* نور چرخان روی نوار زرد قاب بیرونیِ بخش آگهی منتخب */
+@property --rasa-featured-section-angle{
+ syntax:"<angle>";
+ inherits:false;
+ initial-value:0deg;
+}
+#business-market .business-featured-section{
+ position:relative!important;
+ isolation:isolate!important;
+}
+#business-market .business-featured-section::after{
+ content:""!important;
+ position:absolute!important;
+ inset:0!important;
+ z-index:8!important;
+ padding:3px!important;
+ border-radius:inherit!important;
+ pointer-events:none!important;
+ background:conic-gradient(from var(--rasa-featured-section-angle),
+  #ffb300 0deg 268deg,
+  #fff000 280deg,#fffbd0 289deg,#fff 296deg,
+  #fff000 304deg,#ffc400 314deg,#ff8f00 326deg,
+  #ffb300 338deg 360deg
+ )!important;
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+ -webkit-mask-composite:xor!important;
+ mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+ mask-composite:exclude!important;
+ filter:drop-shadow(0 0 4px #fff000) drop-shadow(0 0 9px #ffb300) drop-shadow(0 0 14px #ff8f00)!important;
+ animation:rasaFeaturedSectionLightTravel 5s linear infinite!important;
+}
+@keyframes rasaFeaturedSectionLightTravel{to{--rasa-featured-section-angle:360deg}}
+@media(prefers-reduced-motion:reduce){
+ #business-market .business-featured-section::after{animation:none!important}
 }
 </style>
 </head>
