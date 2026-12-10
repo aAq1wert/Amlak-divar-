@@ -866,9 +866,9 @@ body.business-register-page-open{overflow:hidden!important}
 #business-market .business-featured-track .business-card-featured .business-featured-badge{
  position:absolute!important;top:9px!important;right:9px!important;z-index:35!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;
  min-height:29px!important;padding:4px 11px!important;border:1px solid #fff2b0!important;border-radius:999px!important;
- background:linear-gradient(120deg,#fff8d8 0%,#ffe47a 18%,#ffc52e 42%,#e99a08 67%,#ffdf69 86%,#fff5c5 100%)!important;
+ background:linear-gradient(120deg,#fff4a8 0%,#ffdf32 16%,#ffb300 38%,#f57c00 62%,#ffc400 82%,#fff176 100%)!important;
  color:#291700!important;font-size:11px!important;font-weight:950!important;line-height:1.35!important;white-space:nowrap!important;
- box-shadow:0 3px 0 #80500a,0 5px 15px #000c,0 0 9px #ffcf38,0 0 19px #ffb900aa,0 0 30px #ff9f1680,inset 0 1px 5px #fff!important;
+ box-shadow:0 3px 0 #80500a,0 5px 15px #000c,0 0 12px #ffea00,0 0 24px #ffc400,0 0 36px #ff8f00cc,inset 0 1px 5px #fff!important;
  isolation:isolate!important;overflow:visible!important;pointer-events:none!important;
 }
 #business-market .business-featured-track .business-card-featured .business-featured-badge::before{
@@ -876,15 +876,15 @@ body.business-register-page-open{overflow:hidden!important}
  background:conic-gradient(from 0deg,#ff9d00 0deg,#fff8c7 38deg,#ffbd18 78deg,#fff 112deg,#e68b00 160deg,#ffec9c 205deg,#ff9d00 255deg,#fff 300deg,#ffb900 340deg,#ff9d00 360deg)!important;
  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;-webkit-mask-composite:xor!important;
  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;mask-composite:exclude!important;
- filter:drop-shadow(0 0 5px #ffca36) drop-shadow(0 0 10px #ff9c00)!important;animation:rasaFeaturedBadgeOrbit 2.8s linear infinite!important;
+ filter:drop-shadow(0 0 7px #fff176) drop-shadow(0 0 14px #ffb300) drop-shadow(0 0 20px #ff8f00)!important;animation:rasaFeaturedBadgeOrbit 2.8s linear infinite!important;
 }
 #business-market .business-featured-track .business-card-featured .business-featured-badge::after{
  content:""!important;position:absolute!important;inset:1px!important;border-radius:inherit!important;z-index:0!important;
- background:linear-gradient(110deg,transparent 15%,#fff8d9aa 36%,#fff 48%,#fff3b0cc 54%,transparent 72%)!important;
+ background:linear-gradient(110deg,transparent 15%,#fff8d9aa 36%,#fff 48%,#fff8a8 54%,transparent 72%)!important;
  background-size:250% 100%!important;animation:rasaFeaturedBadgeShine 2.8s ease-in-out infinite!important;pointer-events:none!important;mix-blend-mode:screen!important;
 }
 #business-market .business-featured-track .business-card-featured .business-featured-crown{
- position:absolute!important;top:-13px!important;right:12px!important;z-index:2!important;color:#fff0a6!important;font-size:17px!important;line-height:1!important;
+ position:absolute!important;top:-13px!important;right:12px!important;z-index:2!important;color:#fff176!important;font-size:17px!important;line-height:1!important;
  -webkit-text-stroke:.35px #b66b00!important;filter:drop-shadow(0 1px 2px #6c430d) drop-shadow(0 0 5px #ffda50) drop-shadow(0 0 9px #ff9f00)!important;
 }
 #business-market .business-featured-track .business-card-featured .business-featured-badge-text{position:relative!important;z-index:2!important;text-shadow:0 1px 0 #fff2bd!important}
@@ -901,7 +901,7 @@ body.business-register-page-open{overflow:hidden!important}
 </style>
 
 <style id="rasa-featured-frame-orbit-v1">
-/* حرکت نور روی همان لبه زرد قاب؛ خود کارت و قاب ثابت می‌مانند */
+/* نور پرقدرت و متحرک روی خط طلایی بیرونی قاب منتخب */
 @property --rasa-featured-frame-angle{
  syntax:"<angle>";
  inherits:false;
@@ -912,33 +912,22 @@ body.business-register-page-open{overflow:hidden!important}
  isolation:isolate!important;
 }
 #business-market .business-featured-track .business-card-featured::before{
- content:""!important;
- position:absolute!important;
- inset:0!important;
- z-index:4!important;
- border-radius:inherit!important;
- padding:2px!important;
- pointer-events:none!important;
+ content:""!important;position:absolute!important;inset:0!important;z-index:4!important;
+ border-radius:inherit!important;padding:3px!important;pointer-events:none!important;
  background:conic-gradient(from var(--rasa-featured-frame-angle),
-  transparent 0deg 278deg,
-  #d18a16 290deg,
-  #ffe6a0 300deg,
-  #fff 307deg,
-  #fff4c4 314deg,
-  #ffbf3b 322deg,
-  #d18a16 333deg,
-  transparent 345deg 360deg
+  #ffb300 0deg 270deg,
+  #fff0a8 282deg,#fff 290deg,#fff8cf 297deg,
+  #ffca28 306deg,#ff8f00 318deg,#ffea70 328deg,
+  #ffb300 340deg 360deg
  )!important;
  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
  -webkit-mask-composite:xor!important;
  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
  mask-composite:exclude!important;
- filter:drop-shadow(0 0 3px #f4c65c) drop-shadow(0 0 6px #e9ad3580)!important;
- animation:rasaFeaturedFrameLightTravel 5.5s linear infinite!important;
+ filter:drop-shadow(0 0 4px #ffd54f) drop-shadow(0 0 9px #ffae00) drop-shadow(0 0 15px #ff8f00aa)!important;
+ animation:rasaFeaturedFrameLightTravel 4.2s linear infinite!important;
 }
-@keyframes rasaFeaturedFrameLightTravel{
- to{--rasa-featured-frame-angle:360deg}
-}
+@keyframes rasaFeaturedFrameLightTravel{to{--rasa-featured-frame-angle:360deg}}
 @media(prefers-reduced-motion:reduce){
  #business-market .business-featured-track .business-card-featured::before{animation:none!important}
 }
