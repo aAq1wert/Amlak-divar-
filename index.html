@@ -1517,7 +1517,7 @@ function renderBusinessDirectory(){
   const matchesQuery=(b)=>!q||normalizeSearch([b.business_name||b.name,b.category,b.area,b.address,b.description].join(' ')).includes(q);
   const rows=businessDirectoryRows.filter(b=>matches(b)&&matchesQuery(b));
   const demos=BUSINESS_DEMO_ADS.filter(b=>matches(b)&&matchesQuery(b));
-  const featured=rows.filter(b=>b.is_featured===true),regular=rows.filter(b=>b.is_featured!==true);
+  const featured=rows.filter(b=>b.is_featured===true&&businessFeaturedDesigns.has(String(b.id))),regular=rows.filter(b=>!featured.some(f=>String(f.id)===String(b.id)));
   $('businessMarketStatus').textContent=(regular.length+demos.length).toLocaleString('fa-IR')+' آگهی در بخش کاربران؛ شامل '+demos.length.toLocaleString('fa-IR')+' نمونه نمایشی';
   const featuredSection=featuredRoot.closest('.business-featured-section');
   const featuredHeading=featuredSection?.querySelector('.business-list-heading');
