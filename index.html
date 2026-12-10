@@ -1320,11 +1320,23 @@ function renderBusinessDirectory(){
 }
  async function loadBusinessDirectory(){
  const root=$('businessDirectoryCards');if(!root)return;
- if(!db){root.innerHTML='<div class="empty">اتصال پایگاه داده در دسترس نیست.</div>';$('businessMarketStatus').textContent='اتصال برقرار نیست';return}
- $('businessMarketStatus').textContent='در حال دریافت کسب‌وکارها…';
- const {data,error}=await db.from('business_directory').select('id,business_name,category,phone,area,address,work_experience,description,image_urls,is_featured,created_at').eq('approval_status','approved').eq('is_active',true).order('created_at',{ascending:false}).limit(100);
- if(error){root.innerHTML='<div class="empty">دریافت فهرست مشاغل ناموفق بود. تنظیمات جدول بازار مشاغل را بررسی کنید.</div>';$('businessMarketStatus').textContent='خطا در دریافت اطلاعات';return}
- businessDirectoryRows=data||[];renderBusinessDirectory();
+ // نمایش فوری نمونه‌ها؛ بارگذاری اطلاعات واقعی نباید مانع باز شدن بازار شود.
+ businessDirectoryRows=[];
+ renderBusinessDirectory();
+ if(!db){$('businessMarketStatus').textContent='نمایش نمونه‌ها؛ اتصال پایگاه داده برقرار نیست';return}
+ $('businessMarketStatus').textContent='در حال به‌روزرسانی آگهی‌های واقعی…';
+ try{
+  const request=db.from('business_directory').select('id,business_name,category,phone,area,address,work_experience,description,image_urls,is_featured,created_at').eq('approval_status','approved').eq('is_active',true).order('created_at',{ascending:false}).limit(100);
+  const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error('timeout')),12000));
+  const {data,error}=await Promise.race([request,timeout]);
+  if(error)throw error;
+  businessDirectoryRows=data||[];
+  renderBusinessDirectory();
+ }catch(error){
+  console.warn('بارگذاری بازار مشاغل:',error);
+  renderBusinessDirectory();
+  $('businessMarketStatus').textContent='فعلاً نمونه‌ها نمایش داده می‌شوند؛ دریافت آگهی‌های واقعی با مشکل روبه‌رو شد';
+ }
 }
 function setBusinessRegisterOpen(open){
  const page=$('business-register-page');if(!page)return;
