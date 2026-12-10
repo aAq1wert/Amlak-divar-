@@ -4124,14 +4124,13 @@ html body .nav > button:hover{
   if(!enabled||!currentTitle)return;
   if(!('speechSynthesis'in window)){status.textContent='صدای فارسی این مرورگر در دسترس نیست؛ عنوان: '+currentTitle;return;}
   const voices=speechSynthesis.getVoices()||[];
-  const voice=voices.find(v=>(v.lang||'').toLowerCase().startsWith('fa'));
-  if(!voice){status.textContent='صدای فارسی گوشی پیدا نشد؛ عنوان شناسایی شد: '+currentTitle;return;}
+  const voice=voices.find(v=>(v.lang||'').toLowerCase().startsWith('fa'))||null;
   try{
    speechSynthesis.cancel();
-   const u=new SpeechSynthesisUtterance(currentTitle);u.lang=voice.lang||'fa-IR';u.voice=voice;u.volume=volume;u.rate=.88;
-   u.onstart=()=>{if(enabled)status.textContent='در حال خواندن: '+currentTitle;};
-   u.onend=()=>{if(enabled)status.textContent='خواندن تمام شد: '+currentTitle;};
-   u.onerror=()=>{if(enabled)status.textContent='مرورگر نتوانست عنوان را بخواند: '+currentTitle;};
+   const u=new SpeechSynthesisUtterance(currentTitle);u.lang=voice?.lang||'fa-IR';if(voice)u.voice=voice;u.volume=volume;u.rate=.88;
+   u.onstart=()=>{if(enabled)status.textContent='صدای عنوان شروع شد: '+currentTitle;};
+   u.onend=()=>{if(enabled)status.textContent='خواندن عنوان تمام شد: '+currentTitle;};
+   u.onerror=()=>{if(enabled)status.textContent='صدای گوشی نتوانست عنوان را بخواند؛ موتور فارسی گوشی را بررسی کن: '+currentTitle;};
    speechSynthesis.speak(u);
   }catch(e){status.textContent='خواندن عنوان ممکن نشد: '+currentTitle;}
  }
