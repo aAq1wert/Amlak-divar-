@@ -1274,7 +1274,11 @@ function renderBusinessCategoryOptions(query=''){
  root.innerHTML=rows.map(x=>'<button type="button" class="business-category-option" data-business-category="'+esc(x)+'" aria-pressed="'+(businessCategoryFilter===x)+'">'+esc(x)+(businessCategoryFilter===x?'　✓':'')+'</button>').join('')||'<p class="muted">دسته‌بندی پیدا نشد.</p>';
 }
 function businessDirectoryCardMarkup(b,featured){
-  const photos=Array.isArray(b.image_urls)&&b.image_urls.length?'<div class="business-card-gallery">'+b.image_urls.map((url,i)=>'<img src="'+esc(url)+'" alt="'+esc(b.business_name)+' - تصویر '+(i+1)+'" loading="lazy">').join('')+'</div>':'<div class="business-card-no-photo">🏪</div>';
+  const imageList=Array.isArray(b.image_urls)?b.image_urls.filter(url=>typeof url==='string'&&/^https?:\\/\\//i.test(url)).slice(0,20):[];
+  const photos=imageList.length?(featured
+    ?'<div class="business-card-gallery business-card-gallery-featured" style="--photo-count:'+imageList.length+'">'+imageList.map((url,i)=>'<img src="'+esc(url)+'" alt="'+esc(b.business_name)+' - تصویر '+(i+1)+'" loading="lazy" style="--photo-index:'+i+'">').join('')+'</div>'
+    :'<div class="business-card-gallery">'+imageList.map((url,i)=>'<img src="'+esc(url)+'" alt="'+esc(b.business_name)+' - تصویر '+(i+1)+'" loading="lazy">').join('')+'</div>'
+  ):'<div class="business-card-no-photo">🏪</div>';
   return '<article class="business-card '+(featured?'business-card-featured':'business-card-compact')+'"><div class="business-card-media">'+photos+'</div><div class="business-card-content"><h3>'+esc(b.business_name)+'</h3><span class="business-category-chip">'+esc(b.category)+'</span>'+(b.description?'<p>'+esc(b.description)+'</p>':'')+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+(featured&&b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+'<a class="business-call" href="tel:'+esc(b.phone)+'">تماس</a></div></article>';
  }
  const BUSINESS_DEMO_ADS = [
@@ -3765,6 +3769,41 @@ html body .nav > button:hover{
 }
 @media(prefers-reduced-motion:reduce){
   #business-market .business-featured-track .business-card-featured > .business-card-media{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+}
+</style>
+
+<style id="rasa-featured-all-photos-cycle-v1">
+/* تمام تصاویر هر آگهی منتخب، یکی‌یکی در همان قاب نمایش داده می‌شوند */
+#business-market .business-featured-track .business-card-featured .business-card-gallery-featured{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  overflow:hidden!important;
+  isolation:isolate;
+}
+#business-market .business-featured-track .business-card-featured .business-card-gallery-featured img{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  flex:none!important;
+  object-fit:cover!important;
+  opacity:0!important;
+  animation:rasaFeaturedEachPhoto  var(--photo-cycle-duration, 9s) cubic-bezier(.2,.72,.25,1) infinite!important;
+  animation-delay:calc(var(--photo-index,0) * 3s)!important;
+  will-change:opacity,transform,filter;
+}
+@keyframes rasaFeaturedEachPhoto{
+  0%{opacity:0;transform:translate3d(0,-30px,0) scale(.9);filter:blur(3px) brightness(.8)}
+  3%{opacity:1;transform:translate3d(0,0,0) scale(1.02);filter:blur(0) brightness(1.08)}
+  7%,27%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0) brightness(1)}
+  31%,100%{opacity:0;transform:translate3d(0,10px,0) scale(.98);filter:blur(2px) brightness(.9)}
+}
+@media(prefers-reduced-motion:reduce){
+ #business-market .business-featured-track .business-card-featured .business-card-gallery-featured img{animation:none!important;opacity:1!important;position:relative!important}
 }
 </style>
 
