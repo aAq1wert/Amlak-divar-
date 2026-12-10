@@ -708,6 +708,21 @@ body.business-market-page-open{overflow:hidden!important}
  #business-market .business-cards{grid-template-columns:1fr;gap:11px}
 }
 </style>
+
+<style id="rasa-business-photos-v1">
+#business-market .business-photo-help{display:block;color:#cbbd9e;font-size:12px;line-height:1.8;margin-top:5px}
+#business-market #businessPhotos{padding:12px;border:1px dashed #b58a3b;border-radius:12px;background:#111!important;color:#f5e6c6!important}
+#business-market .business-photo-preview,#business-market .business-admin-photos{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+#business-market .business-photo-thumb{position:relative;width:104px;min-width:0}
+#business-market .business-photo-thumb img,#business-market .business-admin-photos img{display:block;width:104px;height:86px;object-fit:cover;border:1px solid #8e6b30;border-radius:10px;background:#111}
+#business-market .business-photo-thumb button{position:absolute;top:4px;left:4px;width:25px;height:25px;border:1px solid #fff8;border-radius:50%;background:#a51e2b;color:#fff;font-size:18px;line-height:1;cursor:pointer}
+#business-market .business-photo-thumb small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#cbbd9e;font-size:10px;margin-top:3px}
+#business-market .business-card-gallery{display:flex;gap:5px;overflow-x:auto;margin:-14px -14px 12px;scroll-snap-type:x mandatory;background:#0b0b0b}
+#business-market .business-card-gallery img{flex:0 0 100%;width:100%;height:190px;object-fit:cover;scroll-snap-align:start}
+#business-market .business-card-no-photo{display:grid;place-items:center;height:125px;margin:-14px -14px 12px;background:linear-gradient(135deg,#302719,#111214);color:#e5c779;font-size:14px}
+.business-admin-photos img{width:88px!important;height:72px!important}
+@media(max-width:560px){#business-market .business-photo-thumb{width:calc(33.333% - 7px)}#business-market .business-photo-thumb img{width:100%;height:84px}#business-market .business-card-gallery img{height:210px}}
+</style>
 </head>
 <body>
 <div id="rasaSafetyNotice" class="rasa-safety-overlay" role="dialog" aria-modal="true" aria-labelledby="rasaSafetyTitle" aria-describedby="rasaSafetyText">
@@ -790,6 +805,7 @@ body.business-market-page-open{overflow:hidden!important}
         <div class="field"><label for="businessExperience">سابقه کار</label><input id="businessExperience" name="work_experience" maxlength="80" placeholder="مثلاً ۵ سال سابقه فعالیت"></div>
         <div class="field span4"><label for="businessAddress">نشانی</label><input id="businessAddress" name="address" maxlength="300" placeholder="نشانی محل کسب‌وکار"></div>
         <div class="field span4"><label for="businessDescription">توضیحات و معرفی خدمات</label><textarea id="businessDescription" name="description" maxlength="1200" placeholder="خدمات، محصولات و ویژگی‌های کسب‌وکار را معرفی کنید..."></textarea></div>
+        <div class="field span4 business-photo-field"><label for="businessPhotos">تصاویر کسب‌وکار (حداکثر ۱۰ عکس؛ هر عکس تا ۱۵ مگابایت)</label><input id="businessPhotos" name="business_photos" type="file" accept="image/*,.heic,.heif,.avif,.webp,.jpg,.jpeg,.png,.gif,.bmp,.tif,.tiff" multiple><small class="business-photo-help">از گالری یا فایل‌های گوشی انتخاب کنید. عکس‌های قابل پردازش خودکار فشرده می‌شوند؛ پیش‌نمایش را می‌توانید قبل از ارسال بررسی و حذف کنید.</small><div id="businessPhotoPreview" class="business-photo-preview" aria-live="polite"><span class="muted">هنوز عکسی انتخاب نشده است.</span></div></div>
       </div>
       <div class="actions"><button class="btn" type="submit" id="businessSubmitBtn">ارسال برای بررسی</button><span class="msg" id="businessFormMessage" role="status"></span></div>
     </form>
@@ -1103,7 +1119,59 @@ document.querySelectorAll('.listing-form:not(#tenantRequestForm)').forEach(form=
 
 /* بازار مشاغل رَسا؛ مستقل از منطق آگهی‌های ملکی */
 const BUSINESS_CATEGORIES=['رستوران و کافه','ساختمان و دکوراسیون','خودرو و حمل‌ونقل','پوشاک و مد','زیبایی و آرایشی','پزشکی و سلامت','موبایل و کامپیوتر','لوازم خانگی','آموزش و آموزشگاه','تبلیغات و بازاریابی','حقوقی و امور مالی','خدمات فنی و تعمیرات','گردشگری و اقامت','گل و گیاه و کشاورزی','ورزش و تفریح','صنایع دستی و هنر','سایر مشاغل'];
-let businessDirectoryRows=[],businessCategoryFilter='';
+let businessDirectoryRows=[],businessCategoryFilter='',businessSelectedPhotos=[];
+ const BUSINESS_PHOTO_LIMIT=10,BUSINESS_PHOTO_MAX_BYTES=15*1024*1024;
+ const BUSINESS_IMAGE_EXTENSIONS=new Set(['jpg','jpeg','png','webp','gif','avif','heic','heif','bmp','tif','tiff']);
+ function businessPhotoType(file){
+  const ext=(file.name.split('.').pop()||'').toLowerCase();
+  const known={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif',avif:'image/avif',heic:'image/heic',heif:'image/heif',bmp:'image/bmp',tif:'image/tiff',tiff:'image/tiff'};
+  return file.type&&file.type.startsWith('image/')?file.type:(known[ext]||'');
+ }
+ function renderBusinessPhotoPreview(){
+  const root=$('businessPhotoPreview');if(!root)return;
+  root.innerHTML=businessSelectedPhotos.length?businessSelectedPhotos.map((file,i)=>'<div class="business-photo-thumb"><img src="'+esc(file.previewUrl)+'" alt="پیش‌نمایش عکس '+(i+1)+'"><button type="button" data-remove-business-photo="'+i+'" aria-label="حذف عکس">×</button><small>'+esc(file.file.name)+'</small></div>').join(''):'<span class="muted">هنوز عکسی انتخاب نشده است.</span>';
+ }
+ function clearBusinessPhotos(){businessSelectedPhotos.forEach(x=>URL.revokeObjectURL(x.previewUrl));businessSelectedPhotos=[];const input=$('businessPhotos');if(input)input.value='';renderBusinessPhotoPreview();}
+ $('businessPhotos').addEventListener('change',e=>{
+  const incoming=Array.from(e.target.files||[]);let errors=[];
+  for(const file of incoming){
+   if(businessSelectedPhotos.length>=BUSINESS_PHOTO_LIMIT){errors.push('حداکثر ۱۰ عکس قابل انتخاب است.');break;}
+   const type=businessPhotoType(file),ext=(file.name.split('.').pop()||'').toLowerCase();
+   if(!type||!BUSINESS_IMAGE_EXTENSIONS.has(ext)){errors.push(file.name+': فرمت تصویر پشتیبانی نمی‌شود.');continue;}
+   if(file.size>BUSINESS_PHOTO_MAX_BYTES){errors.push(file.name+': حجم عکس بیشتر از ۱۵ مگابایت است.');continue;}
+   businessSelectedPhotos.push({file,previewUrl:URL.createObjectURL(file),type});
+  }
+  e.target.value='';renderBusinessPhotoPreview();$('businessFormMessage').textContent=errors.join(' ');
+ });
+ $('businessPhotoPreview').addEventListener('click',e=>{const b=e.target.closest('[data-remove-business-photo]');if(!b)return;const i=Number(b.dataset.removeBusinessPhoto);if(!Number.isInteger(i)||!businessSelectedPhotos[i])return;URL.revokeObjectURL(businessSelectedPhotos[i].previewUrl);businessSelectedPhotos.splice(i,1);renderBusinessPhotoPreview();});
+ async function compressBusinessPhoto(file,type){
+  if(type==='image/gif'||type==='image/heic'||type==='image/heif')return {file,type,ext:(file.name.split('.').pop()||'jpg').toLowerCase()};
+  try{
+   let bitmap;
+   if(window.createImageBitmap)bitmap=await createImageBitmap(file);
+   else bitmap=await new Promise((resolve,reject)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('خواندن تصویر ممکن نشد'))};img.src=url});
+   const maxSide=1900,scale=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height));
+   const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+   const ctx=canvas.getContext('2d',{alpha:false});ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);if(bitmap.close)bitmap.close();
+   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',.84));if(!blob)throw new Error('فشرده‌سازی تصویر انجام نشد');
+   return {file:new File([blob],'business-'+Date.now()+'.webp',{type:'image/webp'}),type:'image/webp',ext:'webp'};
+  }catch(err){return {file,type,ext:(file.name.split('.').pop()||'jpg').toLowerCase()};}
+ }
+ async function uploadBusinessPhotos(userId){
+  const urls=[],paths=[];
+  try{
+   for(let i=0;i<businessSelectedPhotos.length;i++){
+    const item=businessSelectedPhotos[i],prepared=await compressBusinessPhoto(item.file,item.type);
+    const safeExt=prepared.ext.replace(/[^a-z0-9]/g,'')||'img';
+    const path=userId+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,10)+'.'+safeExt;
+    const {error}=await db.storage.from('business-photos').upload(path,prepared.file,{cacheControl:'31536000',contentType:prepared.type,upsert:false});
+    if(error)throw error;
+    paths.push(path);urls.push(db.storage.from('business-photos').getPublicUrl(path).data.publicUrl);
+    $('businessFormMessage').textContent='در حال بارگذاری عکس‌ها… '+(i+1)+' از '+businessSelectedPhotos.length;
+   }
+   return {urls,paths};
+  }catch(error){if(paths.length)await db.storage.from('business-photos').remove(paths);throw error;}
+ }
 function renderBusinessCategoryOptions(query=''){
  const root=$('businessCategoryOptions');if(!root)return;
  const q=normalizeSearch(query);
@@ -1115,13 +1183,13 @@ function renderBusinessDirectory(){
  const q=normalizeSearch($('businessSearch')?.value||'');
  const rows=businessDirectoryRows.filter(b=>(!businessCategoryFilter||b.category===businessCategoryFilter)&&(!q||normalizeSearch([b.business_name,b.category,b.area,b.address,b.description].join(' ')).includes(q)));
  $('businessMarketStatus').textContent=rows.length?rows.length.toLocaleString('fa-IR')+' کسب‌وکار تأییدشده':'در این جست‌وجو کسب‌وکاری پیدا نشد.';
- root.innerHTML=rows.length?rows.map(b=>'<article class="business-card"><h3>'+esc(b.business_name)+'</h3><span class="business-category-chip">'+esc(b.category)+'</span>'+(b.description?'<p>'+esc(b.description)+'</p>':'')+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+(b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+'<a class="business-call" href="tel:'+esc(b.phone)+'">تماس با کسب‌وکار</a></article>').join(''):'<div class="empty">هنوز کسب‌وکار تأییدشده‌ای در این دسته ثبت نشده است. شما می‌توانید اولین معرفی را ثبت کنید.</div>';
+ root.innerHTML=rows.length?rows.map(b=>'<article class="business-card">'+(Array.isArray(b.image_urls)&&b.image_urls.length?'<div class="business-card-gallery">'+b.image_urls.map((url,i)=>'<img src="'+esc(url)+'" alt="'+esc(b.business_name)+' - تصویر '+(i+1)+'" loading="lazy">').join('')+'</div>':'<div class="business-card-no-photo">🏪 تصویر کسب‌وکار ثبت نشده</div>')+'<h3>'+esc(b.business_name)+'</h3><span class="business-category-chip">'+esc(b.category)+'</span>'+(b.description?'<p>'+esc(b.description)+'</p>':'')+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+(b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+'<a class="business-call" href="tel:'+esc(b.phone)+'">تماس با کسب‌وکار</a></article>').join(''):'<div class="empty">هنوز کسب‌وکار تأییدشده‌ای در این دسته ثبت نشده است. شما می‌توانید اولین معرفی را ثبت کنید.</div>';
 }
 async function loadBusinessDirectory(){
  const root=$('businessDirectoryCards');if(!root)return;
  if(!db){root.innerHTML='<div class="empty">اتصال پایگاه داده در دسترس نیست.</div>';$('businessMarketStatus').textContent='اتصال برقرار نیست';return}
  $('businessMarketStatus').textContent='در حال دریافت کسب‌وکارها…';
- const {data,error}=await db.from('business_directory').select('id,business_name,category,phone,area,address,work_experience,description,created_at').eq('approval_status','approved').eq('is_active',true).order('created_at',{ascending:false}).limit(100);
+ const {data,error}=await db.from('business_directory').select('id,business_name,category,phone,area,address,work_experience,description,image_urls,created_at').eq('approval_status','approved').eq('is_active',true).order('created_at',{ascending:false}).limit(100);
  if(error){root.innerHTML='<div class="empty">دریافت فهرست مشاغل ناموفق بود. تنظیمات جدول بازار مشاغل را بررسی کنید.</div>';$('businessMarketStatus').textContent='خطا در دریافت اطلاعات';return}
  businessDirectoryRows=data||[];renderBusinessDirectory();
 }
@@ -1145,17 +1213,20 @@ $('businessRegisterForm').addEventListener('submit',async e=>{
  if(!session){msg.textContent='برای ثبت کسب‌وکار ابتدا وارد حساب کاربری خود شوید.';const fab=$('rasa-member-fab');if(fab)fab.click();return}
  const phone=faNum(form.elements.phone.value).replace(/[^0-9]/g,'');
  if(!/^09[0-9]{9}$/.test(phone)){msg.textContent='شماره تماس باید ۱۱ رقم و با ۰۹ شروع شود.';return}
- const payload={owner_id:session.user.id,business_name:form.elements.business_name.value.trim(),category:form.elements.category.value,contact_name:form.elements.contact_name.value.trim(),phone,area:form.elements.area.value.trim()||null,address:form.elements.address.value.trim()||null,work_experience:form.elements.work_experience.value.trim()||null,description:form.elements.description.value.trim()||null};
- btn.disabled=true;msg.textContent='در حال ارسال درخواست…';
- const {error}=await db.from('business_directory').insert(payload);
- if(error){msg.textContent='ثبت درخواست انجام نشد: '+error.message;btn.disabled=false;return}
- form.reset();msg.textContent='درخواست شما ثبت شد و پس از بررسی مدیر در بازار مشاغل نمایش داده می‌شود.';btn.disabled=false;setBusinessRegisterOpen(false);
+ btn.disabled=true;let uploaded=null;msg.textContent='در حال آماده‌سازی اطلاعات…';
+  try{
+   uploaded=await uploadBusinessPhotos(session.user.id);
+   const payload={owner_id:session.user.id,business_name:form.elements.business_name.value.trim(),category:form.elements.category.value,contact_name:form.elements.contact_name.value.trim(),phone,area:form.elements.area.value.trim()||null,address:form.elements.address.value.trim()||null,work_experience:form.elements.work_experience.value.trim()||null,description:form.elements.description.value.trim()||null,image_urls:uploaded.urls};
+   const {error}=await db.from('business_directory').insert(payload);if(error)throw error;
+   form.reset();clearBusinessPhotos();msg.textContent='درخواست شما همراه با '+uploaded.urls.length+' عکس ثبت شد و پس از بررسی مدیر در بازار مشاغل نمایش داده می‌شود.';setBusinessRegisterOpen(false);
+  }catch(error){if(uploaded?.paths?.length)await db.storage.from('business-photos').remove(uploaded.paths);msg.textContent='ثبت درخواست انجام نشد: '+error.message;}
+  finally{btn.disabled=false;}
 });
 async function loadBusinessPending(){
  const root=$('businessPendingList');if(!root||!adminUser)return;
- const {data,error}=await db.from('business_directory').select('id,business_name,category,contact_name,phone,area,address,work_experience,description,approval_status,created_at').order('created_at',{ascending:false}).limit(200);
+ const {data,error}=await db.from('business_directory').select('id,business_name,category,contact_name,phone,area,address,work_experience,description,image_urls,approval_status,created_at').order('created_at',{ascending:false}).limit(200);
  if(error){root.textContent='خطا در دریافت درخواست‌های کسب‌وکار: '+error.message;return}
- root.innerHTML=(data||[]).length?(data||[]).map(b=>'<div class="adminrow"><div style="min-width:220px;flex:1"><h3>'+esc(b.business_name)+' · '+esc(b.category)+'</h3><div class="meta">مسئول: '+esc(b.contact_name)+' · <a href="tel:'+esc(b.phone)+'">'+esc(b.phone)+'</a> · '+esc(b.area||'محدوده ثبت نشده')+'</div><div class="meta">سابقه کار: '+esc(b.work_experience||'ثبت نشده')+' · وضعیت: '+esc(b.approval_status)+' · '+esc(new Date(b.created_at).toLocaleString('fa-IR'))+'</div><p class="desc">'+esc(b.description||'بدون توضیحات')+'</p></div><div class="adminactions"><button class="btn small" data-business-review="approved" data-id="'+b.id+'">تأیید و انتشار</button><button class="btn red small" data-business-review="rejected" data-id="'+b.id+'">رد درخواست</button></div></div>').join(''):'<p class="muted">درخواست ثبت کسب‌وکاری وجود ندارد.</p>';
+ root.innerHTML=(data||[]).length?(data||[]).map(b=>'<div class="adminrow"><div style="min-width:220px;flex:1"><h3>'+esc(b.business_name)+' · '+esc(b.category)+'</h3><div class="meta">مسئول: '+esc(b.contact_name)+' · <a href="tel:'+esc(b.phone)+'">'+esc(b.phone)+'</a> · '+esc(b.area||'محدوده ثبت نشده')+'</div><div class="meta">سابقه کار: '+esc(b.work_experience||'ثبت نشده')+' · وضعیت: '+esc(b.approval_status)+' · '+esc(new Date(b.created_at).toLocaleString('fa-IR'))+'</div><p class="desc">'+esc(b.description||'بدون توضیحات')+'</p>'+(Array.isArray(b.image_urls)&&b.image_urls.length?'<div class="business-admin-photos">'+b.image_urls.map((url,i)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener"><img src="'+esc(url)+'" alt="تصویر '+(i+1)+'"></a>').join('')+'</div>':'<div class="meta">بدون تصویر</div>')+'</div><div class="adminactions"><button class="btn small" data-business-review="approved" data-id="'+b.id+'">تأیید و انتشار</button><button class="btn red small" data-business-review="rejected" data-id="'+b.id+'">رد درخواست</button></div></div>').join(''):'<p class="muted">درخواست ثبت کسب‌وکاری وجود ندارد.</p>';
 }
 $('businessPendingList').addEventListener('click',async e=>{
  const b=e.target.closest('button[data-business-review]');if(!b||!adminUser)return;
