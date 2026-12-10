@@ -3658,4 +3658,34 @@ html body .nav > button:hover{
 }
 </style>
 
+
+<style id="rasa-featured-looping-text-v12">
+/* تمام نوشته‌های آگهی منتخب از بالا وارد می‌شوند و چرخه ورودشان پیوسته تکرار می‌شود */
+#business-market .business-featured-track .business-card-featured .business-card-content > *{
+  opacity:0;
+  animation:rasaFeaturedTextLoop 5.8s cubic-bezier(.2,.72,.25,1) infinite!important;
+}
+#business-market .business-featured-track .business-card-featured .business-card-content > :nth-child(1){animation-delay:0s!important}
+#business-market .business-featured-track .business-card-featured .business-card-content > :nth-child(2){animation-delay:.38s!important}
+#business-market .business-featured-track .business-card-featured .business-card-content > :nth-child(3){animation-delay:.76s!important}
+#business-market .business-featured-track .business-card-featured .business-card-content > :nth-child(4){animation-delay:1.14s!important}
+#business-market .business-featured-track .business-card-featured .business-card-content > :nth-child(5){animation-delay:1.52s!important}
+#business-market .business-featured-track .business-card-featured .business-card-content h3{
+  animation:rasaFeaturedTextLoop 5.8s cubic-bezier(.2,.72,.25,1) 0s infinite!important;
+}
+@keyframes rasaFeaturedTextLoop{
+  0%{opacity:0;transform:translate3d(0,-42px,0);filter:blur(3px)}
+  14%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+  76%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+  91%{opacity:0;transform:translate3d(0,16px,0);filter:blur(2px)}
+  100%{opacity:0;transform:translate3d(0,-42px,0);filter:blur(3px)}
+}
+@media(prefers-reduced-motion:reduce){
+ #business-market .business-featured-track .business-card-featured .business-card-content > *,
+ #business-market .business-featured-track .business-card-featured .business-card-content h3{
+  animation:none!important;opacity:1!important;transform:none!important;filter:none!important;
+ }
+}
+</style>
+
 </body></html>
