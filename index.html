@@ -1274,7 +1274,7 @@ function renderBusinessCategoryOptions(query=''){
  root.innerHTML=rows.map(x=>'<button type="button" class="business-category-option" data-business-category="'+esc(x)+'" aria-pressed="'+(businessCategoryFilter===x)+'">'+esc(x)+(businessCategoryFilter===x?'　✓':'')+'</button>').join('')||'<p class="muted">دسته‌بندی پیدا نشد.</p>';
 }
 function businessDirectoryCardMarkup(b,featured){
-  const imageList=Array.isArray(b.image_urls)?b.image_urls.filter(url=>typeof url==='string'&&/^https?:\\/\\//i.test(url)).slice(0,20):[];
+  const imageList=Array.isArray(b.image_urls)?b.image_urls.filter(url=>typeof url==='string'&&/^https?:\/\//i.test(url)).slice(0,20):[];
   const photos=imageList.length?(featured
     ?'<div class="business-card-gallery business-card-gallery-featured" style="--photo-count:'+imageList.length+';--photo-cycle-duration:'+(imageList.length*3)+'s">'+imageList.map((url,i)=>'<img src="'+esc(url)+'" alt="'+esc(b.business_name)+' - تصویر '+(i+1)+'" loading="lazy" style="--photo-index:'+i+'">').join('')+'</div>'
     :'<div class="business-card-gallery">'+imageList.map((url,i)=>'<img src="'+esc(url)+'" alt="'+esc(b.business_name)+' - تصویر '+(i+1)+'" loading="lazy">').join('')+'</div>'
