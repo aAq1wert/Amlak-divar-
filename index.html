@@ -3357,4 +3357,31 @@ html body .nav > button:hover{
 }
 </style>
 
+
+<style id="rasa-featured-size-step-v8">
+/* یک پله افزایش اندازه برای تنظیم نهایی جایگاه منتخب */
+#business-market .business-featured-track .business-card-featured{
+  min-height:246px!important;
+  grid-template-columns:minmax(0,41%) minmax(0,1fr)!important;
+  gap:12px!important;
+}
+#business-market .business-featured-track .business-card-featured > .business-card-media,
+#business-market .business-featured-track .business-card-featured > .business-card-media > .business-card-gallery,
+#business-market .business-featured-track .business-card-featured > .business-card-media img{
+  min-height:224px!important;height:224px!important;
+}
+@media(max-width:560px){
+ #business-market .business-featured-track .business-card-featured{
+  min-height:218px!important;max-height:232px!important;
+  grid-template-columns:minmax(0,40%) minmax(0,1fr)!important;
+  gap:9px!important;padding:8px!important;
+ }
+ #business-market .business-featured-track .business-card-featured > .business-card-media,
+ #business-market .business-featured-track .business-card-featured > .business-card-media > .business-card-gallery,
+ #business-market .business-featured-track .business-card-featured > .business-card-media img{
+  min-height:198px!important;height:198px!important;max-height:198px!important;
+ }
+}
+</style>
+
 </body></html>
