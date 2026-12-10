@@ -859,6 +859,53 @@ body.business-register-page-open{overflow:hidden!important}
   }
 }
 </style>
+
+<style id="rasa-featured-badge-orbit-v1">
+/* نشان اختصاصی آگهی منتخب؛ فقط روی کارت منتخب و بدون تغییر ابعاد یا چیدمان */
+#business-market .business-featured-track .business-card-featured{position:relative!important}
+#business-market .business-featured-track .business-card-featured .business-featured-badge{
+  position:absolute!important;top:9px!important;right:9px!important;z-index:35!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;
+  min-height:29px!important;padding:4px 11px!important;border:1px solid #ffe6a0!important;border-radius:999px!important;
+  background:linear-gradient(135deg,#fff1bd 0%,#eac15e 35%,#b77a19 72%,#f8df98 100%)!important;
+  color:#241707!important;font-size:11px!important;font-weight:900!important;line-height:1.35!important;
+  white-space:nowrap!important;box-shadow:0 3px 0 #69440e,0 5px 13px #000b,0 0 12px #f4c85b88,inset 0 1px 3px #fff!important;
+  isolation:isolate!important;overflow:visible!important;pointer-events:none!important;
+}
+#business-market .business-featured-track .business-card-featured .business-featured-badge::before{
+  content:""!important;position:absolute!important;inset:-3px!important;z-index:-1!important;border-radius:inherit!important;
+  padding:2px!important;background:conic-gradient(from 0deg,transparent 0 245deg,#b87918 265deg,#fff9d8 286deg,#ffd45f 305deg,#fff 318deg,#c58a27 337deg,transparent 360deg)!important;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+  -webkit-mask-composite:xor!important;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+  mask-composite:exclude!important;filter:drop-shadow(0 0 4px #f2c65cbb)!important;
+  animation:rasaFeaturedBadgeOrbit 3.8s linear infinite!important;
+}
+#business-market .business-featured-track .business-card-featured .business-featured-badge::after{
+  content:""!important;position:absolute!important;inset:1px!important;border-radius:inherit!important;z-index:0!important;
+  background:linear-gradient(110deg,transparent 25%,#fff9d988 47%,#fff 51%,#fff0 68%)!important;
+  background-size:230% 100%!important;animation:rasaFeaturedBadgeShine 3.6s ease-in-out infinite!important;
+  pointer-events:none!important;mix-blend-mode:screen!important;
+}
+#business-market .business-featured-track .business-card-featured .business-featured-crown{
+  position:absolute!important;top:-12px!important;right:12px!important;z-index:2!important;
+  color:#ffe49a!important;font-size:16px!important;line-height:1!important;
+  filter:drop-shadow(0 1px 2px #6c430d) drop-shadow(0 0 5px #f2c65c)!important;
+}
+#business-market .business-featured-track .business-card-featured .business-featured-badge-text{position:relative!important;z-index:2!important}
+@keyframes rasaFeaturedBadgeOrbit{to{transform:rotate(360deg)}}
+@keyframes rasaFeaturedBadgeShine{0%,55%,100%{background-position:120% 50%}78%{background-position:-30% 50%}}
+@media(max-width:560px){
+ #business-market .business-featured-track .business-card-featured .business-featured-badge{
+  top:7px!important;right:7px!important;min-height:26px!important;padding:3px 8px!important;font-size:9px!important;gap:3px!important
+ }
+ #business-market .business-featured-track .business-card-featured .business-featured-crown{top:-10px!important;right:9px!important;font-size:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #business-market .business-featured-track .business-card-featured .business-featured-badge::before,
+ #business-market .business-featured-track .business-card-featured .business-featured-badge::after{animation:none!important}
+}
+</style>
+
 </head>
 <body>
 <div id="rasaSafetyNotice" class="rasa-safety-overlay" role="dialog" aria-modal="true" aria-labelledby="rasaSafetyTitle" aria-describedby="rasaSafetyText">
@@ -1361,7 +1408,7 @@ function businessDirectoryCardMarkup(b,featured){
     :'<div class="business-card-gallery">'+imageList.map((url,i)=>'<img src="'+esc(url)+'" alt="'+esc(b.business_name)+' - تصویر '+(i+1)+'" loading="lazy">').join('')+'</div>'
   ):'<div class="business-card-no-photo">🏪</div>';
   const repostButton=featured?'':businessDirectoryRepostButton(b);
-  return '<article class="business-card '+(featured?'business-card-featured':'business-card-compact')+'"><div class="business-card-media">'+photos+'</div><div class="business-card-content"><h3>'+esc(b.business_name)+'</h3><span class="business-category-chip">'+esc(b.category)+'</span>'+(b.description?'<p>'+esc(b.description)+'</p>':'')+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+(featured&&b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+'<a class="business-call" href="tel:'+esc(b.phone)+'">تماس</a>'+repostButton+'</div></article>';
+  return '<article class="business-card '+(featured?'business-card-featured':'business-card-compact')+'">'+(featured?'<span class="business-featured-badge" aria-label="آگهی منتخب"><span class="business-featured-crown" aria-hidden="true">♛</span><span class="business-featured-badge-text">★ آگهی منتخب</span></span>':'')+'<div class="business-card-media">'+photos+'</div><div class="business-card-content"><h3>'+esc(b.business_name)+'</h3><span class="business-category-chip">'+esc(b.category)+'</span>'+(b.description?'<p>'+esc(b.description)+'</p>':'')+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+(featured&&b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+'<a class="business-call" href="tel:'+esc(b.phone)+'">تماس</a>'+repostButton+'</div></article>';
 }
  const BUSINESS_DEMO_ADS = [
   {name:'رستوران سنتی بهشت',category:'رستوران و کافه',area:'یزد',description:'فضایی دلنشین برای تجربه غذاهای سنتی و ایرانی.',image:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=640&q=80'},
