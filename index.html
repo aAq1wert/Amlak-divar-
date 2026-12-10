@@ -3014,4 +3014,66 @@ html body .nav > button:hover{
 })();
 </script>
 
+
+<style id="rasa-featured-text-motion-v1">
+/* آگهی منتخب: ورود پرتابی + درخشش طلایی + شناوری سه‌بعدی */
+#business-market .business-featured-track .business-card-featured .business-card-content{
+  transform-origin:center right;
+  animation:rasaFeaturedFloat 3.2s ease-in-out 1s infinite;
+  will-change:transform;
+}
+#business-market .business-featured-track .business-card-featured .business-card-content > *{
+  animation:rasaFeaturedLaunch .82s cubic-bezier(.18,.78,.22,1) both;
+}
+#business-market .business-featured-track .business-card-featured .business-card-content > :nth-child(1){animation-delay:.08s}
+#business-market .business-featured-track .business-card-featured .business-card-content > :nth-child(2){animation-delay:.19s}
+#business-market .business-featured-track .business-card-featured .business-card-content > :nth-child(3){animation-delay:.30s}
+#business-market .business-featured-track .business-card-featured .business-card-content > :nth-child(4){animation-delay:.41s}
+#business-market .business-featured-track .business-card-featured .business-card-content > :nth-child(5){animation-delay:.52s}
+#business-market .business-featured-track .business-card-featured .business-card-content h3{
+  color:#ffe7a5;
+  background:linear-gradient(105deg,#f8dfa0 0%,#fff7d6 23%,#c18a27 42%,#fff0b5 58%,#f8dfa0 78%);
+  background-size:230% 100%;
+  background-position:100% 50%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 2px #c18a2755);
+  animation:rasaFeaturedLaunch .82s cubic-bezier(.18,.78,.22,1) .08s both,rasaFeaturedShine 5.2s ease-in-out 1.15s infinite;
+}
+@keyframes rasaFeaturedLaunch{
+  from{opacity:0;transform:translate3d(27px,0,0) scale(.97);filter:blur(2px)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+}
+@keyframes rasaFeaturedShine{
+  0%,55%,100%{background-position:100% 50%}
+  72%{background-position:0% 50%}
+}
+@keyframes rasaFeaturedFloat{
+  0%,100%{transform:translate3d(0,0,0) perspective(500px) rotateX(0)}
+  50%{transform:translate3d(0,-2px,0) perspective(500px) rotateX(.7deg)}
+}
+/* با لمس یا نگه‌داشتن کارت، حرکت متوقف می‌شود تا متن خوانا بماند */
+#business-market .business-featured-track .business-card-featured:is(:hover,:active,:focus-within) .business-card-content,
+#business-market .business-featured-track .business-card-featured:is(:hover,:active,:focus-within) .business-card-content > *,
+#business-market .business-featured-track .business-card-featured:is(:hover,:active,:focus-within) .business-card-content h3{
+  animation-play-state:paused;
+}
+@media(hover:none){
+  #business-market .business-featured-track .business-card-featured:active .business-card-content,
+  #business-market .business-featured-track .business-card-featured:active .business-card-content > *,
+  #business-market .business-featured-track .business-card-featured:active .business-card-content h3{animation-play-state:paused}
+}
+@media(prefers-reduced-motion:reduce){
+  #business-market .business-featured-track .business-card-featured .business-card-content,
+  #business-market .business-featured-track .business-card-featured .business-card-content > *,
+  #business-market .business-featured-track .business-card-featured .business-card-content h3{
+    animation:none!important;transform:none!important;filter:none!important;opacity:1!important
+  }
+  #business-market .business-featured-track .business-card-featured .business-card-content h3{
+    color:#ffe7a5;-webkit-text-fill-color:#ffe7a5;background:none
+  }
+}
+</style>
+
 </body></html>
