@@ -2572,4 +2572,91 @@ html body .nav > button:hover{
  #business-market .business-card-featured .business-card-media{height:145px!important}
 }
 </style>
+
+<style id="rasa-business-photo-viewer-v1">
+#business-market .business-card-media img{cursor:zoom-in}
+#rasaBusinessPhotoViewer[hidden]{display:none!important}
+#rasaBusinessPhotoViewer{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.96);color:#fff;touch-action:pan-y}
+#rasaBusinessPhotoViewer .rbpv-shell{position:relative;width:min(100%,1100px);height:min(92dvh,900px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+#rasaBusinessPhotoViewer .rbpv-top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;z-index:2}
+#rasaBusinessPhotoViewer .rbpv-count{padding:7px 12px;border:1px solid #ffffff35;border-radius:22px;background:#171717;color:#f4d58d;font-size:13px}
+#rasaBusinessPhotoViewer button{width:42px;height:42px;border:1px solid #d6ad5b;border-radius:50%;background:#171717;color:#ffe4a0;font-size:25px;line-height:1;cursor:pointer}
+#rasaBusinessPhotoViewer .rbpv-close{font-size:28px}
+#rasaBusinessPhotoViewer .rbpv-stage{width:100%;height:100%;display:flex;align-items:center;justify-content:center;min-height:0}
+#rasaBusinessPhotoViewer .rbpv-image{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:8px;user-select:none;-webkit-user-drag:none}
+#rasaBusinessPhotoViewer .rbpv-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;box-shadow:0 3px 14px #0009}
+#rasaBusinessPhotoViewer .rbpv-prev{right:8px}
+#rasaBusinessPhotoViewer .rbpv-next{left:8px}
+#rasaBusinessPhotoViewer .rbpv-caption{max-width:90%;color:#e9dfc9;font-size:12px;text-align:center}
+@media(max-width:560px){
+ #rasaBusinessPhotoViewer{padding:8px}
+ #rasaBusinessPhotoViewer .rbpv-shell{height:94dvh}
+ #rasaBusinessPhotoViewer .rbpv-nav{width:38px;height:38px}
+ #rasaBusinessPhotoViewer .rbpv-prev{right:2px}
+ #rasaBusinessPhotoViewer .rbpv-next{left:2px}
+}
+</style>
+<div id="rasaBusinessPhotoViewer" hidden aria-modal="true" role="dialog" aria-label="نمایش تصاویر آگهی">
+ <div class="rbpv-shell">
+  <div class="rbpv-top"><span class="rbpv-count" id="rbpvCount">۱ از ۱</span><button type="button" class="rbpv-close" id="rbpvClose" aria-label="بستن">×</button></div>
+  <button type="button" class="rbpv-nav rbpv-prev" id="rbpvPrev" aria-label="تصویر قبلی">‹</button>
+  <div class="rbpv-stage"><img class="rbpv-image" id="rbpvImage" alt="تصویر آگهی"></div>
+  <button type="button" class="rbpv-nav rbpv-next" id="rbpvNext" aria-label="تصویر بعدی">›</button>
+  <div class="rbpv-caption" id="rbpvCaption">برای دیدن تصاویر دیگر، صفحه را به چپ یا راست بکشید.</div>
+ </div>
+</div>
+<script id="rasa-business-photo-viewer-script-v1">
+(function(){
+ const viewer=document.getElementById('rasaBusinessPhotoViewer');
+ const image=document.getElementById('rbpvImage');
+ const count=document.getElementById('rbpvCount');
+ const caption=document.getElementById('rbpvCaption');
+ if(!viewer||!image)return;
+ let photos=[],index=0,startX=0,startY=0,previousFocus=null;
+ const fa=n=>Number(n).toLocaleString('fa-IR');
+ function show(){
+  if(!photos.length)return;
+  image.src=photos[index].src;
+  image.alt=photos[index].alt||'تصویر آگهی';
+  count.textContent=fa(index+1)+' از '+fa(photos.length);
+  caption.textContent=photos.length>1?'برای دیدن تصاویر دیگر، صفحه را به چپ یا راست بکشید.':'تصویر آگهی';
+  document.getElementById('rbpvPrev').hidden=photos.length<2;
+  document.getElementById('rbpvNext').hidden=photos.length<2;
+ }
+ function open(img){
+  const card=img.closest('.business-card');
+  const media=img.closest('.business-card-media');
+  photos=Array.from(media?.querySelectorAll('img')||[img]).map(el=>({src:el.currentSrc||el.src,alt:el.alt}));
+  index=Math.max(0,photos.findIndex(p=>p.src===(img.currentSrc||img.src)));
+  previousFocus=document.activeElement;
+  viewer.hidden=false;document.body.style.overflow='hidden';show();
+  document.getElementById('rbpvClose').focus();
+ }
+ function close(){
+  viewer.hidden=true;document.body.style.overflow='';
+  photos=[];if(previousFocus&&previousFocus.focus)previousFocus.focus();
+ }
+ function move(step){if(photos.length<2)return;index=(index+step+photos.length)%photos.length;show()}
+ document.addEventListener('click',e=>{
+  const img=e.target.closest('#business-market .business-card-media img');
+  if(img){e.preventDefault();open(img);return}
+  if(e.target.closest('#rbpvClose')){close();return}
+  if(e.target.closest('#rbpvPrev')){move(-1);return}
+  if(e.target.closest('#rbpvNext')){move(1);return}
+  if(e.target===viewer)close();
+ });
+ viewer.addEventListener('touchstart',e=>{if(!e.touches.length)return;startX=e.touches[0].clientX;startY=e.touches[0].clientY},{passive:true});
+ viewer.addEventListener('touchend',e=>{
+  if(!e.changedTouches.length)return;
+  const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))move(dx<0?1:-1);
+ },{passive:true});
+ document.addEventListener('keydown',e=>{
+  if(viewer.hidden)return;
+  if(e.key==='Escape')close();
+  else if(e.key==='ArrowLeft')move(1);
+  else if(e.key==='ArrowRight')move(-1);
+ });
+})();
+</script>
 </body></html>
