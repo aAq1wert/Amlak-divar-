@@ -4105,9 +4105,9 @@ html body .nav > button:hover{
 #rasa-featured-voice-controls label{font-weight:800}
 @media(max-width:420px){#rasa-featured-voice-controls{font-size:10px!important}#rasaFeaturedVoiceStatus{width:100%;text-align:center}}
 </style>
-<script id="rasa-featured-voice-engine-v7">
+<script id="rasa-featured-voice-engine-v8">
 (function(){
- if(window.__rasaFeaturedVoiceReadyV7)return;window.__rasaFeaturedVoiceReadyV7=true;
+ if(window.__rasaFeaturedVoiceReadyV8)return;window.__rasaFeaturedVoiceReadyV8=true;
  const toggle=document.getElementById('rasaFeaturedVoiceToggle');
  const slider=document.getElementById('rasaFeaturedVoiceVolume');
  const value=document.getElementById('rasaFeaturedVoiceVolumeValue');
@@ -4115,67 +4115,38 @@ html body .nav > button:hover{
  const track=document.getElementById('businessFeaturedCards');
  if(!toggle||!slider||!track||!status)return;
  const clips=['./ai_sada_output%20(23).mp3','./ai_sada_output%20(24).mp3'];
- let enabled=false,volume=1,nextClip=0,lastTitle='',currentTitle='',introAudio=new Audio(),titleAudio=null,playTimer=null,titleTimer=null,mode='intro';
+ let enabled=false,volume=1,nextClip=0,lastTitle='',introAudio=new Audio(),playTimer=null;
  try{const saved=localStorage.getItem('rasaFeaturedVoiceVolume');if(saved!==null)volume=Math.max(0,Math.min(1,Number(saved)));}catch(e){}
  slider.value=String(volume);value.textContent=Math.round(volume*100).toLocaleString('fa-IR')+'٪';introAudio.preload='auto';introAudio.volume=volume;
- function stopAll(){[introAudio,titleAudio].forEach(a=>{if(a)try{a.pause();a.currentTime=0;}catch(e){}});if('speechSynthesis'in window)try{speechSynthesis.cancel();}catch(e){}}
- function getTitle(){const h=track.querySelector('.business-card-featured .business-card-content h3');return h?(h.innerText||h.textContent||'').replace(/\s+/g,' ').trim():'';}
- function nativeSpeech(){
-  if(!enabled||!currentTitle)return;
-  if(!('speechSynthesis'in window)){status.textContent='صدای فارسی این مرورگر در دسترس نیست؛ عنوان: '+currentTitle;return;}
-  const voices=speechSynthesis.getVoices()||[];
-  const voice=voices.find(v=>(v.lang||'').toLowerCase().startsWith('fa'))||null;
-  try{
-   speechSynthesis.cancel();
-   const u=new SpeechSynthesisUtterance(currentTitle);u.lang=voice?.lang||'fa-IR';if(voice)u.voice=voice;u.volume=volume;u.rate=.88;
-   u.onstart=()=>{if(enabled)status.textContent='صدای عنوان شروع شد: '+currentTitle;};
-   u.onend=()=>{if(enabled)status.textContent='خواندن عنوان تمام شد: '+currentTitle;};
-   u.onerror=()=>{if(enabled)status.textContent='صدای گوشی نتوانست عنوان را بخواند؛ موتور فارسی گوشی را بررسی کن: '+currentTitle;};
-   speechSynthesis.speak(u);
-  }catch(e){status.textContent='خواندن عنوان ممکن نشد: '+currentTitle;}
- }
- function speakTitle(){
-  if(!enabled||!currentTitle)return;
-  mode='title';clearTimeout(titleTimer);
-  const title=currentTitle.slice(0,160);
-  const url='https://translate.google.com/translate_tts?ie=UTF-8&client=gtx&tl=fa&q='+encodeURIComponent(title);
-  status.textContent='در حال آماده‌سازی خواندن عنوان: '+title;
-  titleAudio=new Audio();titleAudio.preload='auto';titleAudio.volume=volume;
-  let started=false,finished=false;
-  titleAudio.addEventListener('playing',()=>{started=true;if(enabled)status.textContent='در حال خواندن عنوان کسب‌وکار: '+title;},{once:true});
-  titleAudio.addEventListener('ended',()=>{finished=true;if(enabled)status.textContent='عنوان کسب‌وکار خوانده شد: '+title;},{once:true});
-  titleAudio.addEventListener('error',()=>{if(enabled&&!started)nativeSpeech();},{once:true});
-  titleTimer=setTimeout(()=>{if(enabled&&!started&&!finished){try{titleAudio.pause();}catch(e){}nativeSpeech();}},7000);
-  titleAudio.src=url;
-  titleAudio.play().catch(()=>{if(enabled)nativeSpeech();});
- }
+ function stopAudio(){try{introAudio.pause();introAudio.currentTime=0;}catch(e){}}
+ function getTitle(){const h=track.querySelector('.business-card-featured .business-card-content h3');return h?(h.innerText||h.textContent||'').replace(/\\s+/g,' ').trim():'';}
  function playIntro(force){
   if(!enabled)return;
   const title=getTitle();
   if(!force&&(!title||title===lastTitle))return;
-  if(title){lastTitle=title;currentTitle=title;}else{currentTitle='';status.textContent='عنوان آگهی منتخب هنوز دریافت نشده است';return;}
+  if(title)lastTitle=title;
   clearTimeout(playTimer);
   playTimer=setTimeout(()=>{
-   if(!enabled)return;stopAll();mode='intro';
+   if(!enabled)return;stopAudio();
    introAudio.src=clips[nextClip%clips.length];nextClip++;introAudio.volume=volume;
-   status.textContent='ابتدا صدای گوینده، سپس عنوان: '+currentTitle;
-   introAudio.play().catch(()=>{if(enabled)status.textContent='فایل صدای گوینده پخش نشد؛ عنوان شناسایی شد: '+currentTitle;});
+   status.textContent='در حال پخش صدای گوینده آگهی منتخب';
+   introAudio.play().catch(()=>{if(enabled)status.textContent='پخش فایل صدای گوینده ممکن نشد';});
   },180);
  }
- introAudio.addEventListener('ended',()=>{if(enabled&&mode==='intro')speakTitle();});
- introAudio.addEventListener('error',()=>{if(enabled&&mode==='intro')speakTitle();});
+ introAudio.addEventListener('ended',()=>{if(enabled)status.textContent='صدای گوینده پخش شد';});
+ introAudio.addEventListener('error',()=>{if(enabled)status.textContent='خطا در پخش فایل صدای گوینده';});
  toggle.addEventListener('click',()=>{
   enabled=!enabled;
   if(enabled){toggle.textContent='🔇 خاموش‌کردن گوینده';lastTitle='';playIntro(true);}
-  else{clearTimeout(playTimer);clearTimeout(titleTimer);stopAll();toggle.textContent='🔊 فعال‌سازی گوینده';status.textContent='گوینده خاموش است';lastTitle='';currentTitle='';}
+  else{clearTimeout(playTimer);stopAudio();toggle.textContent='🔊 فعال‌سازی گوینده';status.textContent='گوینده خاموش است';lastTitle='';}
  });
  slider.addEventListener('input',()=>{
-  volume=Math.max(0,Math.min(1,Number(slider.value)));introAudio.volume=volume;if(titleAudio)titleAudio.volume=volume;
+  volume=Math.max(0,Math.min(1,Number(slider.value)));introAudio.volume=volume;
   value.textContent=Math.round(volume*100).toLocaleString('fa-IR')+'٪';try{localStorage.setItem('rasaFeaturedVoiceVolume',String(volume));}catch(e){}
  });
  const observer=new MutationObserver(()=>{if(enabled)playIntro(false);});
  observer.observe(track,{childList:true,subtree:true,characterData:true});
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&enabled)stopAll();});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&enabled)stopAudio();});
 })();
 </script>
 
