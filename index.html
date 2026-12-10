@@ -2950,4 +2950,22 @@ html body .nav > button:hover{
 })();
 </script>
 
+
+<script id="rasa-clock-independent-v1">
+(function(){
+ function paintRasaClock(){
+  var t=document.getElementById('tehranClock'),d=document.getElementById('tehranDate');
+  if(!t||!d)return;
+  try{
+   var now=new Date();
+   t.textContent=new Intl.DateTimeFormat('fa-IR',{timeZone:'Asia/Tehran',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(now);
+   d.textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{timeZone:'Asia/Tehran',calendar:'persian',weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(now);
+  }catch(e){t.textContent='ساعت در دسترس نیست';d.textContent='';console.warn('Rasa clock:',e)}
+ }
+ paintRasaClock();
+ window.setInterval(paintRasaClock,1000);
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)paintRasaClock()});
+})();
+</script>
+
 </body></html>
