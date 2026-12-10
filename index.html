@@ -1545,8 +1545,13 @@ function renderBusinessDirectory(){
   const {data,error}=await Promise.race([request,timeout]);
   if(error)throw error;
   businessDirectoryRows=data||[];
-  await refreshMyBusinessRepostStatus();
+  // آگهی‌ها باید بدون انتظار برای دریافت وضعیت بازنشر فوراً نمایش داده شوند.
   renderBusinessDirectory();
+  refreshMyBusinessRepostStatus().then(()=>{
+    renderBusinessDirectory();
+  }).catch(error=>{
+    console.warn('وضعیت بازنشر دریافت نشد؛ نمایش آگهی‌ها ادامه دارد:',error);
+  });
  }catch(error){
   console.warn('بارگذاری بازار مشاغل:',error);
   renderBusinessDirectory();
