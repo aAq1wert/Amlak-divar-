@@ -4110,6 +4110,7 @@ html body .nav > button:hover{
  const track=document.getElementById('businessFeaturedCards');
  if(!toggle||!slider||!track)return;
  const synth=window.speechSynthesis;
+ if(!synth){toggle.disabled=true;status.textContent='این مرورگر از خواندن خودکار متن پشتیبانی نمی‌کند';return;}
  let enabled=false,lastTitle='',speakTimer=null,volume=1,selectedVoice=null;
  try{const saved=localStorage.getItem('rasaFeaturedVoiceVolume');if(saved!==null)volume=Math.max(0,Math.min(1,Number(saved)));}catch(e){}
  slider.value=String(volume);
@@ -4124,7 +4125,7 @@ html body .nav > button:hover{
  if(synth&&synth.onvoiceschanged!==undefined)synth.onvoiceschanged=loadPersianVoice;
  function currentTitle(){
   const h=track.querySelector('.business-card-featured h3');
-  return h?(h.textContent||'').replace(/\\s+/g,' ').trim():'';
+  return h?(h.textContent||'').replace(/\s+/g,' ').trim():'';
  }
  function stopSpeech(){
   if(synth){try{synth.cancel();}catch(e){}}
