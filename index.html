@@ -3744,4 +3744,28 @@ html body .nav > button:hover{
   #business-market .business-featured-track .business-card-featured .business-card-content h3{font-size:15px!important;}
 }
 </style>
+
+<style id="rasa-featured-image-cycle-v1">
+/* عکس آگهی منتخب: ورود نرم از بالا با عمق سه‌بعدی؛ مستقل از ترتیب نوشته‌ها */
+#business-market .business-featured-track .business-card-featured > .business-card-media{
+  transform-origin:center center;
+  perspective:900px;
+  animation:rasaFeaturedImageCycle 5.2s cubic-bezier(.2,.72,.25,1) infinite!important;
+  will-change:transform,opacity,filter;
+}
+#business-market .business-featured-track .business-card-featured > .business-card-media img,
+#business-market .business-featured-track .business-card-featured > .business-card-media .business-card-gallery{
+  backface-visibility:hidden;
+}
+@keyframes rasaFeaturedImageCycle{
+  0%{opacity:0;transform:translate3d(0,-34px,0) scale(.88) rotateX(9deg);filter:blur(3px) brightness(.78)}
+  14%{opacity:1;transform:translate3d(0,0,0) scale(1.025) rotateX(0);filter:blur(0) brightness(1.08)}
+  22%,84%{opacity:1;transform:translate3d(0,0,0) scale(1) rotateX(0);filter:blur(0) brightness(1)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1) rotateX(0);filter:blur(0) brightness(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  #business-market .business-featured-track .business-card-featured > .business-card-media{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+}
+</style>
+
 </body></html>
