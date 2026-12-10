@@ -901,26 +901,44 @@ body.business-register-page-open{overflow:hidden!important}
 </style>
 
 <style id="rasa-featured-frame-orbit-v1">
-/* نور چرخشی دور قاب کارت منتخب؛ بدون تغییر ابعاد یا چیدمان */
+/* حرکت نور روی همان لبه زرد قاب؛ خود کارت و قاب ثابت می‌مانند */
+@property --rasa-featured-frame-angle{
+ syntax:"<angle>";
+ inherits:false;
+ initial-value:0deg;
+}
 #business-market .business-featured-track .business-card-featured{
- position:relative!important;isolation:isolate!important;
+ position:relative!important;
+ isolation:isolate!important;
 }
 #business-market .business-featured-track .business-card-featured::before{
- content:""!important;position:absolute!important;inset:0!important;z-index:4!important;
- border-radius:inherit!important;padding:2px!important;pointer-events:none!important;
- background:conic-gradient(from 0deg,
-  transparent 0deg,transparent 245deg,
-  #a96d12 265deg,#ffe6a0 280deg,#fff8d8 290deg,
-  #ffbd36 302deg,#d58b19 316deg,transparent 338deg,transparent 360deg
+ content:""!important;
+ position:absolute!important;
+ inset:0!important;
+ z-index:4!important;
+ border-radius:inherit!important;
+ padding:2px!important;
+ pointer-events:none!important;
+ background:conic-gradient(from var(--rasa-featured-frame-angle),
+  transparent 0deg 278deg,
+  #d18a16 290deg,
+  #ffe6a0 300deg,
+  #fff 307deg,
+  #fff4c4 314deg,
+  #ffbf3b 322deg,
+  #d18a16 333deg,
+  transparent 345deg 360deg
  )!important;
  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
  -webkit-mask-composite:xor!important;
  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
  mask-composite:exclude!important;
- filter:drop-shadow(0 0 3px #e9ad35aa)!important;
- animation:rasaFeaturedFrameOrbit 6.5s linear infinite!important;
+ filter:drop-shadow(0 0 3px #f4c65c) drop-shadow(0 0 6px #e9ad3580)!important;
+ animation:rasaFeaturedFrameLightTravel 5.5s linear infinite!important;
 }
-@keyframes rasaFeaturedFrameOrbit{to{transform:rotate(360deg)}}
+@keyframes rasaFeaturedFrameLightTravel{
+ to{--rasa-featured-frame-angle:360deg}
+}
 @media(prefers-reduced-motion:reduce){
  #business-market .business-featured-track .business-card-featured::before{animation:none!important}
 }
