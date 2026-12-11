@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#6d28d9"><link rel="manifest" href="./manifest.webmanifest"><meta name="description" content="رَسا ملک؛ خرید، فروش، رهن و اجاره ملک">
+<meta name="theme-color" content="#171717"><link rel="manifest" href="./manifest.webmanifest"><meta name="description" content="رَسا ملک؛ خرید، فروش، رهن و اجاره ملک">
 <title>رَسا ملک | خرید، فروش، رهن و اجاره</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1593,20 +1593,27 @@ $('businessCategoryOptions').addEventListener('click',e=>{const b=e.target.close
 document.addEventListener('click',e=>{if(!e.target.closest('#business-market .business-category-picker')){$('businessCategoryList').hidden=true;$('businessCategoryToggle').setAttribute('aria-expanded','false')}});
 $('businessFormCategory').innerHTML='<option value="">انتخاب دسته‌بندی</option>'+BUSINESS_CATEGORIES.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
 $('businessRegisterForm').addEventListener('submit',async e=>{
- e.preventDefault();const form=e.currentTarget,msg=$('businessFormMessage'),btn=$('businessSubmitBtn');
- if(!db){msg.textContent='اتصال سایت در دسترس نیست.';return}
- const {data:{session}}=await db.auth.getSession();
- if(!session){msg.textContent='برای ثبت کسب‌وکار ابتدا وارد حساب کاربری خود شوید.';const fab=$('rasa-member-fab');if(fab)fab.click();return}
- const phone=faNum(form.elements.phone.value).replace(/[^0-9]/g,'');
- if(!/^09[0-9]{9}$/.test(phone)){msg.textContent='شماره تماس باید ۱۱ رقم و با ۰۹ شروع شود.';return}
- btn.disabled=true;let uploaded=null;msg.textContent='در حال آماده‌سازی اطلاعات…';
-  try{
-   uploaded=await uploadBusinessPhotos(session.user.id);
-   const payload={owner_id:session.user.id,business_name:form.elements.business_name.value.trim(),category:form.elements.category.value,contact_name:form.elements.contact_name.value.trim(),phone,area:form.elements.area.value.trim()||null,address:form.elements.address.value.trim()||null,work_experience:form.elements.work_experience.value.trim()||null,description:form.elements.description.value.trim()||null,image_urls:uploaded.urls,is_featured:form.elements.display_type.value==='featured'};
-   const {error}=await db.from('business_directory').insert(payload);if(error)throw error;
-   form.reset();clearBusinessPhotos();msg.textContent='درخواست شما همراه با '+uploaded.urls.length+' عکس ثبت شد و پس از بررسی مدیر در بازار مشاغل نمایش داده می‌شود.';setBusinessRegisterOpen(false);
-  }catch(error){if(uploaded?.paths?.length)await db.storage.from('business-photos').remove(uploaded.paths);msg.textContent='ثبت درخواست انجام نشد: '+error.message;}
-  finally{btn.disabled=false;}
+ e.preventDefault();
+ const form=e.currentTarget,msg=$('businessFormMessage'),btn=$('businessSubmitBtn');
+ if(!db){msg.textContent='اتصال سایت در دسترس نیست؛ لطفاً کمی بعد دوباره تلاش کنید.';return}
+ btn.disabled=true;let uploaded=null;
+ try{
+  const {data:{session},error:sessionError}=await db.auth.getSession();
+  if(sessionError)throw sessionError;
+  if(!session){msg.textContent='برای ثبت کسب‌وکار ابتدا وارد حساب کاربری خود شوید.';const fab=$('rasa-member-fab');if(fab)fab.click();return}
+  const phone=faNum(form.elements.phone.value).replace(/[^0-9]/g,'');
+  if(!/^09[0-9]{9}$/.test(phone)){msg.textContent='شماره تماس باید ۱۱ رقم و با ۰۹ شروع شود.';return}
+  msg.textContent='در حال آماده‌سازی اطلاعات و تصاویر…';
+  uploaded=await uploadBusinessPhotos(session.user.id);
+  const payload={owner_id:session.user.id,business_name:form.elements.business_name.value.trim(),category:form.elements.category.value,contact_name:form.elements.contact_name.value.trim(),phone,area:form.elements.area.value.trim()||null,address:form.elements.address.value.trim()||null,work_experience:form.elements.work_experience.value.trim()||null,description:form.elements.description.value.trim()||null,image_urls:uploaded.urls,is_featured:form.elements.display_type.value==='featured'};
+  const {error}=await db.from('business_directory').insert(payload);
+  if(error)throw error;
+  form.reset();clearBusinessPhotos();
+  msg.textContent='درخواست کسب‌وکار شما با موفقیت ثبت شد و در صف بررسی مدیر قرار گرفت. پس از تأیید مدیر، آگهی در بازار مشاغل رسا ملک منتشر می‌شود.';
+ }catch(error){
+  if(uploaded?.paths?.length)await db.storage.from('business-photos').remove(uploaded.paths);
+  msg.textContent='ثبت درخواست انجام نشد: '+(error?.message||'خطای نامشخص')+'؛ لطفاً اتصال اینترنت و مجوز ثبت را بررسی کنید.';
+ }finally{btn.disabled=false}
 });
 async function loadBusinessPending(){
  const root=$('businessPendingList');if(!root||!adminUser)return;
