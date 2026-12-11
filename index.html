@@ -1479,7 +1479,7 @@ function featuredDesignPresentation(b){
  const styles=['luxury','glass','neon','minimal','emerald','obsidian'],shapes=['rect','ribbon','circle','star','shield','hex','corner'];
  const badgeStyle=styles.includes(design.badgeStyle)?design.badgeStyle:'luxury',badgeShape=shapes.includes(design.badgeShape)?design.badgeShape:'rect';
  const emblems={crown:'♛',crown2:'♕',laurel:'❧',medal:'✥',diamond:'◆',star:'✦',none:''};
- return {style,badgeClass:'rasa-badge-'+badgeStyle+' rasa-shape-'+badgeShape,badgeText:String(design.badgeText||'آگهی منتخب').slice(0,40),emblem:emblems[design.badgeEmblem]??'♛',hideDescription:design.show?.desc===false,hidePhoto:design.show?.photo===false};
+ return {style,titleStyle,badgeClass:'rasa-badge-'+badgeStyle+' rasa-shape-'+badgeShape,badgeText:String(design.badgeText||'آگهی منتخب').slice(0,40),emblem:emblems[design.badgeEmblem]??'♛',hideDescription:design.show?.desc===false,hidePhoto:design.show?.photo===false};
 }
 function businessDirectoryCardMarkup(b,featured){
  const design=featured?featuredDesignPresentation(b):null;
@@ -1488,7 +1488,7 @@ function businessDirectoryCardMarkup(b,featured){
  const repostButton=featured?'':businessDirectoryRepostButton(b),styleAttr=design?' style="'+design.style+'"':'';
  const badge=featured?'<span class="business-featured-badge '+(design?design.badgeClass:'')+'" aria-label="آگهی منتخب"><span class="business-featured-crown" aria-hidden="true">'+(design?esc(design.emblem):'♛')+'</span><span class="business-featured-badge-text">'+(design?esc(design.badgeText):'★ آگهی منتخب')+'</span></span>':'';
  const photoStyle=design&&design.hidePhoto?' style="display:none"':'',descHidden=design&&design.hideDescription?' hidden':'';
- return '<article data-business-id="'+esc(b.id||'')+'" class="business-card '+(featured?'business-card-featured':'business-card-compact')+(design?' rasa-designed-featured':'')+'"'+styleAttr+'>'+badge+'<div class="business-card-media"'+photoStyle+'>'+photos+'</div><div class="business-card-content"><h3'+(design?' style="'+titleStyle+'"':'')+'>'+esc(b.business_name)+'</h3><span class="business-category-chip">'+esc(b.category)+'</span>'+(b.description?'<p'+(design?descStyle:'')+'>'+esc(b.description)+'</p>':'')+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+(featured&&b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+'<a class="business-call" href="tel:'+esc(b.phone)+'">تماس</a>'+repostButton+'</div></article>';
+ return '<article data-business-id="'+esc(b.id||'')+'" class="business-card '+(featured?'business-card-featured':'business-card-compact')+(design?' rasa-designed-featured':'')+'"'+styleAttr+'>'+badge+'<div class="business-card-media"'+photoStyle+'>'+photos+'</div><div class="business-card-content"><h3'+(design?' style="'+design.titleStyle+'"':'')+'>'+esc(b.business_name)+'</h3><span class="business-category-chip">'+esc(b.category)+'</span>'+(b.description?'<p'+(design?descStyle:'')+'>'+esc(b.description)+'</p>':'')+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+(featured&&b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+'<a class="business-call" href="tel:'+esc(b.phone)+'">تماس</a>'+repostButton+'</div></article>';
 }
  const BUSINESS_DEMO_ADS = [
   {name:'رستوران سنتی بهشت',category:'رستوران و کافه',area:'یزد',description:'فضایی دلنشین برای تجربه غذاهای سنتی و ایرانی.',image:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=640&q=80'},
@@ -1522,7 +1522,7 @@ function renderBusinessDirectory(){
   const matchesQuery=(b)=>!q||normalizeSearch([b.business_name||b.name,b.category,b.area,b.address,b.description].join(' ')).includes(q);
   const rows=businessDirectoryRows.filter(b=>matches(b)&&matchesQuery(b));
   const demos=BUSINESS_DEMO_ADS.filter(b=>matches(b)&&matchesQuery(b));
-  const featured=rows.filter(b=>b.is_featured===true&&businessFeaturedDesigns.has(String(b.id))),regular=rows.filter(b=>!featured.some(f=>String(f.id)===String(b.id)));
+  const featured=rows.filter(b=>b.is_featured===true),regular=rows.filter(b=>!b.is_featured);
   $('businessMarketStatus').textContent=(regular.length+demos.length).toLocaleString('fa-IR')+' آگهی در بخش کاربران؛ شامل '+demos.length.toLocaleString('fa-IR')+' نمونه نمایشی';
   const featuredSection=featuredRoot.closest('.business-featured-section');
   const featuredHeading=featuredSection?.querySelector('.business-list-heading');
