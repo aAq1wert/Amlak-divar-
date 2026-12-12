@@ -1064,6 +1064,7 @@ body.business-register-page-open{overflow:hidden!important}
         <div class="field"><label for="businessPhone">شماره تماس *</label><input id="businessPhone" name="phone" required inputmode="tel" maxlength="11" placeholder="09xxxxxxxxx"></div>
         <div class="field"><label for="businessArea">محله / محدوده</label><input id="businessArea" name="area" maxlength="120" placeholder="مثلاً صفائیه، بلوار فلسطین"></div>
         <div class="field"><label for="businessExperience">سابقه کار</label><input id="businessExperience" name="work_experience" maxlength="80" placeholder="مثلاً ۵ سال سابقه فعالیت"></div>
+        <div class="field span4"><label>ساعات کاری</label><div class="formgrid"><div class="field"><label for="businessWorkStart">ساعت شروع</label><input id="businessWorkStart" name="work_start" type="time"></div><div class="field"><label for="businessWorkEnd">ساعت پایان</label><input id="businessWorkEnd" name="work_end" type="time"></div></div><label><input id="business24Hours" name="is_24_hours" type="checkbox" value="true"> فعالیت شبانه‌روزی</label><div class="business-work-days"><span>روزهای کاری:</span><label><input type="checkbox" name="work_days" value="شنبه"> شنبه</label><label><input type="checkbox" name="work_days" value="یکشنبه"> یکشنبه</label><label><input type="checkbox" name="work_days" value="دوشنبه"> دوشنبه</label><label><input type="checkbox" name="work_days" value="سه‌شنبه"> سه‌شنبه</label><label><input type="checkbox" name="work_days" value="چهارشنبه"> چهارشنبه</label><label><input type="checkbox" name="work_days" value="پنجشنبه"> پنجشنبه</label><label><input type="checkbox" name="work_days" value="جمعه"> جمعه</label></div></div>
         <div class="field span4"><label for="businessAddress">نشانی</label><input id="businessAddress" name="address" maxlength="300" placeholder="نشانی محل کسب‌وکار"></div>
         <div class="field span4"><label for="businessDescription">توضیحات و معرفی خدمات</label><textarea id="businessDescription" name="description" maxlength="1200" placeholder="خدمات، محصولات و ویژگی‌های کسب‌وکار را معرفی کنید..."></textarea></div>
         <div class="field span4"><label for="businessDisplayType">نحوه نمایش آگهی *</label><select id="businessDisplayType" name="display_type" required><option value="normal" selected>نمایش عادی — قرارگیری در فهرست آگهی‌های کاربران</option><option value="featured">درخواست نمایش منتخب — بررسی و تأیید مدیر لازم است</option></select><small class="business-photo-help">انتخاب نمایش منتخب به معنی انتشار فوری یا رزرو قطعی جایگاه نیست؛ آگهی پس از تأیید مدیر در جایگاه انتخاب‌شده نمایش داده می‌شود. تعرفه احتمالی توسط مدیریت اعلام خواهد شد.</small></div>
@@ -1381,7 +1382,7 @@ document.querySelectorAll('.listing-form:not(#tenantRequestForm)').forEach(form=
 
 
 /* بازار مشاغل رَسا؛ مستقل از منطق آگهی‌های ملکی */
-const BUSINESS_CATEGORIES=['مشاور املاک','بنگاه بازار خودرو','بنگاه بازار موتورسیکلت','رستوران و کافه','ساختمان و دکوراسیون','خودرو و حمل‌ونقل','پوشاک و مد','زیبایی و آرایشی','پزشکی و سلامت','موبایل و کامپیوتر','لوازم خانگی','آموزش و آموزشگاه','تبلیغات و بازاریابی','حقوقی و امور مالی','خدمات فنی و تعمیرات','گردشگری و اقامت','گل و گیاه و کشاورزی','ورزش و تفریح','صنایع دستی و هنر','سایر مشاغل'];
+const BUSINESS_CATEGORIES=['خدماتی','دکوراسیون و ساختمان','آموزشگاه','مراکز درمانی'];
 let businessDirectoryRows=[],businessCategoryFilter='',businessSelectedPhotos=[],businessDirectoryRepostStatus=new Map();
  const BUSINESS_PHOTO_LIMIT=10,BUSINESS_PHOTO_MAX_BYTES=15*1024*1024;
  const BUSINESS_IMAGE_EXTENSIONS=new Set(['jpg','jpeg','png','webp','gif','avif','heic','heif','bmp','tif','tiff']);
@@ -1481,6 +1482,7 @@ function featuredDesignPresentation(b){
  const emblems={crown:'♛',crown2:'♕',laurel:'❧',medal:'✥',diamond:'◆',star:'✦',none:''};
  return {style,titleStyle,badgeClass:'rasa-badge-'+badgeStyle+' rasa-shape-'+badgeShape,badgeText:String(design.badgeText||'آگهی منتخب').slice(0,40),emblem:emblems[design.badgeEmblem]??'♛',hideDescription:design.show?.desc===false,hidePhoto:design.show?.photo===false};
 }
+function businessWorkingHoursMarkup(b){if(b.is_24_hours)return '<div class="business-meta">🕒 شبانه‌روزی</div>';const days=Array.isArray(b.work_days)?b.work_days.join('، '):'';const start=b.work_start?String(b.work_start).slice(0,5):'',end=b.work_end?String(b.work_end).slice(0,5):'';if(!days&&!start&&!end)return '';return '<div class="business-meta">🕒 '+(start&&end?esc(start)+' تا '+esc(end):'ساعت کاری ثبت نشده')+(days?' · '+esc(days):'')+'</div>';}
 function businessDirectoryCardMarkup(b,featured){
  const design=featured?featuredDesignPresentation(b):null;
  const imageList=Array.isArray(b.image_urls)?b.image_urls.filter(url=>typeof url==='string'&&url.startsWith('http')).slice(0,20):[];
@@ -1488,7 +1490,7 @@ function businessDirectoryCardMarkup(b,featured){
  const repostButton=featured?'':businessDirectoryRepostButton(b),styleAttr=design?' style="'+design.style+'"':'';
  const badge=featured?'<span class="business-featured-badge '+(design?design.badgeClass:'')+'" aria-label="آگهی منتخب"><span class="business-featured-crown" aria-hidden="true">'+(design?esc(design.emblem):'♛')+'</span><span class="business-featured-badge-text">'+(design?esc(design.badgeText):'★ آگهی منتخب')+'</span></span>':'';
  const photoStyle=design&&design.hidePhoto?' style="display:none"':'',descHidden=design&&design.hideDescription?' hidden':'';
- return '<article data-business-id="'+esc(b.id||'')+'" class="business-card '+(featured?'business-card-featured':'business-card-compact')+(design?' rasa-designed-featured':'')+'"'+styleAttr+'>'+badge+'<div class="business-card-media"'+photoStyle+'>'+photos+'</div><div class="business-card-content"><h3'+(design?' style="'+design.titleStyle+'"':'')+'>'+esc(b.business_name)+'</h3><span class="business-category-chip">'+esc(b.category)+'</span>'+(b.description?'<p'+(design?descStyle:'')+'>'+esc(b.description)+'</p>':'')+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+(featured&&b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+'<a class="business-call" href="tel:'+esc(b.phone)+'">تماس</a>'+repostButton+'</div></article>';
+ return '<article data-business-id="'+esc(b.id||'')+'" class="business-card '+(featured?'business-card-featured':'business-card-compact')+(design?' rasa-designed-featured':'')+'"'+styleAttr+'>'+badge+'<div class="business-card-media"'+photoStyle+'>'+photos+'</div><div class="business-card-content"><h3'+(design?' style="'+design.titleStyle+'"':'')+'>'+esc(b.business_name)+'</h3><span class="business-category-chip">'+esc(b.category)+'</span>'+(b.description?'<p'+(design?descStyle:'')+'>'+esc(b.description)+'</p>':'')+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+businessWorkingHoursMarkup(b)+(featured&&b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+'<a class="business-call" href="tel:'+esc(b.phone)+'">تماس</a>'+repostButton+'</div></article>';
 }
  const BUSINESS_DEMO_ADS = [
   {name:'رستوران سنتی بهشت',category:'رستوران و کافه',area:'یزد',description:'فضایی دلنشین برای تجربه غذاهای سنتی و ایرانی.',image:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=640&q=80'},
@@ -1551,7 +1553,7 @@ function renderBusinessDirectory(){
  if(!db){$('businessMarketStatus').textContent='نمایش نمونه‌ها؛ اتصال پایگاه داده برقرار نیست';return}
  $('businessMarketStatus').textContent='در حال به‌روزرسانی آگهی‌های واقعی…';
  try{
-  const request=db.from('business_directory').select('id,owner_id,business_name,category,phone,area,address,work_experience,description,image_urls,is_featured,created_at,reposted_at,repost_count,display_order_at').eq('approval_status','approved').eq('is_active',true).order('display_order_at',{ascending:false}).order('created_at',{ascending:false}).limit(100);
+  const request=db.from('business_directory').select('id,owner_id,business_name,category,phone,area,address,work_experience,work_start,work_end,work_days,is_24_hours,description,image_urls,is_featured,created_at,reposted_at,repost_count,display_order_at').eq('approval_status','approved').eq('is_active',true).order('display_order_at',{ascending:false}).order('created_at',{ascending:false}).limit(100);
   const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error('timeout')),12000));
   const {data,error}=await Promise.race([request,timeout]);
   if(error)throw error;
@@ -1592,6 +1594,7 @@ $('businessCategorySearch').addEventListener('input',e=>renderBusinessCategoryOp
 $('businessCategoryOptions').addEventListener('click',e=>{const b=e.target.closest('[data-business-category]');if(!b)return;businessCategoryFilter=b.dataset.businessCategory;$('businessCategoryToggle').innerHTML=esc(businessCategoryFilter)+' <span>⌄</span>'; $('businessCategoryList').hidden=true;$('businessCategoryToggle').setAttribute('aria-expanded','false');renderBusinessCategoryOptions($('businessCategorySearch').value);renderBusinessDirectory()});
 document.addEventListener('click',e=>{if(!e.target.closest('#business-market .business-category-picker')){$('businessCategoryList').hidden=true;$('businessCategoryToggle').setAttribute('aria-expanded','false')}});
 $('businessFormCategory').innerHTML='<option value="">انتخاب دسته‌بندی</option>'+BUSINESS_CATEGORIES.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
+$('business24Hours').addEventListener('change',e=>{const disabled=e.target.checked;$('businessWorkStart').disabled=disabled;$('businessWorkEnd').disabled=disabled;if(disabled){$('businessWorkStart').value='';$('businessWorkEnd').value='';}});
 $('businessRegisterForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const form=e.currentTarget,msg=$('businessFormMessage'),btn=$('businessSubmitBtn');
@@ -1605,7 +1608,7 @@ $('businessRegisterForm').addEventListener('submit',async e=>{
   if(!/^09[0-9]{9}$/.test(phone)){msg.textContent='شماره تماس باید ۱۱ رقم و با ۰۹ شروع شود.';return}
   msg.textContent='در حال آماده‌سازی اطلاعات و تصاویر…';
   uploaded=await uploadBusinessPhotos(session.user.id);
-  const payload={owner_id:session.user.id,business_name:form.elements.business_name.value.trim(),category:form.elements.category.value,contact_name:form.elements.contact_name.value.trim(),phone,area:form.elements.area.value.trim()||null,address:form.elements.address.value.trim()||null,work_experience:form.elements.work_experience.value.trim()||null,description:form.elements.description.value.trim()||null,image_urls:uploaded.urls,is_featured:form.elements.display_type.value==='featured'};
+  const is24Hours=form.elements.is_24_hours.checked;const workDays=Array.from(form.querySelectorAll('input[name="work_days"]:checked')).map(x=>x.value);const workStart=is24Hours?null:(form.elements.work_start.value||null);const workEnd=is24Hours?null:(form.elements.work_end.value||null);if(!is24Hours&&((workStart&&!workEnd)||(!workStart&&workEnd))){msg.textContent='برای ساعات کاری، ساعت شروع و پایان را هر دو وارد کنید.';return}const payload={owner_id:session.user.id,business_name:form.elements.business_name.value.trim(),category:form.elements.category.value,contact_name:form.elements.contact_name.value.trim(),phone,area:form.elements.area.value.trim()||null,address:form.elements.address.value.trim()||null,work_experience:form.elements.work_experience.value.trim()||null,work_start:workStart,work_end:workEnd,work_days:workDays,is_24_hours:is24Hours,description:form.elements.description.value.trim()||null,image_urls:uploaded.urls,is_featured:form.elements.display_type.value==='featured'};
   const {error}=await db.from('business_directory').insert(payload);
   if(error)throw error;
   form.reset();clearBusinessPhotos();
