@@ -1480,6 +1480,11 @@ function applyFeaturedDisplaySettings(){
  const glow=Math.round((Number(s.glow)||0)*.24),speed=Math.max(1,Number(s.glowSpeed)||4);
  style.textContent=`
  #business-market .business-featured-section{border-color:${s.frameColor};border-width:${Math.max(1,Number(s.borderWidth)||2)}px;border-radius:${Math.max(0,Number(s.radius)||0)}px;background:${s.backgroundColor};box-shadow:0 0 ${glow}px ${s.glowColor}88,0 8px 24px #0008}
+ #business-market .business-featured-section{max-height:none;overflow:visible}
+ #business-market .business-featured-section[data-glow-mode="spin"]{animation:rasaFeaturedFrameGlow ${speed}s linear infinite}
+ #business-market .business-featured-section[data-glow-mode="pulse"],#business-market .business-featured-section[data-glow-mode="both"]{animation:rasaFeaturedFramePulse ${Math.max(1,speed/2)}s ease-in-out infinite}
+ @keyframes rasaFeaturedFrameGlow{0%,100%{border-color:${s.frameColor};box-shadow:0 0 ${glow}px ${s.glowColor}88}50%{border-color:${s.glowColor};box-shadow:0 0 ${glow*1.6}px ${s.glowColor}}}
+ @keyframes rasaFeaturedFramePulse{0%,100%{box-shadow:0 0 ${glow*.45}px ${s.glowColor}66}50%{box-shadow:0 0 ${glow*1.5}px ${s.glowColor}}}
  #business-market .business-card-featured{border-color:${s.frameColor}!important;border-width:${Math.max(1,Number(s.borderWidth)||2)}px!important;border-radius:${Math.max(0,Number(s.radius)||0)}px!important;background:${s.backgroundColor}!important;color:${s.textColor}!important;box-shadow:0 0 ${glow}px ${s.glowColor}99,0 8px 22px #0009!important;transform:scale(${Math.min(1.12,Math.max(.8,(Number(s.cardScale)||100)/100))})}
  #business-market .business-card-featured h3,#business-market .business-card-featured p,#business-market .business-card-featured .business-meta{color:${s.textColor}!important}
  #business-market .business-card-featured .business-featured-badge{background:${s.badgeColor}!important;color:#171108!important}
@@ -1589,11 +1594,16 @@ function renderBusinessDirectory(){
     controls.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-featured-prev'))showFeatured(featuredIndex-1);else if(b.hasAttribute('data-featured-next'))showFeatured(featuredIndex+1);else if(b.hasAttribute('data-featured-index'))showFeatured(Number(b.dataset.featuredIndex));});
   }
   if(featuredCycle.length>1&&featuredDisplaySettings.enabled!==false){
-    const tick=()=>showFeatured(featuredIndex+1);
-    window.rasaBusinessFeaturedTimer=setInterval(tick,Math.max(5,Math.min(30,Number(featuredDisplaySettings.interval)||10))*1000);
-    if(featuredDisplaySettings.pauseOnHover){
-      featuredRoot.addEventListener('mouseenter',()=>{if(window.rasaBusinessFeaturedTimer){clearInterval(window.rasaBusinessFeaturedTimer);window.rasaBusinessFeaturedTimer=null;}},{once:true});
+    const startFeaturedTimer=()=>{
+      if(window.rasaBusinessFeaturedTimer)return;
+      window.rasaBusinessFeaturedTimer=setInterval(()=>showFeatured(featuredIndex+1),Math.max(5,Math.min(30,Number(featuredDisplaySettings.interval)||10))*1000);
+    };
+    if(featuredDisplaySettings.pauseOnHover&&!featuredRoot.dataset.pauseBound){
+      featuredRoot.dataset.pauseBound='1';
+      featuredRoot.addEventListener('mouseenter',()=>{if(window.rasaBusinessFeaturedTimer){clearInterval(window.rasaBusinessFeaturedTimer);window.rasaBusinessFeaturedTimer=null;}});
+      featuredRoot.addEventListener('mouseleave',startFeaturedTimer);
     }
+    if(!featuredDisplaySettings.pauseOnHover||!featuredRoot.matches(':hover'))startFeaturedTimer();
   }
   root.innerHTML=(regular.length||demos.length)?regular.map(b=>businessDirectoryCardMarkup(b,false)).join('')+demos.map(b=>businessDemoCardMarkup(b)).join(''):'<div class="empty">'+(rows.length?'همه آگهی‌های این فهرست در بخش منتخب نمایش داده می‌شوند.':'در این دسته آگهی‌ای پیدا نشد. شما می‌توانید اولین کسب‌وکار را ثبت کنید.')+'</div>';
 }
