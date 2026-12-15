@@ -2068,11 +2068,15 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
   if(!mobile||!/^\d{6}$/.test(token)){msg('rasa-member-msg','شماره و کد ۶ رقمی معتبر نیست.');return}
   btn.disabled=true;msg('rasa-member-msg','در حال تأیید شماره روی همین حساب…');
   try{
-   const {error}=await client.auth.verifyOtp({phone:'+98'+mobile.slice(1),token,type:'phone_change'});
+   const {data:verified,error}=await client.auth.verifyOtp({phone:'+98'+mobile.slice(1),token,type:'phone_change'});
    if(error)throw error;
-   const {error:profileError}=await client.from('rasa_member_profiles').update({mobile}).eq('user_id',member.id);
-   if(profileError)throw new Error('شماره در حساب احراز هویت شد، اما به‌روزرسانی پروفایل انجام نشد: '+profileError.message);
-   await loadProfile();msg('rasa-member-msg','شماره با موفقیت به همین حساب متصل شد. از این پس ورود پیامکی، گردونه و سوابق با همین حساب خواهد بود.');
+   if(verified?.user)member=verified.user;
+   const {data:updatedProfile,error:profileError}=await client.from('rasa_member_profiles')
+    .update({mobile}).eq('user_id',member.id).select('full_name,mobile').single();
+   if(profileError)throw new Error('شماره تأیید شد، اما ذخیره پروفایل انجام نشد: '+profileError.message);
+   profile=updatedProfile;
+   await loadProfile();
+   msg('rasa-member-msg','شماره با موفقیت تأیید و به حساب اصلی متصل شد. ورود پیامکی و سوابق همین حساب حفظ می‌شود.');
   }catch(err){msg('rasa-member-msg','تأیید شماره انجام نشد: '+err.message)}
   finally{btn.disabled=false}
  });
