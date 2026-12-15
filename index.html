@@ -1479,14 +1479,13 @@ function applyFeaturedDisplaySettings(){
  if(!style){style=document.createElement('style');style.id='rasa-featured-live-settings';document.head.appendChild(style);}
  const glow=s.glowMode==='none'?0:Math.round((Number(s.glow)||0)*.24),speed=Math.max(1,Number(s.glowSpeed)||4);
  style.textContent=`
- #business-market .business-featured-section{border-color:${s.frameColor};border-width:${Math.max(1,Number(s.borderWidth)||2)}px;border-radius:${Math.max(0,Number(s.radius)||0)}px;background:${s.backgroundColor};box-shadow:0 0 ${glow}px ${s.glowColor}88,0 8px 24px #0008}
- #business-market .business-featured-section{max-height:none;overflow:visible}
+ #business-market .business-featured-section{border:${Math.max(1,Number(s.borderWidth)||2)}px solid ${s.frameColor}!important;border-radius:${Math.max(0,Number(s.radius)||0)}px!important;background:${s.backgroundColor}!important;box-shadow:0 0 ${glow}px ${s.glowColor}88,0 8px 24px #0008!important;padding:12px!important;max-height:none!important;overflow:visible!important}
  #business-market .business-featured-section[data-glow-mode="spin"]{animation:rasaFeaturedFrameGlow ${speed}s linear infinite}
  #business-market .business-featured-section[data-glow-mode="pulse"]{animation:rasaFeaturedFramePulse ${Math.max(1,speed/2)}s ease-in-out infinite}
  #business-market .business-featured-section[data-glow-mode="both"]{animation:rasaFeaturedFrameGlow ${speed}s linear infinite,rasaFeaturedFramePulse ${Math.max(1,speed/2)}s ease-in-out infinite}
  @keyframes rasaFeaturedFrameGlow{0%,100%{border-color:${s.frameColor};box-shadow:0 0 ${glow}px ${s.glowColor}88}50%{border-color:${s.glowColor};box-shadow:0 0 ${glow*1.6}px ${s.glowColor}}}
  @keyframes rasaFeaturedFramePulse{0%,100%{box-shadow:0 0 ${glow*.45}px ${s.glowColor}66}50%{box-shadow:0 0 ${glow*1.5}px ${s.glowColor}}}
- #business-market .business-card-featured{border-color:${s.frameColor}!important;border-width:${Math.max(1,Number(s.borderWidth)||2)}px!important;border-radius:${Math.max(0,Number(s.radius)||0)}px!important;background:${s.backgroundColor}!important;color:${s.textColor}!important;box-shadow:0 0 ${glow}px ${s.glowColor}99,0 8px 22px #0009!important;transform:scale(${Math.min(1.12,Math.max(.8,(Number(s.cardScale)||100)/100))})}
+ #business-market .business-featured-track .business-card-featured{border:${Math.max(1,Number(s.borderWidth)||2)}px solid ${s.frameColor}!important;border-radius:${Math.max(0,Number(s.radius)||0)}px!important;background:${s.backgroundColor}!important;color:${s.textColor}!important;box-shadow:0 0 ${glow}px ${s.glowColor}99,0 8px 22px #0009!important;transform:scale(${Math.min(1.12,Math.max(.8,(Number(s.cardScale)||100)/100))})}
  #business-market .business-card-featured h3,#business-market .business-card-featured p,#business-market .business-card-featured .business-meta{color:${s.textColor}!important}
  #business-market .business-card-featured .business-featured-badge{background:${s.badgeColor}!important;color:#171108!important}
  #business-market .business-featured-controls{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;padding:5px 0 1px}
