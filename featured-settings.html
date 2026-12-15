@@ -65,15 +65,16 @@ function hexToHsvLocal(hex){const [rr,gg,bb]=hexToRgbLocal(hex).map(v=>v/255),mx
 advancedColorKeys.forEach(key=>{
  const field=$(key)?.closest('.field');if(!field||field.querySelector('.advanced-color-picker'))return;
  const picker=document.createElement('div');picker.className='advanced-color-picker';
- picker.innerHTML='<div class="acp-label">طیف رنگین‌کمانی کامل — از چپ به راست همه رنگ‌ها، با لمس انتخاب کن</div><div class="acp-sv"><span class="acp-marker"></span></div><div class="acp-label">روشنایی و تیرگی</div><input class="acp-bright" type="range" min="0" max="100" value="100"><div class="acp-bottom"><span class="acp-chip"></span><input class="acp-hex" maxlength="7" spellcheck="false"></div>';
+ picker.innerHTML='<div class="acp-label">۱. انتخاب رنگ پایه از نوار کامل ۳۶۰ درجه</div><input class="acp-hue" type="range" min="0" max="359" step="1" value="45"><div class="acp-label">۲. انتخاب دقیق طیف روشنایی و اشباع</div><div class="acp-sv"><span class="acp-marker"></span></div><div class="acp-label">۳. تنظیم روشنایی نهایی</div><input class="acp-bright" type="range" min="0" max="100" value="100"><div class="acp-bottom"><span class="acp-chip"></span><input class="acp-hex" maxlength="7" spellcheck="false"></div>';
  field.append(picker);
- const sv=picker.querySelector('.acp-sv'),marker=picker.querySelector('.acp-marker'),bright=picker.querySelector('.acp-bright'),chip=picker.querySelector('.acp-chip'),hex=picker.querySelector('.acp-hex');
+ const sv=picker.querySelector('.acp-sv'),marker=picker.querySelector('.acp-marker'),hue=picker.querySelector('.acp-hue'),bright=picker.querySelector('.acp-bright'),chip=picker.querySelector('.acp-chip'),hex=picker.querySelector('.acp-hex');
  let H=45,S=70,V=85;
- function paintSpectrum(){sv.style.backgroundImage='linear-gradient(to bottom,#fff 0%,transparent 100%),linear-gradient(90deg,#f00 0%,#ff0 16.66%,#0f0 33.33%,#0ff 50%,#00f 66.66%,#f0f 83.33%,#f00 100%)'}
- function setFromHex(c){if(!/^#[0-9a-f]{6}$/i.test(c))return;[H,S,V]=hexToHsvLocal(c);bright.value=V;paintSpectrum();marker.style.left=(H/360*100)+'%';marker.style.top=S+'%';chip.style.background=c;hex.value=c.toUpperCase();syncColor(key,c)}
- function paint(x,y){const r=sv.getBoundingClientRect();H=Math.max(0,Math.min(360,(x-r.left)/r.width*360));S=Math.max(0,Math.min(100,(y-r.top)/r.height*100));V=+bright.value;marker.style.left=(H/360*100)+'%';marker.style.top=S+'%';setFromHex(hsvToHexLocal(H,S,V))}
+ function paintSpectrum(){const base='hsl('+H+' 100% 50%)';sv.style.backgroundImage='linear-gradient(to top,#000 0%,transparent 100%),linear-gradient(to right,#fff 0%,'+base+' 100%)'}
+ function setFromHex(c){if(!/^#[0-9a-f]{6}$/i.test(c))return;[H,S,V]=hexToHsvLocal(c);hue.value=Math.min(359,Math.round(H));bright.value=V;paintSpectrum();marker.style.left=S+'%';marker.style.top=(100-V)+'%';chip.style.background=c;hex.value=c.toUpperCase();syncColor(key,c)}
+ function paint(x,y){const r=sv.getBoundingClientRect();S=Math.max(0,Math.min(100,(x-r.left)/r.width*100));V=100-Math.max(0,Math.min(100,(y-r.top)/r.height*100));bright.value=V;marker.style.left=S+'%';marker.style.top=(100-V)+'%';setFromHex(hsvToHexLocal(H,S,V))}
  sv.addEventListener('pointerdown',e=>{sv.setPointerCapture(e.pointerId);paint(e.clientX,e.clientY)});
  sv.addEventListener('pointermove',e=>{if(e.buttons||e.pressure>0)paint(e.clientX,e.clientY)});
+ hue.addEventListener('input',()=>{H=+hue.value;paintSpectrum();setFromHex(hsvToHexLocal(H,S,V))});
  bright.addEventListener('input',()=>{V=+bright.value;setFromHex(hsvToHexLocal(H,S,V))});
  hex.addEventListener('change',()=>setFromHex(hex.value.trim()));
  setFromHex($(key).value||'#d6ac43');
