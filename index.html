@@ -1717,50 +1717,64 @@ function renderBusinessDirectory(){
 }
  async function loadBusinessDirectory(){
  const root=$('businessDirectoryCards');if(!root)return;
- // نمایش فوری نمونه‌ها؛ بارگذاری اطلاعات واقعی نباید مانع باز شدن بازار شود.
  businessDirectoryRows=[];
  renderBusinessDirectory();
- if(!db){$('businessMarketStatus').textContent='نمایش نمونه‌ها؛ اتصال پایگاه داده برقرار نیست';return}
- $('businessMarketStatus').textContent='در حال به‌روزرسانی آگهی‌های واقعی…';
+ if(!db){$('businessMarketStatus').textContent='اتصال پایگاه داده برقرار نیست';return}
+ $('businessMarketStatus').textContent='در حال دریافت آگهی‌های منتخب…';
+ // مرحله اول: آگهی‌های منتخب مستقل از فهرست عمومی دریافت و فوراً نمایش داده شوند.
  try{
-  const request=db.from('business_directory').select('id,owner_id,business_name,category,phone,area,address,work_experience,work_start,work_end,work_days,is_24_hours,description,image_urls,is_featured,created_at,reposted_at,repost_count,display_order_at').eq('approval_status','approved').eq('is_active',true).order('display_order_at',{ascending:false}).order('created_at',{ascending:false}).limit(100);
-  const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error('timeout')),12000));
-  const {data,error}=await Promise.race([request,timeout]);
-  if(error)throw error;
-  businessDirectoryRows=data||[];
-  // دریافت مستقل آگهی‌های منتخب؛ اگر پاسخ فهرست عمومی ناقص/قدیمی باشد،
-  // جایگاه منتخب همچنان رکوردهای تأییدشده و فعال را مستقیماً دریافت می‌کند.
-  try{
-   const {data:featuredData,error:featuredFetchError}=await db.from('business_directory')
-    .select('id,owner_id,business_name,category,phone,area,address,work_experience,work_start,work_end,work_days,is_24_hours,description,image_urls,is_featured,created_at,reposted_at,repost_count,display_order_at')
-    .eq('approval_status','approved').eq('is_active',true).eq('is_featured',true)
-    .order('display_order_at',{ascending:false}).order('created_at',{ascending:false}).limit(20);
-   if(featuredFetchError)console.warn('دریافت مستقل آگهی‌های منتخب ناموفق بود:',featuredFetchError.message);
-   else{
-    const byId=new Map(businessDirectoryRows.map(item=>[String(item.id),item]));
-    (featuredData||[]).forEach(item=>byId.set(String(item.id),item));
-    businessDirectoryRows=Array.from(byId.values());
-   }
-  }catch(featuredFetchError){console.warn('خطای دریافت مستقل آگهی‌های منتخب:',featuredFetchError);}
+  const featuredRequest=db.from('business_directory')
+   .select('id,owner_id,business_name,category,phone,area,address,work_experience,work_start,work_end,work_days,is_24_hours,description,image_urls,is_featured,created_at,reposted_at,repost_count,display_order_at')
+   .eq('approval_status','approved').eq('is_active',true).eq('is_featured',true)
+   .order('display_order_at',{ascending:false}).order('created_at',{ascending:false}).limit(20);
+  const featuredTimeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error('featured_timeout')),10000));
+  const {data:featuredData,error:featuredError}=await Promise.race([featuredRequest,featuredTimeout]);
+  if(featuredError)throw featuredError;
+  businessDirectoryRows=(featuredData||[]);
   businessFeaturedDesigns.clear();
-  const featuredIds=businessDirectoryRows.filter(b=>b.is_featured===true).map(b=>b.id);
+  const featuredIds=businessDirectoryRows.map(b=>b.id);
   if(featuredIds.length){
-   const {data:designRows,error:designError}=await db.from('featured_ad_designs').select('business_id,design').in('business_id',featuredIds);
-   if(designError)console.warn('طرح‌های آگهی منتخب بارگذاری نشدند:',designError.message);
-   else (designRows||[]).forEach(row=>businessFeaturedDesigns.set(String(row.business_id),row));
+   try{
+    const {data:designRows,error:designError}=await db.from('featured_ad_designs').select('business_id,design').in('business_id',featuredIds);
+    if(!designError)(designRows||[]).forEach(row=>businessFeaturedDesigns.set(String(row.business_id),row));
+    else console.warn('طرح‌های منتخب دریافت نشد:',designError.message);
+   }catch(designError){console.warn('خطای دریافت طرح‌های منتخب:',designError);}
   }
   await loadFeaturedDisplaySettings();
-  // آگهی‌ها باید بدون انتظار برای دریافت وضعیت بازنشر فوراً نمایش داده شوند.
   renderBusinessDirectory();
-  refreshMyBusinessRepostStatus().then(()=>{
-    renderBusinessDirectory();
-  }).catch(error=>{
-    console.warn('وضعیت بازنشر دریافت نشد؛ نمایش آگهی‌ها ادامه دارد:',error);
-  });
- }catch(error){
-  console.warn('بارگذاری بازار مشاغل:',error);
+ }catch(featuredLoadError){
+  console.error('دریافت آگهی‌های منتخب ناموفق بود:',featuredLoadError);
+  $('businessMarketStatus').textContent='دریافت آگهی‌های منتخب با خطا روبه‌رو شد؛ در حال تلاش دوباره…';
+  // تلاش دوم با درخواست ساده‌تر، مستقل از ستون‌های جانبی و ترتیب نمایش
+  try{
+   const {data,error}=await db.from('business_directory')
+    .select('id,business_name,category,phone,area,address,work_experience,description,image_urls,is_featured,created_at')
+    .eq('approval_status','approved').eq('is_active',true).eq('is_featured',true)
+    .order('created_at',{ascending:false}).limit(20);
+   if(error)throw error;
+   businessDirectoryRows=data||[];
+   await loadFeaturedDisplaySettings();
+   renderBusinessDirectory();
+  }catch(retryError){
+   console.error('تلاش دوم دریافت منتخب نیز ناموفق بود:',retryError);
+   $('businessMarketStatus').textContent='خطا در دریافت آگهی منتخب؛ لطفاً اتصال را بررسی کنید.';
+  }
+ }
+ // مرحله دوم: فهرست عادی را جداگانه دریافت کن؛ شکست آن نباید کارت‌های منتخب را پاک کند.
+ try{
+  const {data,error}=await db.from('business_directory')
+   .select('id,owner_id,business_name,category,phone,area,address,work_experience,work_start,work_end,work_days,is_24_hours,description,image_urls,is_featured,created_at,reposted_at,repost_count,display_order_at')
+   .eq('approval_status','approved').eq('is_active',true)
+   .order('display_order_at',{ascending:false}).order('created_at',{ascending:false}).limit(100);
+  if(error)throw error;
+  const byId=new Map(businessDirectoryRows.map(item=>[String(item.id),item]));
+  (data||[]).forEach(item=>byId.set(String(item.id),item));
+  businessDirectoryRows=Array.from(byId.values());
   renderBusinessDirectory();
-  $('businessMarketStatus').textContent='فعلاً نمونه‌ها نمایش داده می‌شوند؛ دریافت آگهی‌های واقعی با مشکل روبه‌رو شد';
+  refreshMyBusinessRepostStatus().then(()=>renderBusinessDirectory()).catch(error=>console.warn('وضعیت بازنشر دریافت نشد:',error));
+ }catch(directoryError){
+  console.warn('دریافت فهرست عادی مشاغل ناموفق بود؛ کارت‌های منتخب حفظ شدند:',directoryError);
+  renderBusinessDirectory();
  }
 }
 function setBusinessRegisterOpen(open){
