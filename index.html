@@ -1726,8 +1726,22 @@ function renderBusinessDirectory(){
   const {data,error}=await Promise.race([request,timeout]);
   if(error)throw error;
   businessDirectoryRows=data||[];
+  // دریافت مستقل آگهی‌های منتخب؛ اگر پاسخ فهرست عمومی ناقص/قدیمی باشد،
+  // جایگاه منتخب همچنان رکوردهای تأییدشده و فعال را مستقیماً دریافت می‌کند.
+  try{
+   const {data:featuredData,error:featuredFetchError}=await db.from('business_directory')
+    .select('id,owner_id,business_name,category,phone,area,address,work_experience,work_start,work_end,work_days,is_24_hours,description,image_urls,is_featured,created_at,reposted_at,repost_count,display_order_at')
+    .eq('approval_status','approved').eq('is_active',true).eq('is_featured',true)
+    .order('display_order_at',{ascending:false}).order('created_at',{ascending:false}).limit(20);
+   if(featuredFetchError)console.warn('دریافت مستقل آگهی‌های منتخب ناموفق بود:',featuredFetchError.message);
+   else{
+    const byId=new Map(businessDirectoryRows.map(item=>[String(item.id),item]));
+    (featuredData||[]).forEach(item=>byId.set(String(item.id),item));
+    businessDirectoryRows=Array.from(byId.values());
+   }
+  }catch(featuredFetchError){console.warn('خطای دریافت مستقل آگهی‌های منتخب:',featuredFetchError);}
   businessFeaturedDesigns.clear();
-  const featuredIds=businessDirectoryRows.filter(b=>b.is_featured).map(b=>b.id);
+  const featuredIds=businessDirectoryRows.filter(b=>b.is_featured===true).map(b=>b.id);
   if(featuredIds.length){
    const {data:designRows,error:designError}=await db.from('featured_ad_designs').select('business_id,design').in('business_id',featuredIds);
    if(designError)console.warn('طرح‌های آگهی منتخب بارگذاری نشدند:',designError.message);
