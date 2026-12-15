@@ -1896,6 +1896,12 @@ featuredDesignPresentation=function(b){
 };
 businessDirectoryCardMarkup=function(b,featured){
  const design=featured?featuredDesignPresentation(b):null;
+ const textHtml=(key,value)=>{
+  const raw=String(value??'');
+  return design?.textFx?.[key]?.effect==='wave'
+   ?Array.from(raw).map((ch,i)=>'<span class="tx-char" style="--tx-i:'+i+'">'+(ch===' '?'&nbsp;':esc(ch))+'</span>').join('')
+   :esc(raw);
+ };
  const imageList=Array.isArray(b.image_urls)?b.image_urls.filter(url=>typeof url==='string'&&url.startsWith('http')).slice(0,20):[];
  const photos=imageList.length?(featured?'<div class="business-card-gallery business-card-gallery-featured" style="--photo-count:'+imageList.length+';--photo-cycle-duration:'+(imageList.length*3)+'s">'+imageList.map((url,i)=>'<img class="'+(i===0?'rasa-photo-active':'')+'" src="'+esc(url)+'" alt="'+esc(b.business_name)+' - تصویر '+(i+1)+'" loading="eager" decoding="async" style="--photo-index:'+i+'">').join('')+'</div>':'<div class="business-card-gallery">'+imageList.map(url=>'<img src="'+esc(url)+'" alt="'+esc(b.business_name)+'" loading="lazy">').join('')+'</div>'):'<div class="business-card-no-photo">🏪</div>';
  const fx=(key)=>{
