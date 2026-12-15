@@ -134,7 +134,7 @@ let selectedBusiness=null,designAdmin=null;
 const defaults={badgeShape:'rect',badgeStyle:'luxury',badgeScale:100,badgeRotate:0,badgeGlow:55,badgePosition:'right',badgeText:'آگهی منتخب',badgeEmblem:'crown',emblemPosition:'top',emblemSize:22,emblemColor:'#fff1b8',crownGlow:65,crownSpeed:3,crownMotion:'spin',textFx:{title:{effect:'none',speed:2,delay:0,intensity:50,color:'#ffe08a'},desc:{effect:'none',speed:3,delay:0,intensity:35,color:'#ffe08a'},price:{effect:'none',speed:2,color:'#ffe08a',intensity:50},cta:{effect:'none',speed:2,color:'#ffe08a',intensity:50},badge:{effect:'none',speed:2,color:'#ffe08a',intensity:50}},colors:{badge:'#d6ac43',title:'#ffffff',desc:'#eeeeee',frame:'#d6ac43',glow:'#f5cf68',crownGlow:'#fff1b8',rule:'#d6ac43',price:'#d6ac43',cta:'#d6ac43',bg:'#1a1b1f'},hue:43,s:75,v:85,font:20,textStyles:{title:{size:20,family:'Tahoma',weight:'700',style:'normal'},desc:{size:12,family:'Tahoma',weight:'400',style:'normal'},price:{size:15,family:'Tahoma',weight:'700',style:'normal'}},radius:14,border:3,frameGlow:65,frameMotion:'pulse',frameSpeed:4,photoHeight:180,zoom:100,brightness:100,contrast:100,motion:'none',show:{badge:true,photo:true,line:true,desc:true,price:true,cta:true},title:'فروشگاه لوازم خانگی سامسونگ',desc:'عرضه انواع لوازم خانگی با شرایط ویژه فروش',cta:'مشاهده جزئیات آگهی',layers:['نشان منتخب','عکس آگهی','عنوان','خط جداکننده','توضیحات','قیمت','دکمه']};
 let st=JSON.parse(JSON.stringify(defaults)), history=[JSON.stringify(st)], hi=0, activeTab='color', target='badge', sx=100, sy=25;
 const $=id=>document.getElementById(id);
-function snapshot(){history=history.slice(0,hi+1);history.push(JSON.stringify(st));if(history.length>60)history.shift();hi=history.length-1}
+function snapshot(){const current=JSON.stringify(st);if(history[hi]===current)return;history=history.slice(0,hi+1);history.push(current);if(history.length>60)history.shift();hi=history.length-1}
 function setColor(k,c){st.colors[k]=c;renderPreview()}
 function hexToRgb(h){let x=h.replace('#','');if(x.length===3)x=x.split('').map(a=>a+a).join('');let n=parseInt(x,16);return[(n>>16)&255,(n>>8)&255,n&255]}
 function hsvHex(h,s,v){s/=100;v/=100;let c=v*s,x=c*(1-Math.abs((h/60)%2-1)),m=v-c,r=0,g=0,b=0;if(h<60)[r,g,b]=[c,x,0];else if(h<120)[r,g,b]=[x,c,0];else if(h<180)[r,g,b]=[0,c,x];else if(h<240)[r,g,b]=[0,x,c];else if(h<300)[r,g,b]=[x,0,c];else[r,g,b]=[c,0,x];return'#'+[r,g,b].map(z=>Math.round((z+m)*255).toString(16).padStart(2,'0')).join('')}
@@ -184,6 +184,9 @@ $('redo').onclick=()=>{if(hi<history.length-1){hi++;st=JSON.parse(history[hi]);r
 $('mobile').onclick=()=>{$('ad').style.maxWidth='420px';$('previewMode').textContent='موبایل'};
 $('desktop').onclick=()=>{$('ad').style.maxWidth='100%';$('previewMode').textContent='کامپیوتر'};
 try{let saved=localStorage.getItem('rasa-featured-design-studio');if(saved){let old=JSON.parse(saved);st={...JSON.parse(JSON.stringify(defaults)),...old,colors:{...defaults.colors,...(old.colors||{})},show:{...defaults.show,...(old.show||{})},textFx:{...defaults.textFx,...(old.textFx||{})},textStyles:{...defaults.textStyles,...(old.textStyles||{}),title:{...defaults.textStyles.title,size:old.textStyles?.title?.size??old.font??defaults.font,...(old.textStyles?.title||{})},desc:{...defaults.textStyles.desc,...(old.textStyles?.desc||{})},price:{...defaults.textStyles.price,...(old.textStyles?.price||{})}}}}}catch(e){}
+history=[JSON.stringify(st)];hi=0;
+$('tools').addEventListener('change',()=>snapshot());
+$('tools').addEventListener('click',()=>snapshot());
 renderPreview();tools();
 async function connectSelectedBusiness(){
  const status=$('connectionStatus');
@@ -205,7 +208,7 @@ async function connectSelectedBusiness(){
   const {data:saved,error:savedError}=await designDb.from('featured_ad_designs').select('design,updated_at').eq('business_id',selectedBusinessId).maybeSingle();
   if(savedError)throw savedError;
   if(saved?.design){const old=saved.design;st={...JSON.parse(JSON.stringify(defaults)),...old,colors:{...defaults.colors,...(old.colors||{})},show:{...defaults.show,...(old.show||{})},textFx:{...defaults.textFx,...(old.textFx||{})},textStyles:{...defaults.textStyles,...(old.textStyles||{}),title:{...defaults.textStyles.title,size:old.textStyles?.title?.size??old.font??defaults.font,...(old.textStyles?.title||{})},desc:{...defaults.textStyles.desc,...(old.textStyles?.desc||{})},price:{...defaults.textStyles.price,...(old.textStyles?.price||{})}}}}
-  snapshot();renderPreview();tools();
+  history=[JSON.stringify(st)];hi=0;renderPreview();tools();
   if(status)status.textContent='متصل به آگهی واقعی: '+business.business_name+' · عکس‌های ثبت‌شده خودکار بارگذاری شدند. ذخیره‌سازی این طرح مستقل است.';
  }catch(error){if(status)status.textContent='اتصال آگهی انجام نشد: '+error.message}
 }
