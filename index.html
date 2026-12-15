@@ -1528,12 +1528,12 @@ function renderBusinessDirectory(){
   $('businessMarketStatus').textContent=(regular.length+demos.length).toLocaleString('fa-IR')+' آگهی در بخش کاربران؛ شامل '+demos.length.toLocaleString('fa-IR')+' نمونه نمایشی';
   const featuredSection=featuredRoot.closest('.business-featured-section');
   const featuredHeading=featuredSection?.querySelector('.business-list-heading');
-  if(featuredHeading)featuredHeading.hidden=featured.length===0;
-  featuredRoot.hidden=featured.length===0;
+  if(featuredHeading)featuredHeading.hidden=false;
+  featuredRoot.hidden=false;
   if(window.rasaBusinessFeaturedTimer){clearInterval(window.rasaBusinessFeaturedTimer);window.rasaBusinessFeaturedTimer=null;}
   const featuredCycle=featured.slice(0,5);
   let featuredIndex=0;
-  featuredRoot.innerHTML=featuredCycle.length?businessDirectoryCardMarkup(featuredCycle[0],true):'';
+  featuredRoot.innerHTML=featuredCycle.length?businessDirectoryCardMarkup(featuredCycle[0],true):'<div class="empty">هنوز کسب‌وکاری به‌عنوان آگهی منتخب انتخاب نشده است. پس از تأیید کسب‌وکار، از پنل مدیریت آن را منتخب کن.</div>';
   if(featuredCycle.length>1){
     window.rasaBusinessFeaturedTimer=setInterval(()=>{
       featuredIndex=(featuredIndex+1)%featuredCycle.length;
