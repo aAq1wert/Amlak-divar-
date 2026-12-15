@@ -1469,7 +1469,7 @@ async function refreshMyBusinessRepostStatus(){
  }catch(error){console.warn('وضعیت بازنشر کسب‌وکارها دریافت نشد:',error.message);}
 }
 const businessFeaturedDesigns=new Map();
-let featuredDisplaySettings={enabled:true,interval:10,transition:'slide',frameColor:'#d6ac43',glowColor:'#f5d27c',backgroundColor:'#211b10',textColor:'#fff0c8',badgeColor:'#d6ac43',radius:16,borderWidth:2,glow:70,glowMode:'both',glowSpeed:4,cardScale:100,showArrows:true,showDots:true,pauseOnHover:true,maxItems:5,order:'newest'};
+let featuredDisplaySettings={enabled:true,interval:10,transition:'slide',frameColor:'#d6ac43',outerFrameColor:'#d6ac43',innerFrameColor:'#f5d27c',frameMotion:'cycle',frameMotionSpeed:4,glowColor:'#f5d27c',backgroundColor:'#211b10',textColor:'#fff0c8',badgeColor:'#d6ac43',radius:16,borderWidth:2,glow:70,glowMode:'both',glowSpeed:4,cardScale:100,showArrows:true,showDots:true,pauseOnHover:true,maxItems:5,order:'newest'};
 async function loadFeaturedDisplaySettings(){
  if(!db)return;
  try{const {data,error}=await db.from('featured_display_settings').select('settings').eq('id',true).maybeSingle();if(error)throw error;if(data?.settings)featuredDisplaySettings={...featuredDisplaySettings,...data.settings};}
@@ -1479,16 +1479,16 @@ function applyFeaturedDisplaySettings(){
  const s=featuredDisplaySettings,root=document.getElementById('businessFeaturedCards'),section=root?.closest('.business-featured-section');if(!section)return;
  let style=document.getElementById('rasa-featured-live-settings');
  if(!style){style=document.createElement('style');style.id='rasa-featured-live-settings';document.head.appendChild(style);}
- const glow=s.glowMode==='none'?0:Math.round((Number(s.glow)||0)*.24),speed=Math.max(1,Number(s.glowSpeed)||4);
+ const glow=s.glowMode==='none'?0:Math.round((Number(s.glow)||0)*.24),speed=Math.max(1,Number(s.glowSpeed)||4),frameSpeed=Math.max(1,Number(s.frameMotionSpeed)||4),outer=s.outerFrameColor||s.frameColor,inner=s.innerFrameColor||s.glowColor,frameAnim=s.frameMotion||'cycle';
  style.textContent=`
  #business-market .business-featured-section{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:8px!important;max-height:none!important;overflow:hidden!important}
- #business-market .business-featured-slides .business-featured-slide{border:${Math.max(1,Number(s.borderWidth)||2)}px solid ${s.frameColor}!important;border-radius:${Math.max(0,Number(s.radius)||0)}px!important;background:${s.backgroundColor}!important;box-shadow:0 0 ${glow}px ${s.glowColor}88,0 8px 24px #0008!important;overflow:visible!important;position:relative}
+ #business-market .business-featured-slides .business-featured-slide{border:${Math.max(1,Number(s.borderWidth)||2)}px solid ${outer}!important;border-radius:${Math.max(0,Number(s.radius)||0)}px!important;background:${s.backgroundColor}!important;box-shadow:0 0 ${glow}px ${s.glowColor}88,0 8px 24px #0008!important;overflow:visible!important;position:relative}
  #business-market .business-featured-slides .business-featured-slide[data-glow-mode="spin"]{animation:rasaFeaturedFrameGlow ${speed}s linear infinite}
  #business-market .business-featured-slides .business-featured-slide[data-glow-mode="pulse"]{animation:rasaFeaturedFramePulse ${Math.max(1,speed/2)}s ease-in-out infinite}
  #business-market .business-featured-slides .business-featured-slide[data-glow-mode="both"]{animation:rasaFeaturedFrameGlow ${speed}s linear infinite,rasaFeaturedFramePulse ${Math.max(1,speed/2)}s ease-in-out infinite}
  @keyframes rasaFeaturedFrameGlow{0%,100%{border-color:${s.frameColor};box-shadow:0 0 ${glow}px ${s.glowColor}88}50%{border-color:${s.glowColor};box-shadow:0 0 ${glow*1.6}px ${s.glowColor}}}
  @keyframes rasaFeaturedFramePulse{0%,100%{box-shadow:0 0 ${glow*.45}px ${s.glowColor}66}50%{box-shadow:0 0 ${glow*1.5}px ${s.glowColor}}}
- #business-market .business-featured-track .business-card-featured{border:${Math.max(1,Number(s.borderWidth)||2)}px solid ${s.frameColor}!important;border-radius:${Math.max(0,Number(s.radius)||0)}px!important;background:${s.backgroundColor}!important;color:${s.textColor}!important;box-shadow:0 0 ${glow}px ${s.glowColor}99,0 8px 22px #0009!important;transform:scale(${Math.min(1.12,Math.max(.8,(Number(s.cardScale)||100)/100))})}
+ #business-market .business-featured-track .business-card-featured{border:${Math.max(1,Number(s.borderWidth)||2)}px solid ${inner}!important;border-radius:${Math.max(0,Number(s.radius)||0)}px!important;background:${s.backgroundColor}!important;color:${s.textColor}!important;box-shadow:0 0 ${glow}px ${s.glowColor}99,0 8px 22px #0009!important;transform:scale(${Math.min(1.12,Math.max(.8,(Number(s.cardScale)||100)/100))})}
  #business-market .business-featured-slide[data-card-motion="fade"] .business-card-featured{animation:rasaFeaturedFade .8s ease-in-out infinite alternate}
  #business-market .business-featured-slide[data-card-motion="slide"] .business-card-featured{animation:rasaFeaturedSlide 2s ease-in-out infinite alternate}
  #business-market .business-featured-slide[data-card-motion="zoom"] .business-card-featured{animation:rasaFeaturedZoom 2.5s ease-in-out infinite alternate}
@@ -1537,7 +1537,7 @@ function applyFeaturedDisplaySettings(){
  @keyframes rasaFeaturedSlide{from{opacity:0;transform:translateX(26px) scale(${Math.min(1.12,Math.max(.8,(Number(s.cardScale)||100)/100))})}to{opacity:1;transform:scale(${Math.min(1.12,Math.max(.8,(Number(s.cardScale)||100)/100))})}}
  @keyframes rasaFeaturedZoom{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(${Math.min(1.12,Math.max(.8,(Number(s.cardScale)||100)/100))})}}
  `;
- style.textContent+=`
+ style.textContent+=` #business-market .business-featured-slides .business-featured-slide[data-frame-motion="pulse"]{animation:rasaDualFramePulse ${frameSpeed}s ease-in-out infinite!important}\n #business-market .business-featured-slides .business-featured-slide[data-frame-motion="cycle"]{animation:rasaDualFrameCycle ${frameSpeed}s linear infinite!important}\n #business-market .business-featured-slides .business-featured-slide[data-frame-motion="rainbow"]{animation:rasaDualFrameRainbow ${frameSpeed*2}s linear infinite!important}\n #business-market .business-featured-slides .business-featured-slide[data-frame-motion="none"]{animation:none!important}\n #business-market .business-featured-slides .business-featured-slide .business-card-featured{border-color:${inner}!important}\n @keyframes rasaDualFramePulse{0%,100%{border-color:${outer};box-shadow:0 0 ${glow*.5}px ${outer}88}50%{border-color:${inner};box-shadow:0 0 ${glow*1.7}px ${inner}}}\n @keyframes rasaDualFrameCycle{0%,100%{border-color:${outer};filter:drop-shadow(0 0 ${glow*.2}px ${outer})}50%{border-color:${inner};filter:drop-shadow(0 0 ${glow}px ${inner})}}\n @keyframes rasaDualFrameRainbow{to{filter:hue-rotate(360deg)}}\n
  #business-market .business-featured-section{overflow:hidden!important;max-height:none!important}
  #business-market .business-featured-track{display:block!important;overflow:hidden!important;scroll-snap-type:none!important;padding:4px!important;direction:ltr!important}
  #business-market .business-featured-slides{display:flex;flex-direction:row;width:100%;direction:ltr;transition:transform 0.65s cubic-bezier(.22,.75,.25,1);will-change:transform}
@@ -1545,7 +1545,7 @@ function applyFeaturedDisplaySettings(){
  #business-market .business-featured-slide .business-card-featured{width:100%;max-width:none;min-height:145px;max-height:none;box-sizing:border-box;transform:scale(1)}
   @media(max-width:520px){#business-market .business-featured-slide .business-card-featured{grid-template-columns:92px minmax(0,1fr);min-height:132px}}
  `;
- section.dataset.glowMode='none';section.dataset.glowSpeed=String(speed);root.querySelectorAll('.business-featured-slide').forEach(slide=>{slide.dataset.glowMode=s.glowMode||'both';slide.dataset.glowSpeed=String(speed)});
+ section.dataset.glowMode='none';section.dataset.glowSpeed=String(speed);root.querySelectorAll('.business-featured-slide').forEach(slide=>{slide.dataset.glowMode=s.glowMode||'both';slide.dataset.glowSpeed=String(speed);slide.dataset.frameMotion=frameAnim});
 }
 
 function featuredDesignPresentation(b){
