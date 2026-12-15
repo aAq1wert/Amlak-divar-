@@ -11,6 +11,53 @@
 
 /* نمایشگر طیف کامل و همیشه باز برای هر بخش رنگ */
 .advanced-color-picker{display:block;width:100%;box-sizing:border-box;margin-top:12px;padding:16px;border:1px solid #c49a3a;border-radius:13px;background:linear-gradient(145deg,#20232b,#0d0f14);box-shadow:0 8px 22px #0008}.advanced-color-picker.open{display:block}.acp-sv{height:390px;min-height:320px;border:1px solid #ffffff88;border-radius:14px;position:relative;touch-action:none;cursor:crosshair;background-color:#f00;background-image:linear-gradient(to bottom,#fff 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#ff0000 0%,#ffff00 16.666%,#00ff00 33.333%,#00ffff 50%,#0000ff 66.666%,#ff00ff 83.333%,#ff0000 100%);box-shadow:inset 0 0 0 1px #0005,0 7px 22px #0009;overflow:hidden}.acp-hue{display:block;width:100%;height:30px;margin:12px 0 8px;appearance:none;border:1px solid #ffffff66;border-radius:18px;background:linear-gradient(90deg,#f00 0%,#ff0 16.66%,#0f0 33.33%,#0ff 50%,#00f 66.66%,#f0f 83.33%,#f00 100%);touch-action:pan-x}.acp-hue::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid #202020;box-shadow:0 0 0 2px #fff8,0 2px 8px #000}.acp-bright{display:block;width:100%;height:26px;margin:8px 0;appearance:none;border:1px solid #ffffff66;border-radius:18px;touch-action:pan-x}.acp-bright::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #222;box-shadow:0 1px 7px #000}.acp-marker{position:absolute;width:16px;height:16px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #111,0 0 9px #fff;transform:translate(-50%,-50%);pointer-events:none}.acp-hue{width:100%;height:26px;margin:12px 0 5px;appearance:none;border-radius:20px;background:linear-gradient(90deg,red,#ff0,#0f0,#0ff,#00f,#f0f,red);touch-action:pan-x}.acp-hue::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid #222;box-shadow:0 0 5px #fff}.acp-bright{width:100%;height:22px;accent-color:#d6ac43;border-radius:20px;touch-action:pan-x}.acp-bottom{display:grid;grid-template-columns:38px 1fr;gap:8px;align-items:center;margin-top:7px}.acp-chip{height:36px;border:2px solid #fff;border-radius:8px;box-shadow:0 0 0 1px #555}.acp-hex{width:100%;direction:ltr;padding:8px;border-radius:8px;border:1px solid #65552f;background:#090a0d;color:white;font:14px monospace}.acp-toggle{margin-top:7px;padding:7px 10px;border:1px solid #80652e;border-radius:8px;background:#282319;color:#f8df9f;font:12px Tahoma;cursor:pointer}.acp-label{font-size:13px;color:#d9c99f;margin:6px 0 2px}
+
+/* افکت‌های ورود اسلاید؛ روی قاب و محتوای همان آگهی اجرا می‌شوند */
+.business-featured-slide.is-entering>.business-featured-frame{transform-origin:center center;backface-visibility:hidden;animation-duration:.9s;animation-timing-function:cubic-bezier(.2,.75,.25,1);animation-fill-mode:both}
+.business-featured-slide.is-entering[data-entry-effect="fade"]>.business-featured-frame{animation-name:rasaEntryFade}
+.business-featured-slide.is-entering[data-entry-effect="slide"]>.business-featured-frame{animation-name:rasaEntrySlide}
+.business-featured-slide.is-entering[data-entry-effect="zoom"]>.business-featured-frame{animation-name:rasaEntryZoom}
+.business-featured-slide.is-entering[data-entry-effect="flip"]>.business-featured-frame{animation-name:rasaEntryFlip}
+.business-featured-slide.is-entering[data-entry-effect="rotate"]>.business-featured-frame{animation-name:rasaEntryRotate}
+.business-featured-slide.is-entering[data-entry-effect="bounce"]>.business-featured-frame{animation-name:rasaEntryBounce}
+.business-featured-slide.is-entering[data-entry-effect="elastic"]>.business-featured-frame{animation-name:rasaEntryElastic}
+.business-featured-slide.is-entering[data-entry-effect="blur"]>.business-featured-frame{animation-name:rasaEntryBlur}
+.business-featured-slide.is-entering[data-entry-effect="rise"]>.business-featured-frame{animation-name:rasaEntryRise}
+.business-featured-slide.is-entering[data-entry-effect="swing"]>.business-featured-frame{animation-name:rasaEntrySwing}
+.business-featured-slide.is-entering[data-entry-effect="spin360"]>.business-featured-frame{animation-name:rasaEntrySpin360;animation-duration:1.15s}
+.business-featured-slide.is-entering[data-entry-effect="page"]>.business-featured-frame{animation-name:rasaEntryPage;transform-origin:left center;animation-duration:1.05s}
+.business-featured-slide.is-entering[data-entry-effect="cube"]>.business-featured-frame{animation-name:rasaEntryCube;animation-duration:1.05s}
+.business-featured-slide.is-entering[data-entry-effect="door"]>.business-featured-frame{animation-name:rasaEntryDoor;transform-origin:left center}
+.business-featured-slide.is-entering[data-entry-effect="flipx"]>.business-featured-frame{animation-name:rasaEntryFlipX}
+.business-featured-slide.is-entering[data-entry-effect="flipy"]>.business-featured-frame{animation-name:rasaEntryFlipY}
+.business-featured-slide.is-entering[data-entry-effect="swirl"]>.business-featured-frame{animation-name:rasaEntrySwirl;animation-duration:1.1s}
+.business-featured-slide.is-entering[data-entry-effect="zoomfade"]>.business-featured-frame{animation-name:rasaEntryZoomFade}
+.business-featured-slide.is-entering[data-entry-effect="slideup"]>.business-featured-frame{animation-name:rasaEntryUp}
+.business-featured-slide.is-entering[data-entry-effect="slideleft"]>.business-featured-frame{animation-name:rasaEntryLeft}
+.business-featured-slide.is-entering[data-entry-effect="slideright"]>.business-featured-frame{animation-name:rasaEntryRight}
+@keyframes rasaEntryFade{from{opacity:0}to{opacity:1}}
+@keyframes rasaEntrySlide{from{opacity:.25;translate:30px 0}to{opacity:1;translate:0 0}}
+@keyframes rasaEntryZoom{from{opacity:.2;scale:.84}to{opacity:1;scale:1}}
+@keyframes rasaEntryFlip{from{opacity:.2;transform:perspective(900px) rotateY(85deg)}to{opacity:1;transform:perspective(900px) rotateY(0)}}
+@keyframes rasaEntryRotate{from{opacity:0;transform:rotate(-18deg) scale(.8)}to{opacity:1;transform:rotate(0) scale(1)}}
+@keyframes rasaEntryBounce{0%{opacity:0;translate:0 35px}65%{opacity:1;translate:0 -8px}100%{translate:0 0}}
+@keyframes rasaEntryElastic{0%{opacity:0;scale:.7}55%{opacity:1;scale:1.08}75%{scale:.96}100%{scale:1}}
+@keyframes rasaEntryBlur{from{opacity:0;filter:blur(12px)}to{opacity:1;filter:blur(0)}}
+@keyframes rasaEntryRise{from{opacity:0;translate:0 45px}to{opacity:1;translate:0 0}}
+@keyframes rasaEntrySwing{0%{opacity:0;transform:rotate(-9deg)}70%{opacity:1;transform:rotate(3deg)}100%{transform:rotate(0)}}
+@keyframes rasaEntrySpin360{from{opacity:0;transform:perspective(1000px) rotateY(-360deg) scale(.78)}to{opacity:1;transform:perspective(1000px) rotateY(0) scale(1)}}
+@keyframes rasaEntryPage{from{opacity:.3;transform:perspective(1100px) rotateY(-100deg)}to{opacity:1;transform:perspective(1100px) rotateY(0)}}
+@keyframes rasaEntryCube{from{opacity:0;transform:perspective(1000px) rotateY(-90deg) translateZ(-90px)}to{opacity:1;transform:perspective(1000px) rotateY(0) translateZ(0)}}
+@keyframes rasaEntryDoor{from{opacity:.2;transform:perspective(1000px) rotateY(-82deg)}to{opacity:1;transform:perspective(1000px) rotateY(0)}}
+@keyframes rasaEntryFlipX{from{opacity:0;transform:perspective(900px) rotateX(90deg)}to{opacity:1;transform:perspective(900px) rotateX(0)}}
+@keyframes rasaEntryFlipY{from{opacity:0;transform:perspective(900px) rotateY(90deg)}to{opacity:1;transform:perspective(900px) rotateY(0)}}
+@keyframes rasaEntrySwirl{from{opacity:0;transform:rotate(-160deg) scale(.35)}to{opacity:1;transform:rotate(0) scale(1)}}
+@keyframes rasaEntryZoomFade{from{opacity:0;scale:1.25;filter:blur(5px)}to{opacity:1;scale:1;filter:blur(0)}}
+@keyframes rasaEntryUp{from{opacity:0;translate:0 55px}to{opacity:1;translate:0 0}}
+@keyframes rasaEntryLeft{from{opacity:0;translate:55px 0}to{opacity:1;translate:0 0}}
+@keyframes rasaEntryRight{from{opacity:0;translate:-55px 0}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){.business-featured-slide.is-entering>.business-featured-frame{animation:none!important}}
+
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand">RASA MALAK · FEATURED MOTION STUDIO<small>استودیوی تنظیم ظاهر، رنگ، نور و گردش آگهی‌های منتخب</small></div><div class="actions"><a class="btn" href="./featured-manager.html">بازگشت به مدیریت آگهی‌ها</a><a class="btn" href="./index.html">مشاهده سایت</a></div></header>
@@ -28,7 +75,7 @@
 <div class="grid"><div class="field"><label>نوع نور</label><select id="glowMode"><option value="none">خاموش</option><option value="spin">نور چرخشی</option><option value="pulse">ضربانی</option><option value="both">چرخشی و ضربانی</option></select></div><div class="field"><label>تم آماده</label><select id="theme"><option value="custom">سفارشی</option><option value="gold">طلایی لوکس</option><option value="blue">آبی نئونی</option><option value="purple">بنفش نئونی</option><option value="emerald">زمردی</option><option value="silver">نقره‌ای</option></select></div></div>
 <div class="presets"><button class="preset" type="button" data-preset="gold">طلایی سلطنتی</button><button class="preset" type="button" data-preset="neon">نئونی</button><button class="preset" type="button" data-preset="emerald">زمردی</button><button class="preset" type="button" data-preset="silver">نقره‌ای</button></div>
 </section>
-<section class="section"><h3>🎞️ حرکت و زمان‌بندی</h3><div class="grid"><div class="field"><label>فاصله تعویض آگهی (ثانیه) <b id="intervalVal"></b></label><input id="interval" type="range" min="5" max="30" step="1"></div><div class="field"><label>نوع حرکت</label><select id="transition"><option value="slide">اسلایدی روان</option><option value="fade">محو و ظاهر شدن</option><option value="zoom">بزرگ‌نمایی</option><option value="flip">چرخش سه‌بعدی</option><option value="rotate">ورود چرخشی</option><option value="bounce">پرش نرم</option><option value="elastic">فنری و کشسان</option><option value="blur">محو و شفاف</option><option value="rise">ورود از پایین</option><option value="swing">تاب‌دار</option><option value="none">بدون افکت اضافه</option></select></div><div class="field"><label>تعداد آگهی در چرخه</label><input id="maxItems" type="number" min="1" max="20"></div><div class="field"><label>ترتیب نمایش</label><select id="order"><option value="newest">جدیدترین ابتدا</option><option value="random">تصادفی</option></select></div></div>
+<section class="section"><h3>🎞️ حرکت و زمان‌بندی</h3><div class="grid"><div class="field"><label>فاصله تعویض آگهی (ثانیه) <b id="intervalVal"></b></label><input id="interval" type="range" min="5" max="30" step="1"></div><div class="field"><label>نوع حرکت</label><select id="transition"><option value="slide">اسلایدی روان</option><option value="fade">محو و ظاهر شدن</option><option value="zoom">بزرگ‌نمایی</option><option value="flip">چرخش سه‌بعدی</option><option value="rotate">ورود چرخشی</option><option value="bounce">پرش نرم</option><option value="elastic">فنری و کشسان</option><option value="blur">محو و شفاف</option><option value="rise">ورود از پایین</option><option value="swing">تاب‌دار</option><option value="spin360">چرخش کامل ۳۶۰ درجه</option><option value="page">ورق‌خوردن صفحه‌ای</option><option value="cube">مکعب سه‌بعدی</option><option value="door">بازشدن درِ سه‌بعدی</option><option value="flipx">واژگونی عمودی</option><option value="flipy">واژگونی افقی</option><option value="swirl">چرخش مارپیچی</option><option value="zoomfade">زوم همراه محو</option><option value="slideup">ورود از پایین</option><option value="slideleft">ورود از چپ</option><option value="slideright">ورود از راست</option><option value="blur">محو و شفاف</option><option value="none">بدون افکت اضافه</option></select></div><div class="field"><label>تعداد آگهی در چرخه</label><input id="maxItems" type="number" min="1" max="20"></div><div class="field"><label>ترتیب نمایش</label><select id="order"><option value="newest">جدیدترین ابتدا</option><option value="random">تصادفی</option></select></div></div>
 <div class="checks"><label><input id="enabled" type="checkbox"> گردش خودکار روشن باشد</label><label><input id="showArrows" type="checkbox"> نمایش فلش قبلی و بعدی</label><label><input id="showDots" type="checkbox"> نمایش نقطه‌های راهنما</label><label><input id="pauseOnHover" type="checkbox"> توقف هنگام لمس/قرارگیری نشانگر</label></div>
 <div class="field"><label>اندازه کارت منتخب <b id="cardScaleVal"></b></label><input id="cardScale" type="range" min="75" max="125" step="1"></div>
 </section>
