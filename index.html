@@ -1492,22 +1492,22 @@ function applyFeaturedDisplaySettings(){
  #business-market .business-featured-slide[data-card-motion="fade"] .business-card-featured{animation:rasaFeaturedFade .8s ease-in-out infinite alternate}
  #business-market .business-featured-slide[data-card-motion="slide"] .business-card-featured{animation:rasaFeaturedSlide 2s ease-in-out infinite alternate}
  #business-market .business-featured-slide[data-card-motion="zoom"] .business-card-featured{animation:rasaFeaturedZoom 2.5s ease-in-out infinite alternate}
- #business-market .business-featured-slide[data-card-motion="float"] .business-card-featured{animation:rasaCardFloat 4s ease-in-out infinite}
- #business-market .business-featured-slide[data-card-motion="pulse"] .business-card-featured{animation:rasaCardPulse 3s ease-in-out infinite}
- #business-market .business-featured-slide[data-card-motion="spin"] .business-card-featured{animation:rasaCardSpin 8s linear infinite}
- #business-market .business-featured-slide[data-card-motion="orbit"] .business-card-featured{animation:rasaCardOrbit 5s ease-in-out infinite}
- #business-market .business-featured-slide[data-card-motion="flip"] .business-card-featured{animation:rasaCardFlip 6s ease-in-out infinite}
- #business-market .business-featured-slide[data-card-motion="roll"] .business-card-featured{animation:rasaCardRoll 5s ease-in-out infinite}
- #business-market .business-featured-slide[data-card-motion="swing"] .business-card-featured{animation:rasaCardSwing 4s ease-in-out infinite}
- #business-market .business-featured-slide[data-card-motion="bounce"] .business-card-featured{animation:rasaCardBounce 3s ease-in-out infinite}
- #business-market .business-featured-slide[data-card-motion="elastic"] .business-card-featured{animation:rasaCardElastic 4s ease-in-out infinite}
- #business-market .business-featured-slide[data-card-motion="shake"] .business-card-featured{animation:rasaCardShake 1.5s ease-in-out infinite}
- #business-market .business-featured-slide[data-card-motion="tilt"] .business-card-featured{animation:rasaCardTilt 5s ease-in-out infinite}
- #business-market .business-featured-slide[data-card-motion="blur"] .business-card-featured{animation:rasaCardBlur 4s ease-in-out infinite alternate}
- #business-market .business-featured-slide[data-card-motion="glow"] .business-card-featured{animation:rasaCardGlow 3s ease-in-out infinite alternate}
- #business-market .business-featured-slide[data-card-motion="rainbow"] .business-card-featured{animation:rasaCardRainbow 8s linear infinite}
- #business-market .business-featured-slide[data-card-motion="spiral"] .business-card-featured{animation:rasaCardSpiral 5s ease-in-out infinite}
- #business-market .business-featured-slide[data-card-motion="zoomspin"] .business-card-featured{animation:rasaCardZoomSpin 4s ease-in-out infinite}
+ #business-market .business-featured-slide[data-card-motion="float"] .business-card-featured{animation:rasaCardFloat var(--rasa-card-motion-speed,5s) ease-in-out infinite}
+ #business-market .business-featured-slide[data-card-motion="pulse"] .business-card-featured{animation:rasaCardPulse var(--rasa-card-motion-speed,5s) ease-in-out infinite}
+ #business-market .business-featured-slide[data-card-motion="spin"] .business-card-featured{animation:rasaCardSpin var(--rasa-card-motion-speed,5s) linear infinite}
+ #business-market .business-featured-slide[data-card-motion="orbit"] .business-card-featured{animation:rasaCardOrbit var(--rasa-card-motion-speed,5s) ease-in-out infinite}
+ #business-market .business-featured-slide[data-card-motion="flip"] .business-card-featured{animation:rasaCardFlip var(--rasa-card-motion-speed,5s) ease-in-out infinite}
+ #business-market .business-featured-slide[data-card-motion="roll"] .business-card-featured{animation:rasaCardRoll var(--rasa-card-motion-speed,5s) ease-in-out infinite}
+ #business-market .business-featured-slide[data-card-motion="swing"] .business-card-featured{animation:rasaCardSwing var(--rasa-card-motion-speed,5s) ease-in-out infinite}
+ #business-market .business-featured-slide[data-card-motion="bounce"] .business-card-featured{animation:rasaCardBounce var(--rasa-card-motion-speed,5s) ease-in-out infinite}
+ #business-market .business-featured-slide[data-card-motion="elastic"] .business-card-featured{animation:rasaCardElastic var(--rasa-card-motion-speed,5s) ease-in-out infinite}
+ #business-market .business-featured-slide[data-card-motion="shake"] .business-card-featured{animation:rasaCardShake var(--rasa-card-motion-speed,5s) ease-in-out infinite}
+ #business-market .business-featured-slide[data-card-motion="tilt"] .business-card-featured{animation:rasaCardTilt var(--rasa-card-motion-speed,5s) ease-in-out infinite}
+ #business-market .business-featured-slide[data-card-motion="blur"] .business-card-featured{animation:rasaCardBlur var(--rasa-card-motion-speed,5s) ease-in-out infinite alternate}
+ #business-market .business-featured-slide[data-card-motion="glow"] .business-card-featured{animation:rasaCardGlow var(--rasa-card-motion-speed,5s) ease-in-out infinite alternate}
+ #business-market .business-featured-slide[data-card-motion="rainbow"] .business-card-featured{animation:rasaCardRainbow var(--rasa-card-motion-speed,5s) linear infinite}
+ #business-market .business-featured-slide[data-card-motion="spiral"] .business-card-featured{animation:rasaCardSpiral var(--rasa-card-motion-speed,5s) ease-in-out infinite}
+ #business-market .business-featured-slide[data-card-motion="zoomspin"] .business-card-featured{animation:rasaCardZoomSpin var(--rasa-card-motion-speed,5s) ease-in-out infinite}
  @keyframes rasaCardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
  @keyframes rasaCardPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
  @keyframes rasaCardSpin{to{transform:rotate(360deg)}}
@@ -1543,8 +1543,7 @@ function applyFeaturedDisplaySettings(){
  #business-market .business-featured-slides{display:flex;flex-direction:row;width:100%;direction:ltr;transition:transform 0.65s cubic-bezier(.22,.75,.25,1);will-change:transform}
  #business-market .business-featured-slide{flex:0 0 100%;width:100%;min-width:100%;box-sizing:border-box;padding:7px;direction:rtl;transition:box-shadow .3s,border-color .3s}
  #business-market .business-featured-slide .business-card-featured{width:100%;max-width:none;min-height:145px;max-height:none;box-sizing:border-box;transform:scale(1)}
- #business-market .business-featured-slide .business-card-featured{animation:none!important}
- @media(max-width:520px){#business-market .business-featured-slide .business-card-featured{grid-template-columns:92px minmax(0,1fr);min-height:132px}}
+  @media(max-width:520px){#business-market .business-featured-slide .business-card-featured{grid-template-columns:92px minmax(0,1fr);min-height:132px}}
  `;
  section.dataset.glowMode='none';section.dataset.glowSpeed=String(speed);root.querySelectorAll('.business-featured-slide').forEach(slide=>{slide.dataset.glowMode=s.glowMode||'both';slide.dataset.glowSpeed=String(speed)});
 }
@@ -1558,7 +1557,7 @@ function featuredDesignPresentation(b){
  const titleType=typoCss('title',20,'700'),descType=typoCss('desc',12,'400');
  const titleStyle='font-size:'+titleType.size+'px;font-family:'+titleType.family+';font-weight:'+titleType.weight+';font-style:'+titleType.style;
  const descStyle=' style="font-size:'+descType.size+'px;font-family:'+descType.family+';font-weight:'+descType.weight+';font-style:'+descType.style+'"'+(design.show?.desc===false?' hidden':'');
- const style=['--rasa-design-frame:'+hex(colors.frame,'#d6ac43'),'--rasa-design-bg:'+hex(colors.bg,'#17191e'),'--rasa-design-title:'+hex(colors.title,'#ffffff'),'--rasa-design-desc:'+hex(colors.desc,'#eeeeee'),'--rasa-design-badge:'+hex(colors.badge,'#d6ac43'),'--rasa-design-glow:'+hex(colors.glow,'#d6ac43'),'--rasa-design-border:'+clamp(design.border,1,10,3)+'px','--rasa-design-radius:'+clamp(design.radius,0,36,14)+'px','--rasa-design-badge-scale:'+clamp(design.badgeScale,65,150,100)+'%','--rasa-design-badge-rotate:'+clamp(design.badgeRotate,-25,25,0)+'deg','--rasa-design-photo-brightness:'+clamp(design.brightness,40,160,100)+'%','--rasa-design-photo-contrast:'+clamp(design.contrast,40,180,100)+'%'].join(';');
+ const style=['--rasa-design-frame:'+hex(colors.frame,'#d6ac43'),'--rasa-design-bg:'+hex(colors.bg,'#17191e'),'--rasa-design-title:'+hex(colors.title,'#ffffff'),'--rasa-design-desc:'+hex(colors.desc,'#eeeeee'),'--rasa-design-badge:'+hex(colors.badge,'#d6ac43'),'--rasa-design-glow:'+hex(colors.glow,'#d6ac43'),'--rasa-design-border:'+clamp(design.border,1,10,3)+'px','--rasa-design-radius:'+clamp(design.radius,0,36,14)+'px','--rasa-design-badge-scale:'+clamp(design.badgeScale,65,150,100)+'%','--rasa-design-badge-rotate:'+clamp(design.badgeRotate,-25,25,0)+'deg','--rasa-design-photo-brightness:'+clamp(design.brightness,40,160,100)+'%','--rasa-design-photo-contrast:'+clamp(design.contrast,40,180,100)+'%','--rasa-card-motion-speed':clamp(design.cardMotionSpeed,1,15,5)+'s'].join(';');
  const styles=['luxury','glass','neon','minimal','emerald','obsidian'],shapes=['rect','ribbon','circle','star','shield','hex','corner'];
  const badgeStyle=styles.includes(design.badgeStyle)?design.badgeStyle:'luxury',badgeShape=shapes.includes(design.badgeShape)?design.badgeShape:'rect';
  const emblems={crown:'♛',crown2:'♕',laurel:'❧',medal:'✥',diamond:'◆',star:'✦',none:''};
