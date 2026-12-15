@@ -1544,6 +1544,15 @@ function applyFeaturedDisplaySettings(){
  #business-market .business-featured-slides>.business-featured-slide[data-frame-motion="none"]:before{animation:none;border-color:${outer}}
  #business-market .business-featured-slides>.business-featured-slide[data-frame-motion="pulse"]:before{animation:rasaFeaturedOuterPulse ${frameSpeed}s ease-in-out infinite}
  #business-market .business-featured-slides>.business-featured-slide[data-frame-motion="rainbow"]:before{animation:rasaFeaturedOuterRainbow ${frameSpeed*2}s linear infinite}
+ #business-market .business-featured-slides>.business-featured-slide{border:0!important;background:transparent!important;box-shadow:none!important;padding:8px!important}
+ #business-market .business-featured-slides>.business-featured-slide:before{display:none!important}
+ #business-market .business-featured-slides>.business-featured-slide>.business-featured-frame{display:block!important;box-sizing:border-box!important;position:relative!important;width:100%!important;min-height:100%!important;padding:10px!important;border:${Math.max(1,Number(s.borderWidth)||2)}px solid ${outer}!important;border-radius:${Math.max(0,Number(s.radius)||0)}px!important;background:${s.backgroundColor||'transparent'}!important;box-shadow:0 0 ${glow}px ${s.glowColor}99,0 10px 28px #0008!important;isolation:isolate!important;overflow:visible!important}
+ #business-market .business-featured-slides>.business-featured-slide>.business-featured-frame:before{content:"";position:absolute;inset:2px;border:2px solid ${inner}!important;border-radius:calc(${Math.max(0,Number(s.radius)||0)}px - 2px)!important;pointer-events:none;z-index:5;animation:rasaFeaturedOuterFrame ${frameSpeed}s linear infinite}
+ #business-market .business-featured-slides>.business-featured-slide[data-frame-motion="none"]>.business-featured-frame:before{animation:none!important;border-color:${outer}!important}
+ #business-market .business-featured-slides>.business-featured-slide[data-frame-motion="pulse"]>.business-featured-frame:before{animation:rasaFeaturedOuterPulse ${frameSpeed}s ease-in-out infinite}
+ #business-market .business-featured-slides>.business-featured-slide[data-frame-motion="rainbow"]>.business-featured-frame:before{animation:rasaFeaturedOuterRainbow ${frameSpeed*2}s linear infinite}
+ #business-market .business-featured-frame>.business-card-featured{position:relative!important;z-index:1!important;width:100%!important;box-sizing:border-box!important}
+
  @keyframes rasaFeaturedOuterFrame{0%,100%{border-color:${outer};box-shadow:0 0 ${glow*.35}px ${outer}88}50%{border-color:${inner};box-shadow:0 0 ${glow}px ${inner}}}
  @keyframes rasaFeaturedOuterPulse{0%,100%{border-color:${outer};box-shadow:0 0 ${glow*.3}px ${outer}66}50%{border-color:${inner};box-shadow:0 0 ${glow*1.6}px ${inner}}}
  @keyframes rasaFeaturedOuterRainbow{to{filter:hue-rotate(360deg)}}
@@ -1657,7 +1666,7 @@ function renderBusinessDirectory(){
   else featured=featured.slice().sort((a,b)=>new Date(b.display_order_at||b.created_at||0)-new Date(a.display_order_at||a.created_at||0));
   const featuredCycle=featured.slice(0,Math.max(1,Math.min(20,Number(featuredDisplaySettings.maxItems)||5)));
   let featuredIndex=0;
-  const slides=featuredCycle.map((b,i)=>{const design=featuredDesignPresentation(b),motion=['fade','slide','zoom','float','pulse','spin','orbit','flip','roll','swing','bounce','elastic','shake','tilt','blur','glow','rainbow','spiral','zoomspin'].includes(design?.cardMotion)?design.cardMotion:'none';return '<div class="business-featured-slide" data-featured-slide="'+i+'" data-glow-mode="'+(featuredDisplaySettings.glowMode||'both')+'" data-frame-motion="'+(featuredDisplaySettings.frameMotion||'cycle')+'" '+(motion!=='none'?'data-card-motion="'+motion+'"':'')+'>'+businessDirectoryCardMarkup(b,true)+'</div>'}).join('');
+  const slides=featuredCycle.map((b,i)=>{const design=featuredDesignPresentation(b),motion=['fade','slide','zoom','float','pulse','spin','orbit','flip','roll','swing','bounce','elastic','shake','tilt','blur','glow','rainbow','spiral','zoomspin'].includes(design?.cardMotion)?design.cardMotion:'none';return '<div class="business-featured-slide" data-featured-slide="'+i+'" data-glow-mode="'+(featuredDisplaySettings.glowMode||'both')+'" data-frame-motion="'+(featuredDisplaySettings.frameMotion||'cycle')+'" '+(motion!=='none'?'data-card-motion="'+motion+'"':'')+'><div class="business-featured-frame">'+businessDirectoryCardMarkup(b,true)+'</div></div>'}).join('');
   featuredRoot.innerHTML=featuredCycle.length?'<div class="business-featured-slides">'+slides+'</div>':'<div class="empty">هنوز کسب‌وکاری به‌عنوان آگهی منتخب انتخاب نشده است. پس از تأیید کسب‌وکار، از پنل مدیریت آن را منتخب کن.</div>';
   const slideTrack=featuredRoot.querySelector('.business-featured-slides');
   const showFeatured=(i)=>{
