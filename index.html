@@ -1929,11 +1929,30 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
  function renderMemberPhone(){
   const mobile=normalizeMobile(profile?.mobile),e164=mobile?'+98'+mobile.slice(1):null;
   const verified=!!(e164&&member?.phone===e164);
-  $('rasa-member-info').innerHTML='<p class="rasa-muted">شماره ثبت‌شده: '+safe(profile?.mobile||'ثبت نشده')+' · '+(verified?'تأییدشده':'تأییدنشده')+'</p>';
+  $('rasa-member-info').innerHTML='<p class="rasa-muted">شماره ثبت‌شده: '+safe(profile?.mobile||'ثبت نشده')+' · '+(verified?'تأییدشده':'تأییدنشده')+'</p>'+
+   '<form id="rasa-link-email-form" class="rasa-email-link-form" style="margin:12px 0;padding:13px;border:1px solid #d9c89e;border-radius:12px;background:#fbf8f0">'+
+   '<label for="rasa-link-email" style="display:block;font-weight:700;margin-bottom:6px">اتصال ایمیل به همین حساب</label>'+
+   '<input id="rasa-link-email" type="email" required autocomplete="email" placeholder="ایمیل شما" value="'+safe(member?.email||'')+'" style="width:100%;padding:10px;border:1px solid #d8d0c0;border-radius:9px">'+
+   '<button type="submit" class="btn light" style="margin-top:9px">ثبت و ارسال تأیید ایمیل</button>'+
+   '<small style="display:block;margin-top:7px;color:#777">پس از ثبت، لینک تأیید به ایمیل ارسال می‌شود. حساب و سوابق شما تغییر نمی‌کند.</small></form>';
   $('rasa-link-phone-form').hidden=verified||!mobile;
   $('rasa-link-phone').value=mobile||'';
   if(verified)msg('rasa-member-msg','شماره موبایل این حساب تأیید شده است؛ ورود پیامکی فعال است.');
  }
+ $('rasa-member-info').addEventListener('submit',async e=>{
+  if(e.target.id!=='rasa-link-email-form')return;
+  e.preventDefault();
+  const email=$('rasa-link-email').value.trim().toLowerCase(),btn=e.target.querySelector('button[type="submit"]');
+  if(!member){msg('rasa-member-msg','ابتدا با کد پیامکی وارد حساب فعلی شوید.');return}
+  if(!email||!/^\\S+@\\S+\\.\\S+$/.test(email)){msg('rasa-member-msg','ایمیل معتبر وارد کنید.');return}
+  btn.disabled=true;msg('rasa-member-msg','در حال اتصال ایمیل به همین حساب…');
+  try{
+   const {data,error}=await client.auth.updateUser({email});
+   if(error)throw error;
+   msg('rasa-member-msg','درخواست ثبت شد. صندوق ورودی ایمیل و پوشه هرزنامه را باز کنید و لینک تأیید Supabase را بزنید. تا پیش از تأیید، ورود با ایمیل فعال نمی‌شود.');
+  }catch(err){msg('rasa-member-msg','اتصال ایمیل انجام نشد: '+err.message)}
+  finally{btn.disabled=false}
+ });
  async function loadProfile(){
   const {data:{session}}=await client.auth.getSession();member=session?.user||null;
   if(!member){profile=null;show('rasa-auth-forms');hide('rasa-member-dashboard');return false}
