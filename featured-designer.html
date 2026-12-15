@@ -182,7 +182,8 @@
 const SUPABASE_URL="https://ovzvcwycxthjmupimiln.supabase.co";
 const SUPABASE_KEY="sb_publishable_MZfrNDPiL83VHjSgkZkF3g_PwZfgcbf";
 const designDb=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
-const selectedBusinessId=new URLSearchParams(location.search).get("business_id");
+const designerParams=new URLSearchParams(location.search);
+const selectedBusinessId=designerParams.get("business_id")||designerParams.get("businessId")||designerParams.get("id");
 let selectedBusiness=null,designAdmin=null;
 const defaults={badgeShape:'rect',badgeStyle:'luxury',badgeScale:100,badgeRotate:0,badgeGlow:55,badgePosition:'right',badgeText:'آگهی منتخب',badgeEmblem:'crown',emblemPosition:'top',emblemSize:22,emblemColor:'#fff1b8',crownGlow:65,crownSpeed:3,crownMotion:'spin',textFx:{title:{effect:'none',speed:2,delay:0,intensity:50,color:'#ffe08a'},desc:{effect:'none',speed:3,delay:0,intensity:35,color:'#ffe08a'},price:{effect:'none',speed:2,color:'#ffe08a',intensity:50},cta:{effect:'none',speed:2,color:'#ffe08a',intensity:50},badge:{effect:'none',speed:2,color:'#ffe08a',intensity:50}},colors:{badge:'#d6ac43',title:'#ffffff',desc:'#eeeeee',frame:'#d6ac43',glow:'#f5cf68',crownGlow:'#fff1b8',rule:'#d6ac43',price:'#d6ac43',cta:'#d6ac43',bg:'#1a1b1f',photo:'#252525'},gradients:{},hue:43,s:75,v:85,font:20,textStyles:{title:{size:20,family:'Tahoma',weight:'700',style:'normal'},desc:{size:12,family:'Tahoma',weight:'400',style:'normal'},price:{size:15,family:'Tahoma',weight:'700',style:'normal'}},radius:14,border:3,frameGlow:65,frameMotion:'pulse',frameSpeed:4,photoHeight:180,zoom:100,brightness:100,contrast:100,motion:'none',show:{badge:true,photo:true,line:true,desc:true,price:true,cta:true},title:'فروشگاه لوازم خانگی سامسونگ',desc:'عرضه انواع لوازم خانگی با شرایط ویژه فروش',cta:'مشاهده جزئیات آگهی',layers:['نشان منتخب','عکس آگهی','عنوان','خط جداکننده','توضیحات','قیمت','دکمه']};
 let st=JSON.parse(JSON.stringify(defaults)), history=[JSON.stringify(st)], hi=0, activeTab='color', target='badge', sx=100, sy=25;
@@ -294,7 +295,7 @@ $('tools').addEventListener('click',()=>snapshot());
 renderPreview();tools();
 async function connectSelectedBusiness(){
  const status=$('connectionStatus');
- if(!selectedBusinessId){if(status)status.textContent='برای شروع طراحی آگهی واقعی، از پنل مدیریت آگهی‌های منتخب یک آگهی را انتخاب کنید.';return}
+ if(!selectedBusinessId){if(status){status.innerHTML='شناسه آگهی همراه این صفحه ارسال نشده است؛ بنابراین استودیو نمی‌تواند تشخیص دهد طرح برای کدام آگهی ذخیره شود. ابتدا از فهرست آگهی‌ها، دکمه «طراحی و انتشار آگهی» همان آگهی را بزنید. <a href="./featured-manager.html#list" style="display:inline-block;margin:8px 0;padding:9px 14px;border-radius:9px;background:#d6ac43;color:#171717;font-weight:bold;text-decoration:none">انتخاب آگهی از فهرست مدیریت</a>';}$('save').disabled=true;return}
  if(!designDb){if(status)status.textContent='اتصال پایگاه داده در دسترس نیست.';return}
  try{
   const {data:{session}}=await designDb.auth.getSession();
