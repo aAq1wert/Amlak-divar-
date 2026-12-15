@@ -70,8 +70,8 @@ advancedColorKeys.forEach(key=>{
  const sv=picker.querySelector('.acp-sv'),marker=picker.querySelector('.acp-marker'),bright=picker.querySelector('.acp-bright'),chip=picker.querySelector('.acp-chip'),hex=picker.querySelector('.acp-hex');
  let H=45,S=70,V=85;
  function paintSpectrum(){sv.style.backgroundImage='linear-gradient(to bottom,#fff 0%,transparent 100%),linear-gradient(90deg,#f00 0%,#ff0 16.66%,#0f0 33.33%,#0ff 50%,#00f 66.66%,#f0f 83.33%,#f00 100%)'}
- function setFromHex(c){if(!/^#[0-9a-f]{6}$/i.test(c))return;[H,S,V]=hexToHsvLocal(c);bright.value=V;paintSpectrum();marker.style.left=(H/360*100)+'%';marker.style.top=(100-S)+'%';chip.style.background=c;hex.value=c.toUpperCase();syncColor(key,c)}
- function paint(x,y){const r=sv.getBoundingClientRect();H=Math.max(0,Math.min(360,(x-r.left)/r.width*360));S=100-Math.max(0,Math.min(100,(y-r.top)/r.height*100));V=+bright.value;marker.style.left=(H/360*100)+'%';marker.style.top=(100-S)+'%';setFromHex(hsvToHexLocal(H,S,V))}
+ function setFromHex(c){if(!/^#[0-9a-f]{6}$/i.test(c))return;[H,S,V]=hexToHsvLocal(c);bright.value=V;paintSpectrum();marker.style.left=(H/360*100)+'%';marker.style.top=S+'%';chip.style.background=c;hex.value=c.toUpperCase();syncColor(key,c)}
+ function paint(x,y){const r=sv.getBoundingClientRect();H=Math.max(0,Math.min(360,(x-r.left)/r.width*360));S=Math.max(0,Math.min(100,(y-r.top)/r.height*100));V=+bright.value;marker.style.left=(H/360*100)+'%';marker.style.top=S+'%';setFromHex(hsvToHexLocal(H,S,V))}
  sv.addEventListener('pointerdown',e=>{sv.setPointerCapture(e.pointerId);paint(e.clientX,e.clientY)});
  sv.addEventListener('pointermove',e=>{if(e.buttons||e.pressure>0)paint(e.clientX,e.clientY)});
  bright.addEventListener('input',()=>{V=+bright.value;setFromHex(hsvToHexLocal(H,S,V))});
