@@ -186,6 +186,7 @@ $('desktop').onclick=()=>{$('ad').style.maxWidth='100%';$('previewMode').textCon
 try{let saved=localStorage.getItem('rasa-featured-design-studio');if(saved){let old=JSON.parse(saved);st={...JSON.parse(JSON.stringify(defaults)),...old,colors:{...defaults.colors,...(old.colors||{})},show:{...defaults.show,...(old.show||{})},textFx:{...defaults.textFx,...(old.textFx||{})},textStyles:{...defaults.textStyles,...(old.textStyles||{}),title:{...defaults.textStyles.title,size:old.textStyles?.title?.size??old.font??defaults.font,...(old.textStyles?.title||{})},desc:{...defaults.textStyles.desc,...(old.textStyles?.desc||{})},price:{...defaults.textStyles.price,...(old.textStyles?.price||{})}}}}}catch(e){}
 history=[JSON.stringify(st)];hi=0;
 $('tools').addEventListener('change',()=>snapshot());
+$('tools').addEventListener('input',()=>snapshot());
 $('tools').addEventListener('click',()=>snapshot());
 renderPreview();tools();
 async function connectSelectedBusiness(){
