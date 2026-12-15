@@ -1209,8 +1209,8 @@ body.business-register-page-open{overflow:hidden!important}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* آدرس پروژه تأییدشده است. کلید عمومی همان پروژه را در خط زیر قرار دهید؛ هرگز service_role نگذارید. */
-const SUPABASE_URL='https://wbujwfjryikfvojlcuvz.supabase.co';
-const SUPABASE_KEY='sb_publishable_IpAHSbNGBvWqalQ66HBRiw_-4IxRkds';
+const SUPABASE_URL='https://ovzvcwycxthjmupimiln.supabase.co';
+const SUPABASE_KEY='sb_publishable_MZfrNDPiL83VHjSgkZkF3g_PwZfgcbf';
 const TABLE='properties', BUCKET='property-photos';
 // کلید روشن/خاموش پرداخت؛ false یعنی ثبت رایگان با حفظ کامل کدهای پرداخت
 const PAYMENT_ENABLED=false;
@@ -1905,7 +1905,7 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
 (function(){
  const $ = id => document.getElementById(id);
  if(!window.supabase || !window.supabase.createClient) return;
- const client = window.rasaSupabaseClient || window.supabase.createClient('https://wbujwfjryikfvojlcuvz.supabase.co','sb_publishable_IpAHSbNGBvWqalQ66HBRiw_-4IxRkds');
+ const client = window.rasaSupabaseClient || window.supabase.createClient('https://ovzvcwycxthjmupimiln.supabase.co','sb_publishable_MZfrNDPiL83VHjSgkZkF3g_PwZfgcbf');
  let member=null, profile=null, prizes=[], wheelSegments=[], wheelTotal=0, spinning=false, spinCompleted=false, adminPrizesLoaded=false;
  const normalizeMobile = raw => {
   let s=String(raw||'').replace(/[\s\-()]/g,'');
