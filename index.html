@@ -2055,7 +2055,7 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
   if(!mobile){msg('rasa-member-msg','شماره موبایل را به شکل 09123456789 وارد کنید.');return}
   btn.disabled=true;msg('rasa-member-msg','در حال ارسال کد پیامکی…');
   try{
-   const {error}=await client.auth.signInWithOtp({phone:'+98'+mobile.slice(1),options:{shouldCreateUser:false}});
+   const {error}=await client.auth.signInWithOtp({phone:'+98'+mobile.slice(1),options:{shouldCreateUser:true}});
    if(error)throw error;
    $('rasa-otp-code-label').hidden=false;$('rasa-otp-code').hidden=false;$('rasa-otp-verify').hidden=false;
    $('rasa-otp-code').focus();msg('rasa-member-msg','کد ارسال شد. کد ۶ رقمی را وارد و تأیید کنید.');
