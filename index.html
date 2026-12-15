@@ -1669,7 +1669,20 @@ function renderBusinessDirectory(){
   else featured=featured.slice().sort((a,b)=>new Date(b.display_order_at||b.created_at||0)-new Date(a.display_order_at||a.created_at||0));
   const featuredCycle=featured.slice(0,Math.max(1,Math.min(20,Number(featuredDisplaySettings.maxItems)||5)));
   let featuredIndex=0;
-  const slides=featuredCycle.map((b,i)=>{const design=featuredDesignPresentation(b),motion=['fade','slide','zoom','float','pulse','spin','orbit','flip','roll','swing','bounce','elastic','shake','tilt','blur','glow','rainbow','spiral','zoomspin'].includes(design?.cardMotion)?design.cardMotion:'none';return '<div class="business-featured-slide" data-featured-slide="'+i+'" data-glow-mode="'+(featuredDisplaySettings.glowMode||'both')+'" data-frame-motion="'+(featuredDisplaySettings.frameMotion||'cycle')+'" '+(motion!=='none'?'data-card-motion="'+motion+'"':'')+'><div class="business-featured-frame">'+businessDirectoryCardMarkup(b,true)+'</div></div>'}).join('');
+  const slides=featuredCycle.map((b,i)=>{
+    let design=null,motion='none',cardHtml='';
+    try{
+      design=featuredDesignPresentation(b);
+      motion=['fade','slide','zoom','float','pulse','spin','orbit','flip','roll','swing','bounce','elastic','shake','tilt','blur','glow','rainbow','spiral','zoomspin'].includes(design?.cardMotion)?design.cardMotion:'none';
+      cardHtml=businessDirectoryCardMarkup(b,true);
+    }catch(cardError){
+      console.error('خطای طراحی کارت منتخب؛ نمایش نسخه امن کارت:',b.id,cardError);
+      const safe=(v)=>esc(String(v??''));
+      const imgs=Array.isArray(b.image_urls)?b.image_urls.filter(url=>typeof url==='string'&&url.startsWith('http')).slice(0,5):[];
+      cardHtml='<article class="business-card business-card-featured" data-business-id="'+safe(b.id)+'"><span class="business-featured-badge">★ آگهی منتخب</span>'+(imgs.length?'<div class="business-card-media"><div class="business-card-gallery">'+imgs.map(url=>'<img src="'+safe(url)+'" alt="'+safe(b.business_name)+'" loading="lazy">').join('')+'</div></div>':'')+'<div class="business-card-content"><h3>'+safe(b.business_name)+'</h3><span class="business-category-chip">'+safe(b.category)+'</span>'+(b.description?'<p>'+safe(b.description)+'</p>':'')+'<div class="business-meta">'+(b.area?'📍 '+safe(b.area):'')+'</div>'+(b.address?'<p>نشانی: '+safe(b.address)+'</p>':'')+'<a class="business-call" href="tel:'+safe(b.phone)+'">تماس</a></div></article>';
+    }
+    return '<div class="business-featured-slide" data-featured-slide="'+i+'" data-glow-mode="'+(featuredDisplaySettings.glowMode||'both')+'" data-frame-motion="'+(featuredDisplaySettings.frameMotion||'cycle')+'" '+(motion!=='none'?'data-card-motion="'+motion+'"':'')+'><div class="business-featured-frame">'+cardHtml+'</div></div>';
+  }).join('');
   featuredRoot.innerHTML=featuredCycle.length?'<div class="business-featured-slides">'+slides+'</div>':'<div class="empty">هنوز کسب‌وکاری به‌عنوان آگهی منتخب انتخاب نشده است. پس از تأیید کسب‌وکار، از پنل مدیریت آن را منتخب کن.</div>';
   const slideTrack=featuredRoot.querySelector('.business-featured-slides');
   const showFeatured=(i)=>{
