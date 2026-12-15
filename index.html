@@ -1598,10 +1598,12 @@ function renderBusinessDirectory(){
       if(window.rasaBusinessFeaturedTimer)return;
       window.rasaBusinessFeaturedTimer=setInterval(()=>showFeatured(featuredIndex+1),Math.max(5,Math.min(30,Number(featuredDisplaySettings.interval)||10))*1000);
     };
-    if(featuredDisplaySettings.pauseOnHover&&!featuredRoot.dataset.pauseBound){
+    if(!featuredRoot.dataset.pauseBound){
       featuredRoot.dataset.pauseBound='1';
-      featuredRoot.addEventListener('mouseenter',()=>{if(window.rasaBusinessFeaturedTimer){clearInterval(window.rasaBusinessFeaturedTimer);window.rasaBusinessFeaturedTimer=null;}});
-      featuredRoot.addEventListener('mouseleave',startFeaturedTimer);
+      const pauseFeaturedTimer=()=>{if(featuredDisplaySettings.pauseOnHover&&window.rasaBusinessFeaturedTimer){clearInterval(window.rasaBusinessFeaturedTimer);window.rasaBusinessFeaturedTimer=null;}};
+      const resumeFeaturedTimer=()=>{if(featuredDisplaySettings.pauseOnHover&&featuredDisplaySettings.enabled!==false)startFeaturedTimer();};
+      featuredRoot.addEventListener('pointerenter',pauseFeaturedTimer);
+      featuredRoot.addEventListener('pointerleave',resumeFeaturedTimer);
     }
     if(!featuredDisplaySettings.pauseOnHover||!featuredRoot.matches(':hover'))startFeaturedTimer();
   }
