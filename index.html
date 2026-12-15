@@ -1556,6 +1556,33 @@ function applyFeaturedDisplaySettings(){
  #business-market .business-featured-slide .business-card-featured .business-featured-badge{background:${s.badgeColor}!important;color:${s.badgeTextColor||"#171108"}!important}
  #business-market .business-featured-slide .business-card-featured .business-card-media{background:${s.mediaBackgroundColor||"#090909"}!important}
 \n #business-market .business-featured-slides .business-featured-slide[data-frame-motion="pulse"]{animation:rasaDualFramePulse ${frameSpeed}s ease-in-out infinite!important}\n #business-market .business-featured-slides .business-featured-slide[data-frame-motion="cycle"]{animation:rasaDualFrameCycle ${frameSpeed}s linear infinite!important}\n #business-market .business-featured-slides .business-featured-slide[data-frame-motion="rainbow"]{animation:rasaDualFrameRainbow ${frameSpeed*2}s linear infinite!important}\n #business-market .business-featured-slides .business-featured-slide[data-frame-motion="none"]{animation:none!important}\n #business-market .business-featured-slides .business-featured-slide .business-card-featured{border-color:${inner}!important}\n @keyframes rasaDualFramePulse{0%,100%{border-color:${outer};box-shadow:0 0 ${glow*.5}px ${outer}88}50%{border-color:${inner};box-shadow:0 0 ${glow*1.7}px ${inner}}}\n @keyframes rasaDualFrameCycle{0%,100%{border-color:${outer};filter:drop-shadow(0 0 ${glow*.2}px ${outer})}50%{border-color:${inner};filter:drop-shadow(0 0 ${glow}px ${inner})}}\n @keyframes rasaDualFrameRainbow{to{filter:hue-rotate(360deg)}}\n
+
+ /* قاب بیرونی و داخلی روی خود کارت قرار می‌گیرند تا دقیقاً همراه آگهی حرکت کنند */
+ #business-market .business-featured-slides>.business-featured-slide{border:0!important;box-shadow:none!important;padding:8px!important}
+ #business-market .business-featured-slides>.business-featured-slide:before{display:none!important;content:none!important}
+ #business-market .business-featured-slides>.business-featured-slide .business-card-featured{
+   box-shadow:0 0 0 3px ${outer},0 0 18px ${inner}88,0 8px 22px #0009!important;
+   transform-origin:center center;backface-visibility:hidden;
+ }
+ #business-market .business-featured-slides>.business-featured-slide.is-entering{animation-duration:.8s;animation-timing-function:cubic-bezier(.2,.75,.25,1);animation-fill-mode:both}
+ #business-market .business-featured-slides>.business-featured-slide.is-entering[data-entry-effect="fade"]{animation-name:rasaEntryFade}
+ #business-market .business-featured-slides>.business-featured-slide.is-entering[data-entry-effect="zoom"]{animation-name:rasaEntryZoom}
+ #business-market .business-featured-slides>.business-featured-slide.is-entering[data-entry-effect="flip"]{animation-name:rasaEntryFlip}
+ #business-market .business-featured-slides>.business-featured-slide.is-entering[data-entry-effect="rotate"]{animation-name:rasaEntryRotate}
+ #business-market .business-featured-slides>.business-featured-slide.is-entering[data-entry-effect="bounce"]{animation-name:rasaEntryBounce}
+ #business-market .business-featured-slides>.business-featured-slide.is-entering[data-entry-effect="elastic"]{animation-name:rasaEntryElastic}
+ #business-market .business-featured-slides>.business-featured-slide.is-entering[data-entry-effect="blur"]{animation-name:rasaEntryBlur}
+ #business-market .business-featured-slides>.business-featured-slide.is-entering[data-entry-effect="rise"]{animation-name:rasaEntryRise}
+ #business-market .business-featured-slides>.business-featured-slide.is-entering[data-entry-effect="swing"]{animation-name:rasaEntrySwing}
+ @keyframes rasaEntryFade{from{opacity:0}to{opacity:1}}
+ @keyframes rasaEntryZoom{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+ @keyframes rasaEntryFlip{from{opacity:0;transform:perspective(900px) rotateY(-75deg)}to{opacity:1;transform:perspective(900px) rotateY(0)}}
+ @keyframes rasaEntryRotate{from{opacity:0;transform:rotate(-9deg) scale(.86)}to{opacity:1;transform:rotate(0) scale(1)}}
+ @keyframes rasaEntryBounce{0%{opacity:0;transform:translateY(35px)}65%{opacity:1;transform:translateY(-8px)}100%{transform:translateY(0)}}
+ @keyframes rasaEntryElastic{0%{opacity:0;transform:scale(.7)}55%{opacity:1;transform:scale(1.06)}75%{transform:scale(.97)}100%{transform:scale(1)}}
+ @keyframes rasaEntryBlur{from{opacity:0;filter:blur(12px)}to{opacity:1;filter:blur(0)}}
+ @keyframes rasaEntryRise{from{opacity:0;transform:translateY(45px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes rasaEntrySwing{0%{opacity:0;transform:rotate(-7deg);transform-origin:top center}65%{opacity:1;transform:rotate(3deg);transform-origin:top center}100%{transform:rotate(0);transform-origin:top center}}
  #business-market .business-featured-section{overflow:hidden!important;max-height:none!important}
  #business-market .business-featured-track{display:block!important;overflow:hidden!important;scroll-snap-type:none!important;padding:4px!important;direction:ltr!important}
  #business-market .business-featured-slides{display:flex;flex-direction:row;width:100%;direction:ltr;transition:transform 0.65s cubic-bezier(.22,.75,.25,1);will-change:transform}
@@ -1642,6 +1669,15 @@ function renderBusinessDirectory(){
     if(!featuredCycle.length||!slideTrack)return;
     featuredIndex=(i+featuredCycle.length)%featuredCycle.length;
     slideTrack.style.transform='translate3d('+(-featuredIndex*100)+'%,0,0)';
+    const effect=featuredDisplaySettings.transition||'slide';
+    slideTrack.querySelectorAll('.business-featured-slide').forEach(slide=>slide.classList.remove('is-entering'));
+    const activeSlide=slideTrack.querySelectorAll('.business-featured-slide')[featuredIndex];
+    if(activeSlide&&effect!=='none'){
+      activeSlide.dataset.entryEffect=effect;
+      activeSlide.classList.remove('is-entering');
+      void activeSlide.offsetWidth;
+      activeSlide.classList.add('is-entering');
+    }
     const dots=featuredSection?.querySelectorAll('.business-featured-controls .dot')||[];
     dots.forEach((dot,j)=>dot.classList.toggle('active',j===featuredIndex));
   };
