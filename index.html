@@ -4476,4 +4476,66 @@ footer a{color:#e4c77e}
 
 </style>
 
+
+<script id="rasa-business-market-independent-recovery-v2">
+/* پشتیبان مستقل بازار مشاغل و آگهی منتخب؛ فقط اگر بارگذاری اصلی گیر کرده باشد. */
+(function(){
+  'use strict';
+  function node(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
+  function safe(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function makeCard(b,featured){
+    var photos=Array.isArray(b.image_urls)?b.image_urls.filter(function(u){return typeof u==='string'&&/^https?:\/\//i.test(u)}):[];
+    var phone=String(b.phone||'').replace(/[^0-9+]/g,'');
+    return '<article class="business-card '+(featured?'business-card-featured':'business-card-compact')+'">'+
+      (featured?'<span class="business-featured-badge"><span class="business-featured-crown">♛</span><span class="business-featured-badge-text">★ آگهی منتخب</span></span>':'')+
+      '<div class="business-card-media">'+(photos.length?'<div class="business-card-gallery">'+photos.slice(0,5).map(function(u){return '<img loading="lazy" src="'+safe(u)+'" alt="'+safe(b.business_name||'کسب‌وکار')+'">';}).join('')+'</div>':'<div class="business-card-no-photo">🏪</div>')+'</div>'+
+      '<div class="business-card-content"><h3>'+safe(b.business_name||'کسب‌وکار')+'</h3><span class="business-category-chip">'+safe(b.category||'')+'</span>'+
+      (b.description?'<p>'+safe(b.description)+'</p>':'')+
+      '<div class="business-meta">'+(b.area?'📍 '+safe(b.area):'')+'</div>'+
+      (phone?'<a class="business-call" href="tel:'+safe(phone)+'">تماس</a>':'')+'</div></article>';
+  }
+  async function recover(){
+    var market=document.getElementById('businessDirectoryCards');
+    var featured=document.getElementById('businessFeaturedCards');
+    if(!market&&!featured)return;
+    var marketStuck=market&&/در حال دریافت|در حال به‌روزرسانی/.test(market.textContent||'');
+    var featuredStuck=featured&&/در حال دریافت/.test(featured.textContent||'');
+    if(!marketStuck&&!featuredStuck)return;
+    var client=window.rasaSupabaseClient;
+    if(!client&&window.supabase&&window.supabase.createClient){
+      client=window.supabase.createClient('https://ovzvcwycxthjmupimiln.supabase.co','sb_publishable_MZfrNDPiL83VHjSgkZkF3g_PwZfgcbf');
+    }
+    var rows=[];
+    if(client){
+      try{
+        var result=await client.from('business_directory')
+          .select('id,business_name,category,phone,area,address,work_experience,description,image_urls,is_featured,created_at')
+          .eq('approval_status','approved').eq('is_active',true)
+          .order('created_at',{ascending:false}).limit(100);
+        if(result.error)throw result.error;
+        rows=result.data||[];
+      }catch(error){console.warn('پشتیبان بازار مشاغل:',error);}
+    }
+    if(marketStuck){
+      var regular=rows.filter(function(b){return !b.is_featured;});
+      var samples=[
+        {business_name:'رستوران سنتی بهشت',category:'رستوران و کافه',area:'یزد',description:'نمونه نمایشی معرفی رستوران و خدمات پذیرایی.'},
+        {business_name:'فروشگاه پوشاک نگین',category:'پوشاک و مد',area:'یزد',description:'نمونه نمایشی فروشگاه پوشاک و محصولات متنوع.'},
+        {business_name:'خدمات فنی اعتماد',category:'خدمات فنی و تعمیرات',area:'یزد',description:'نمونه نمایشی معرفی خدمات فنی و تعمیرات.'}
+      ];
+      market.innerHTML=regular.length?regular.map(function(b){return makeCard(b,false);}).join(''):
+        samples.map(function(b){return '<article class="business-card business-card-compact"><div class="business-card-media"><div class="business-card-no-photo">🏪</div></div><div class="business-card-content"><div class="business-demo-label">نمونه نمایشی</div><h3>'+safe(b.business_name)+'</h3><span class="business-category-chip">'+safe(b.category)+'</span><p>'+safe(b.description)+'</p><div class="business-meta">📍 '+safe(b.area)+'</div><span class="business-demo-note">اطلاعات تماس ثبت نشده</span></div></article>';}).join('');
+      var status=document.getElementById('businessMarketStatus');
+      if(status)status.textContent=regular.length?regular.length.toLocaleString('fa-IR')+' کسب‌وکار تأییدشده':'در حال حاضر کسب‌وکار تأییدشده‌ای ثبت نشده؛ نمونه‌های نمایشی را می‌بینید.';
+    }
+    if(featuredStuck){
+      var picks=rows.filter(function(b){return b.is_featured===true;}).slice(0,5);
+      featured.innerHTML=picks.length?picks.map(function(b){return makeCard(b,true);}).join(''):
+        '<div class="empty">هنوز کسب‌وکاری به‌عنوان آگهی منتخب انتخاب نشده است. پس از تأیید کسب‌وکار، از پنل مدیریت آن را منتخب کن.</div>';
+    }
+  }
+  window.setTimeout(function(){recover().catch(function(e){console.warn('بازیابی بازار مشاغل انجام نشد:',e);});},1800);
+})();
+</script>
+
 </body></html>
