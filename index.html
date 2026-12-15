@@ -1944,7 +1944,7 @@ function renderSelectedPropertyPhotos(input){const host=input.closest('.field')?
   e.preventDefault();
   const email=$('rasa-link-email').value.trim().toLowerCase(),btn=e.target.querySelector('button[type="submit"]');
   if(!member){msg('rasa-member-msg','ابتدا با کد پیامکی وارد حساب فعلی شوید.');return}
-  if(!email||!/^\\S+@\\S+\\.\\S+$/.test(email)){msg('rasa-member-msg','ایمیل معتبر وارد کنید.');return}
+  if(!email||!email.includes('@')||!email.split('@')[1]?.includes('.')){msg('rasa-member-msg','ایمیل معتبر وارد کنید.');return}
   btn.disabled=true;msg('rasa-member-msg','در حال اتصال ایمیل به همین حساب…');
   try{
    const {data,error}=await client.auth.updateUser({email});
