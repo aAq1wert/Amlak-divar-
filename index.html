@@ -972,6 +972,18 @@ body.business-register-page-open{overflow:hidden!important}
  #business-market .business-featured-section::after{animation:none!important}
 }
 </style>
+<style id="rasa-featured-pageflip-size-fix-v1">
+/* اندازه کارت: اندازه روی کل اسلاید اعمال می‌شود تا قاب بیرونی و داخلی با هم تغییر کنند. */
+#business-market .business-featured-slides>.business-featured-slide{transform:scale(var(--rasa-featured-size-scale,1))!important;transform-origin:center center!important;transform-style:preserve-3d!important;backface-visibility:hidden!important;}
+#business-market .business-featured-slides>.business-featured-slide .business-card-featured{transform:none!important;}
+/* ورق‌خوردن یکپارچه: خود اسلاید می‌چرخد؛ بنابراین هر دو قاب، سایه و محتوای کارت با هم حرکت می‌کنند. */
+.business-featured-slide.is-entering>.business-featured-frame{animation:none!important;}
+.business-featured-slide.is-entering[data-entry-effect="page"]{animation:rasaEntryPage 1.05s cubic-bezier(.2,.75,.25,1) both!important;transform-origin:right center!important;transform-style:preserve-3d!important;backface-visibility:hidden!important;}
+.business-featured-slide.is-entering[data-entry-effect="spin360"]{animation:rasaEntrySpin360 1.15s ease both!important;transform-origin:center center!important;}
+.business-featured-slide.is-entering[data-entry-effect="cube"]{animation:rasaEntryCube 1.05s ease both!important;transform-origin:right center!important;}
+.business-featured-slide.is-entering[data-entry-effect="door"]{animation:rasaEntryDoor 1.05s ease both!important;transform-origin:right center!important;}
+@media(prefers-reduced-motion:reduce){.business-featured-slide.is-entering{animation:none!important}}
+</style>
 </head>
 <body>
 <div id="rasaSafetyNotice" class="rasa-safety-overlay" role="dialog" aria-modal="true" aria-labelledby="rasaSafetyTitle" aria-describedby="rasaSafetyText">
@@ -1480,6 +1492,7 @@ function applyFeaturedDisplaySettings(){
  let style=document.getElementById('rasa-featured-live-settings');
  if(!style){style=document.createElement('style');style.id='rasa-featured-live-settings';document.head.appendChild(style);}
  const glow=s.glowMode==='none'?0:Math.round((Number(s.glow)||0)*.24),speed=Math.max(1,Number(s.glowSpeed)||4),frameSpeed=Math.max(1,Number(s.frameMotionSpeed)||4),outer=s.outerFrameColor||s.frameColor,inner=s.innerFrameColor||s.glowColor,frameAnim=s.frameMotion||'cycle';
+ const sizeFactor=({'compact':.88,'standard':1,'large':1.08,'extra-large':1.16}[s.cardSize]||1),featuredScale=Math.min(1.28,Math.max(.72,(Number(s.cardScale)||100)/100*sizeFactor));
  style.textContent=`
  #business-market .business-featured-section{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:8px!important;max-height:none!important;overflow:hidden!important}\n #business-market #businessFeaturedCards{width:100%;overflow:hidden!important;position:relative!important}
  #business-market .business-featured-slides .business-featured-slide{border:${Math.max(1,Number(s.borderWidth)||2)}px solid ${outer}!important;border-radius:${Math.max(0,Number(s.radius)||0)}px!important;background:${s.backgroundColor}!important;box-shadow:0 0 ${glow}px ${s.glowColor}88,0 8px 24px #0008!important;overflow:visible!important;position:relative}
@@ -1538,6 +1551,7 @@ function applyFeaturedDisplaySettings(){
  @keyframes rasaFeaturedZoom{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(${Math.min(1.12,Math.max(.8,(Number(s.cardScale)||100)/100))})}}
  `;
  style.textContent+=`
+ #business-market .business-featured-slides>.business-featured-slide{--rasa-featured-size-scale:${featuredScale};}
  #business-market .business-featured-slides{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch!important;width:100%!important;direction:ltr!important;transition:transform .65s cubic-bezier(.22,.75,.25,1)!important;will-change:transform!important}
  #business-market .business-featured-slides>.business-featured-slide{display:block!important;box-sizing:border-box!important;flex:0 0 100%!important;width:100%!important;min-width:100%!important;max-width:100%!important;margin:0!important;padding:8px!important;isolation:isolate!important;position:relative!important;overflow:visible!important}
  #business-market .business-featured-slides>.business-featured-slide:before{content:"";position:absolute;inset:1px;border:2px solid ${outer};border-radius:inherit;pointer-events:none;z-index:4;animation:rasaFeaturedOuterFrame ${frameSpeed}s linear infinite}
@@ -1591,7 +1605,7 @@ function applyFeaturedDisplaySettings(){
  #business-market .business-featured-track{display:block!important;overflow:hidden!important;scroll-snap-type:none!important;padding:4px!important;direction:ltr!important}
  #business-market .business-featured-slides{display:flex;flex-direction:row;width:100%;direction:ltr;transition:transform 0.65s cubic-bezier(.22,.75,.25,1);will-change:transform}
  #business-market .business-featured-slide{flex:0 0 100%;width:100%;min-width:100%;box-sizing:border-box;padding:7px;direction:rtl;transition:box-shadow .3s,border-color .3s}
- #business-market .business-featured-slide .business-card-featured{width:100%;max-width:none;min-height:145px;max-height:none;box-sizing:border-box;transform:scale(1)}
+ #business-market .business-featured-slide .business-card-featured{width:100%;max-width:none;min-height:145px;max-height:none;box-sizing:border-box;transform:none!important}
   @media(max-width:520px){#business-market .business-featured-slide .business-card-featured{grid-template-columns:92px minmax(0,1fr);min-height:132px}}
  `;
  section.dataset.glowMode='none';section.dataset.glowSpeed=String(speed);root.querySelectorAll('.business-featured-slide').forEach(slide=>{slide.dataset.glowMode=s.glowMode||'both';slide.dataset.glowSpeed=String(speed);slide.dataset.frameMotion=frameAnim});
