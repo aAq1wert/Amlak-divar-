@@ -1813,49 +1813,86 @@ $('businessPendingList').addEventListener('click',async e=>{
 featuredDesignPresentation=function(b){
  const design=businessFeaturedDesigns.get(String(b.id))?.design;
  if(!design)return null;
- const colors=design.colors||{},hex=(v,f)=>/^#[0-9a-f]{6}$/i.test(String(v||''))?v:f;
+ const colors=design.colors||{},show=design.show||{},hex=(v,f)=>/^#[0-9a-f]{6}$/i.test(String(v||''))?v:f;
  const clamp=(v,min,max,f)=>{const n=Number(v);return Number.isFinite(n)?Math.min(max,Math.max(min,n)):f};
+ const gradient=(key)=>{const g=(design.gradients||{})[key];return g&&g.enabled&&/^#[0-9a-f]{6}$/i.test(g.start||'')&&/^#[0-9a-f]{6}$/i.test(g.end||'')?'linear-gradient('+clamp(g.angle,0,360,90)+'deg,'+g.start+','+g.end+')':''};
+ const bg=gradient('bg')||hex(colors.bg,'#17191e');
+ const frame=gradient('frame')||hex(colors.frame,'#d6ac43');
+ const titleColor=hex(colors.title,'#ffffff'),descColor=hex(colors.desc,'#eeeeee');
  const style=[
-  '--rasa-design-frame:'+hex(colors.frame,'#d6ac43'),
-  '--rasa-design-bg:'+hex(colors.bg,'#17191e'),
-  '--rasa-design-title:'+hex(colors.title,'#ffffff'),
-  '--rasa-design-desc:'+hex(colors.desc,'#eeeeee'),
-  '--rasa-design-badge:'+hex(colors.badge,'#d6ac43'),
+  '--rasa-design-frame:'+frame,'--rasa-design-bg:'+bg,
+  '--rasa-design-title:'+titleColor,'--rasa-design-desc:'+descColor,
+  '--rasa-design-badge:'+(gradient('badge')||hex(colors.badge,'#d6ac43')),
   '--rasa-design-glow:'+hex(colors.glow,'#d6ac43'),
-  '--rasa-design-border:'+clamp(design.border,1,10,3)+'px',
-  '--rasa-design-radius:'+clamp(design.radius,0,36,14)+'px',
+  '--rasa-design-price:'+hex(colors.price,'#d6ac43'),
+  '--rasa-design-cta:'+(gradient('cta')||hex(colors.cta,'#d6ac43')),
+  '--rasa-design-cta-text:'+hex(colors.ctaText,'#171108'),
+  '--rasa-design-border:'+clamp(design.border,0,12,3)+'px',
+  '--rasa-design-radius:'+clamp(design.radius,0,40,14)+'px',
   '--rasa-design-badge-scale:'+clamp(design.badgeScale,65,150,100)+'%',
   '--rasa-design-badge-rotate:'+clamp(design.badgeRotate,-25,25,0)+'deg',
+  '--rasa-design-badge-glow:'+clamp(design.badgeGlow,0,100,55)+'%',
   '--rasa-design-photo-brightness:'+clamp(design.brightness,40,160,100)+'%',
   '--rasa-design-photo-contrast:'+clamp(design.contrast,40,180,100)+'%',
+  '--rasa-design-photo-height:'+clamp(design.photoHeight,80,420,180)+'px',
+  '--rasa-design-photo-zoom:'+clamp(design.zoom,50,180,100)+'%',
   '--rasa-frame-glow:'+clamp(design.frameGlow,0,100,50)+'%',
   '--rasa-frame-speed:'+clamp(design.frameSpeed,1,20,4)+'s',
   '--rasa-crown-glow:'+clamp(design.crownGlow,0,100,50)+'%',
   '--rasa-crown-speed:'+clamp(design.crownSpeed,1,20,6)+'s'
  ].join(';');
- const styles=['luxury','glass','neon','minimal','emerald','obsidian'],shapes=['rect','ribbon','circle','star','shield','hex','corner'];
+ const styles=['luxury','glass','neon','minimal','emerald','obsidian'];
+ const shapes=['rect','ribbon','circle','star','shield','hex','corner'];
  const emblems={crown:'♛',crown2:'♕',laurel:'❧',medal:'✥',diamond:'◆',star:'✦',none:''};
+ const motions=['fade','slide','zoom','float','pulse','spin','orbit','flip','roll','swing','bounce','elastic','shake','tilt','blur','glow','rainbow','spiral','zoomspin'];
  return {
-  style,badgeClass:'rasa-badge-'+(styles.includes(design.badgeStyle)?design.badgeStyle:'luxury')+' rasa-shape-'+(shapes.includes(design.badgeShape)?design.badgeShape:'rect'),
+  style:style,badgeClass:'rasa-badge-'+(styles.includes(design.badgeStyle)?design.badgeStyle:'luxury')+' rasa-shape-'+(shapes.includes(design.badgeShape)?design.badgeShape:'rect'),
   badgeText:String(design.badgeText||'آگهی منتخب').slice(0,40),emblem:emblems[design.badgeEmblem]??'♛',
+  emblemPosition:design.emblemPosition||'top',emblemSize:clamp(design.emblemSize,10,48,22),
+  emblemColor:hex(design.emblemColor,'#fff1b8'),badgePosition:design.badgePosition||'right',
+  badgeGlow:clamp(design.badgeGlow,0,100,55),badgeTextColor:hex(colors.badgeText,'#171108'),
   title:String(design.title||b.business_name||''),desc:String(design.desc??b.description??''),
-  hideDescription:design.show?.desc===false,hidePhoto:design.show?.photo===false,
-  hideBadge:design.show?.badge===false,frameMotion:design.frameMotion||'none',
-  crownMotion:design.crownMotion||'none',textFx:design.textFx||{}
+  price:String(design.price||''),cta:String(design.cta||'تماس'),
+  show:show,hideDescription:show.desc===false,hidePhoto:show.photo===false,hideBadge:show.badge===false,
+  hidePrice:show.price===false,hideCta:show.cta===false,hideLine:show.line===false,
+  frameMotion:design.frameMotion||'none',crownMotion:design.crownMotion||'none',
+  cardMotion:motions.includes(design.cardMotion)?design.cardMotion:'none',
+  textFx:design.textFx||{},textStyles:design.textStyles||{},colors:colors,gradients:design.gradients||{},
+  titleType:design.textStyles?.title||{},descType:design.textStyles?.desc||{}
  };
 };
 businessDirectoryCardMarkup=function(b,featured){
  const design=featured?featuredDesignPresentation(b):null;
  const imageList=Array.isArray(b.image_urls)?b.image_urls.filter(url=>typeof url==='string'&&url.startsWith('http')).slice(0,20):[];
- const photos=imageList.length?(featured?'<div class="business-card-gallery business-card-gallery-featured" style="--photo-count:'+imageList.length+';--photo-cycle-duration:'+(imageList.length*3)+'s">'+imageList.map((url,i)=>'<img class="'+(i===0?'rasa-photo-active':'')+'" src="'+esc(url)+'" alt="'+esc(b.business_name)+' - تصویر '+(i+1)+'" loading="eager" decoding="async" style="--photo-index:'+i+'">').join('')+'</div>':'<div class="business-card-gallery">'+imageList.map((url,i)=>'<img src="'+esc(url)+'" alt="'+esc(b.business_name)+' - تصویر '+(i+1)+'" loading="lazy">').join('')+'</div>'):'<div class="business-card-no-photo">🏪</div>';
- const fx=(key)=>{const q=design?.textFx?.[key]||{},typo=design?.textStyles?.[key]||{},colors=design?.colors||{};const allowed=['pulse','shimmer','swing','up','down','bounce','wave','glow','none'];const effect=allowed.includes(q.effect)?q.effect:'none';const fallback=key==='title'?colors.title:key==='desc'?colors.desc:key==='badge'?colors.badge:'#ffe08a';const color=/^#[0-9a-f]{6}$/i.test(fallback||'')?fallback:(/^#[0-9a-f]{6}$/i.test(q.color||'')?q.color:'#ffe08a');const families={Tahoma:'Tahoma,Arial,sans-serif',Arial:'Arial,sans-serif',Vazirmatn:'Vazirmatn,Tahoma,sans-serif',Georgia:'Georgia,serif','Courier New':'Courier New,monospace'};const size=Number(typo.size),weight=['400','500','600','700','800','900'].includes(String(typo.weight))?typo.weight:'inherit';return ' class="rasa-design-text rasa-textfx-'+effect+'" style="--rasa-text-color:'+color+';--rasa-text-speed:'+Math.max(1,Math.min(20,Number(q.speed)||2))+'s;--rasa-text-delay:'+Math.max(0,Math.min(10,Number(q.delay)||0))+'s;--rasa-text-intensity:'+Math.max(0,Math.min(100,Number(q.intensity)||50))+'%;'+(size>=9&&size<=42?'font-size:'+size+'px;':'')+(families[typo.family]?'font-family:'+families[typo.family]+';':'')+'font-weight:'+weight+';'+(typo.style==='italic'?'font-style:italic;':'')+'"';};
+ const photos=imageList.length?(featured?'<div class="business-card-gallery business-card-gallery-featured" style="--photo-count:'+imageList.length+';--photo-cycle-duration:'+(imageList.length*3)+'s">'+imageList.map((url,i)=>'<img class="'+(i===0?'rasa-photo-active':'')+'" src="'+esc(url)+'" alt="'+esc(b.business_name)+' - تصویر '+(i+1)+'" loading="eager" decoding="async" style="--photo-index:'+i+'">').join('')+'</div>':'<div class="business-card-gallery">'+imageList.map(url=>'<img src="'+esc(url)+'" alt="'+esc(b.business_name)+'" loading="lazy">').join('')+'</div>'):'<div class="business-card-no-photo">🏪</div>';
+ const fx=(key)=>{
+  const q=design?.textFx?.[key]||{},typo=design?.textStyles?.[key]||{},colors=design?.colors||{};
+  const allowed=['none','type','wave','shimmer','left','right','up','down','fade','float','pulse','zoom','glow','shake','blink','swing','bounce','rotate','flip','roll','blur','elastic','track','color','heartbeat','glitch','breathe','skew','pop'];
+  const effect=allowed.includes(q.effect)?q.effect:'none';
+  const color=key==='title'?colors.title:key==='desc'?colors.desc:key==='price'?colors.price:key==='cta'?colors.cta:key==='badge'?colors.badge:'#ffffff';
+  const glow=/^#[0-9a-f]{6}$/i.test(q.color||'')?q.color:(/^#[0-9a-f]{6}$/i.test(colors.glow||'')?colors.glow:'#ffe08a');
+  const families={Tahoma:'Tahoma,Arial,sans-serif',Arial:'Arial,sans-serif',Vazirmatn:'Vazirmatn,Tahoma,sans-serif',Georgia:'Georgia,serif','Courier New':'Courier New,monospace'};
+  const size=Number(typo.size),weight=['400','500','600','700','800','900'].includes(String(typo.weight))?typo.weight:'inherit';
+  let style='--rasa-text-color:'+(/^#[0-9a-f]{6}$/i.test(color||'')?color:'#ffffff')+';--rasa-text-glow:'+glow+';--rasa-text-speed:'+Math.max(1,Math.min(20,Number(q.speed)||2))+'s;--rasa-text-delay:'+Math.max(0,Math.min(10,Number(q.delay)||0))+'s;--rasa-text-shift:'+(6+Math.max(0,Math.min(100,Number(q.intensity)||50))*.35)+'px;';
+  if(size>=9&&size<=42)style+='font-size:'+size+'px;';
+  if(families[typo.family])style+='font-family:'+families[typo.family]+';';
+  style+='font-weight:'+weight+';'+(typo.style==='italic'?'font-style:italic;':'');
+  const g=design?.gradients?.[key];
+  if(g&&g.enabled&&/^#[0-9a-f]{6}$/i.test(g.start||'')&&/^#[0-9a-f]{6}$/i.test(g.end||''))style+='background-image:linear-gradient('+Math.max(0,Math.min(360,Number(g.angle)||90))+'deg,'+g.start+','+g.end+');background-clip:text;-webkit-background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;';
+  return ' class="rasa-design-text rasa-textfx-'+effect+'" style="'+style+'"';
+ };
  const repostButton=featured?'':businessDirectoryRepostButton(b),styleAttr=design?' style="'+design.style+'"':'';
- const badge=featured&&design&&!design.hideBadge?'<span'+fx('badge').replace('class="','class="business-featured-badge '+design.badgeClass+' rasa-designed-badge ')+' aria-label="آگهی منتخب"><span class="business-featured-crown rasa-designed-crown" aria-hidden="true">'+esc(design.emblem)+'</span><span class="business-featured-badge-text">'+esc(design.badgeText)+'</span></span>':featured&&!design?'<span class="business-featured-badge" aria-label="آگهی منتخب"><span class="business-featured-crown" aria-hidden="true">♛</span><span class="business-featured-badge-text">★ آگهی منتخب</span></span>':'';
- const photoStyle=design&&design.hidePhoto?' style="display:none"':'',descStyle=design&&design.hideDescription?' style="display:none"':'';
+ const badge=featured&&design&&!design.hideBadge?'<span'+fx('badge').replace('class="','class="business-featured-badge '+design.badgeClass+' rasa-designed-badge ')+' aria-label="آگهی منتخب" style="--rasa-badge-text:'+design.badgeTextColor+';--rasa-badge-glow:'+design.badgeGlow+'%;'+(design.badgePosition==='left'?'left:12px;right:auto;':'right:12px;left:auto;')+'"><span class="business-featured-crown rasa-designed-crown" aria-hidden="true" style="color:'+design.emblemColor+';font-size:'+design.emblemSize+'px">'+esc(design.emblem)+'</span><span class="business-featured-badge-text">'+esc(design.badgeText)+'</span></span>':featured&&!design?'<span class="business-featured-badge" aria-label="آگهی منتخب"><span class="business-featured-crown" aria-hidden="true">♛</span><span class="business-featured-badge-text">★ آگهی منتخب</span></span>':'';
+ const photoStyle=design&&design.hidePhoto?' style="display:none"':'';
  const title=design?design.title:b.business_name,description=design?design.desc:b.description;
- return '<article data-business-id="'+esc(b.id||'')+'" class="business-card '+(featured?'business-card-featured':'business-card-compact')+(design?' rasa-designed-featured rasa-frame-'+esc(design.frameMotion)+' rasa-crown-'+esc(design.crownMotion):'')+'"'+styleAttr+'>'+badge+'<div class="business-card-media"'+photoStyle+'>'+photos+'</div><div class="business-card-content"><h3'+(design?fx('title'):'')+'>'+esc(title)+'</h3><span class="business-category-chip">'+esc(b.category)+'</span>'+(description?'<p'+(design?fx('desc')+(design.hideDescription?' hidden':''):(design&&design.hideDescription?' hidden':''))+'>'+esc(description)+'</p>':'')+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+(featured&&b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+'<a class="business-call" href="tel:'+esc(b.phone)+'">تماس</a>'+repostButton+'</div></article>';
+ const line=design&&!design.hideLine?'<div class="rasa-design-rule"></div>':'';
+ const price=design&&!design.hidePrice&&design.price?'<div'+fx('price')+' class="rasa-design-price">'+esc(design.price)+'</div>':'';
+ const cta=design&&!design.hideCta?'<a'+fx('cta')+' class="business-call rasa-design-cta" href="tel:'+esc(b.phone)+'">'+esc(design.cta)+'</a>':'<a class="business-call" href="tel:'+esc(b.phone)+'">تماس</a>';
+ const desc=description?'<p'+(design?fx('desc')+(design.hideDescription?' hidden':''):'')+'>'+esc(description)+'</p>':'';
+ const titleHtml='<h3'+(design?fx('title'):'')+'>'+esc(title)+'</h3>';
+ const cardMotion=design&&design.cardMotion&&design.cardMotion!=='none'?' card-'+design.cardMotion:'';
+ return '<article data-business-id="'+esc(b.id||'')+'" class="business-card '+(featured?'business-card-featured':'business-card-compact')+(design?' rasa-designed-featured rasa-frame-'+esc(design.frameMotion)+' rasa-crown-'+esc(design.crownMotion)+cardMotion:'')+'"'+styleAttr+'>'+badge+'<div class="business-card-media"'+photoStyle+'>'+photos+'</div><div class="business-card-content">'+titleHtml+'<span class="business-category-chip">'+esc(b.category)+'</span>'+line+desc+price+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+businessWorkingHoursMarkup(b)+(featured&&b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+cta+repostButton+'</div></article>';
 };
-
 renderBusinessCategoryOptions();
 loadBusinessDirectory();
 /* باز و بسته کردن صفحه تمام‌صفحه بازار مشاغل */
@@ -4729,4 +4766,55 @@ footer a{color:#e4c77e}
 })();
 </script>
 
+<style id="rasa-featured-design-all-controls">
+.business-card-featured.rasa-designed-featured .business-card-content{background:var(--rasa-design-bg,#17191e)!important;color:var(--rasa-design-desc,#eee)!important}
+.business-card-featured.rasa-designed-featured .business-card-content h3{color:var(--rasa-design-title,#fff)!important}
+.business-card-featured.rasa-designed-featured .business-card-content p{color:var(--rasa-design-desc,#eee)!important}
+.business-card-featured.rasa-designed-featured .business-card-media .business-card-gallery img{height:var(--rasa-design-photo-height,180px)!important;object-fit:cover;transform:scale(calc(var(--rasa-design-photo-zoom,100%)/100))!important}
+.business-card-featured.rasa-designed-featured .business-featured-badge{color:var(--rasa-badge-text,#171108)!important;box-shadow:0 0 calc(var(--rasa-badge-glow,55%)/4) var(--rasa-design-glow,#d6ac43)!important}
+.business-card-featured.rasa-designed-featured .business-featured-badge .business-featured-badge-text{color:var(--rasa-badge-text,#171108)!important}
+.business-card-featured.rasa-designed-featured .rasa-design-rule{height:2px;margin:9px 0;background:var(--rasa-design-frame,#d6ac43);box-shadow:0 0 8px var(--rasa-design-glow,#d6ac43)}
+.business-card-featured.rasa-designed-featured .rasa-design-price{display:block;margin:10px 0;padding:7px 10px;border-radius:10px;background:color-mix(in srgb,var(--rasa-design-price,#d6ac43) 13%,transparent);color:var(--rasa-design-price,#d6ac43)!important;font-weight:800}
+.business-card-featured.rasa-designed-featured .rasa-design-cta{background:var(--rasa-design-cta,#d6ac43)!important;color:var(--rasa-design-cta-text,#171108)!important}
+.business-card-featured.rasa-designed-featured .business-featured-crown{color:var(--rasa-design-glow,#fff1b8)!important;filter:drop-shadow(0 0 5px var(--rasa-design-glow,#fff1b8)) drop-shadow(0 0 12px var(--rasa-design-glow,#fff1b8))!important}
+#business-market .business-featured-track .business-card-featured.rasa-designed-featured .rasa-design-text{color:var(--rasa-text-color,#fff)!important}
+.rasa-design-text{--rasa-text-speed:2s;--rasa-text-delay:0s;--rasa-text-shift:18px;--rasa-text-glow:#ffe08a;display:inline-block;transform-origin:center;will-change:transform,opacity,filter}
+.rasa-design-text.rasa-textfx-shimmer{background:linear-gradient(100deg,currentColor 25%,var(--rasa-text-glow) 45%,#fff 50%,var(--rasa-text-glow) 55%,currentColor 75%);background-size:220% 100%;background-clip:text;-webkit-background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent!important;animation:txShimmer var(--rasa-text-speed) linear var(--rasa-text-delay) infinite}
+.rasa-design-text.rasa-textfx-wave .tx-char{display:inline-block;animation:txWave var(--rasa-text-speed) ease-in-out var(--rasa-text-delay) infinite;animation-delay:calc(var(--tx-i)*55ms)}
+.rasa-design-text.rasa-textfx-type{overflow:hidden;white-space:nowrap;max-width:100%;animation:txType var(--rasa-text-speed) steps(24,end) var(--rasa-text-delay) both infinite alternate}
+/* Text-only motion studio */
+.rasa-design-text{--rasa-text-speed:2s;--rasa-text-delay:0s;--rasa-text-shift:18px;--rasa-text-glow:#ffe08a;display:inline-block;transform-origin:center;will-change:transform,opacity,filter}
+.rasa-design-text.rasa-textfx-fade{animation:txFade var(--rasa-text-speed) ease var(--rasa-text-delay) both infinite alternate}.rasa-design-text.rasa-textfx-left{animation:txLeft var(--rasa-text-speed) ease var(--rasa-text-delay) both infinite alternate}.rasa-design-text.rasa-textfx-right{animation:txRight var(--rasa-text-speed) ease var(--rasa-text-delay) both infinite alternate}.rasa-design-text.rasa-textfx-up{animation:txUp var(--rasa-text-speed) ease var(--rasa-text-delay) both infinite alternate}.rasa-design-text.rasa-textfx-down{animation:txDown var(--rasa-text-speed) ease var(--rasa-text-delay) both infinite alternate}.rasa-design-text.rasa-textfx-float{animation:txFloat var(--rasa-text-speed) ease-in-out var(--rasa-text-delay) infinite}.rasa-design-text.rasa-textfx-pulse{animation:txPulse var(--rasa-text-speed) ease-in-out var(--rasa-text-delay) infinite}.rasa-design-text.rasa-textfx-zoom{animation:txZoom var(--rasa-text-speed) ease-in-out var(--rasa-text-delay) infinite alternate}.rasa-design-text.rasa-textfx-shake{animation:txShake var(--rasa-text-speed) ease-in-out var(--rasa-text-delay) infinite}.rasa-design-text.rasa-textfx-glow{animation:txGlow var(--rasa-text-speed) ease-in-out var(--rasa-text-delay) infinite alternate}.rasa-design-text.rasa-textfx-blink{animation:txBlink var(--rasa-text-speed) steps(2,end) var(--rasa-text-delay) infinite}.rasa-design-text.rasa-textfx-swing{animation:txSwing var(--rasa-text-speed) ease-in-out var(--rasa-text-delay) infinite alternate}.rasa-design-text.rasa-textfx-type{overflow:hidden;white-space:nowrap;max-width:100%;animation:txType var(--rasa-text-speed) steps(24,end) var(--rasa-text-delay) both infinite alternate}.rasa-design-text .tx-char{display:inline-block}.rasa-design-text.rasa-textfx-wave .tx-char{animation:txWave var(--rasa-text-speed) ease-in-out var(--rasa-text-delay) infinite;animation-delay:calc(var(--tx-i)*55ms)}.rasa-design-text.rasa-textfx-shimmer{background:linear-gradient(100deg,currentColor 25%,var(--rasa-text-glow) 45%,#fff 50%,var(--rasa-text-glow) 55%,currentColor 75%);background-size:220% 100%;background-clip:text;-webkit-background-clip:text;color:transparent!important;animation:txShimmer var(--rasa-text-speed) linear var(--rasa-text-delay) infinite}
+.rasa-design-text.rasa-textfx-bounce{animation:txBounce var(--rasa-text-speed) cubic-bezier(.28,.84,.42,1) var(--rasa-text-delay) infinite}
+.rasa-design-text.rasa-textfx-rotate{animation:txRotate var(--rasa-text-speed) ease-in-out var(--rasa-text-delay) infinite}
+.rasa-design-text.rasa-textfx-flip{animation:txFlip var(--rasa-text-speed) ease-in-out var(--rasa-text-delay) infinite}
+.rasa-design-text.rasa-textfx-roll{animation:txRoll var(--rasa-text-speed) ease-in-out var(--rasa-text-delay) infinite}
+.rasa-design-text.rasa-textfx-blur{animation:txBlur var(--rasa-text-speed) ease-in-out var(--rasa-text-delay) infinite alternate}
+.rasa-design-text.rasa-textfx-elastic{animation:txElastic var(--rasa-text-speed) ease-in-out var(--rasa-text-delay) infinite}
+.rasa-design-text.rasa-textfx-track{animation:txTrack var(--rasa-text-speed) ease-in-out var(--rasa-text-delay) infinite alternate}
+.rasa-design-text.rasa-textfx-color{animation:txColor var(--rasa-text-speed) linear var(--rasa-text-delay) infinite}
+.rasa-design-text.rasa-textfx-heartbeat{animation:txHeartbeat var(--rasa-text-speed) ease-in-out var(--rasa-text-delay) infinite}
+.rasa-design-text.rasa-textfx-glitch{animation:txGlitch var(--rasa-text-speed) steps(2,end) var(--rasa-text-delay) infinite}
+.rasa-design-text.rasa-textfx-breathe{animation:txBreathe var(--rasa-text-speed) ease-in-out var(--rasa-text-delay) infinite}
+.rasa-design-text.rasa-textfx-skew{animation:txSkew var(--rasa-text-speed) ease-in-out var(--rasa-text-delay) infinite alternate}
+.rasa-design-text.rasa-textfx-pop{animation:txPop var(--rasa-text-speed) cubic-bezier(.2,1.8,.4,1) var(--rasa-text-delay) infinite}
+@keyframes txBounce{0%,100%{transform:translateY(0)}35%{transform:translateY(calc(var(--rasa-text-shift)*-1.2))}60%{transform:translateY(0)}78%{transform:translateY(calc(var(--rasa-text-shift)*-.35))}}
+@keyframes txRotate{0%,100%{transform:rotate(0)}50%{transform:rotate(8deg)}}
+@keyframes txFlip{0%,100%{transform:perspective(400px) rotateY(0)}50%{transform:perspective(400px) rotateY(180deg)}}
+@keyframes txRoll{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(var(--rasa-text-shift)) rotate(12deg)}}
+@keyframes txBlur{from{filter:blur(0);opacity:1}to{filter:blur(4px);opacity:.55}}
+@keyframes txElastic{0%,100%{transform:scale(1,1)}30%{transform:scale(1.18,.82)}55%{transform:scale(.88,1.12)}75%{transform:scale(1.06,.94)}}
+@keyframes txTrack{from{letter-spacing:0}to{letter-spacing:4px}}
+@keyframes txColor{0%,100%{filter:hue-rotate(0deg)}50%{filter:hue-rotate(160deg)}}
+@keyframes txHeartbeat{0%,100%{transform:scale(1)}14%,42%{transform:scale(1.13)}28%,56%{transform:scale(1)}}
+@keyframes txGlitch{0%,100%{text-shadow:2px 0 #ff365d,-2px 0 #39d9ff;transform:translateX(0)}25%{text-shadow:-2px 1px #ff365d,2px -1px #39d9ff;transform:translateX(-2px)}50%{text-shadow:2px -1px #ff365d,-2px 1px #39d9ff;transform:translateX(2px)}}
+@keyframes txBreathe{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.06);opacity:1}}
+@keyframes txSkew{from{transform:skewX(-9deg)}to{transform:skewX(9deg)}}
+@keyframes txPop{0%,100%{transform:scale(1)}35%{transform:scale(1.22)}65%{transform:scale(.96)}}
+@keyframes txFade{from{opacity:.15}to{opacity:1}}@keyframes txLeft{from{transform:translateX(calc(var(--rasa-text-shift)*-1));opacity:.2}to{transform:translateX(0);opacity:1}}@keyframes txRight{from{transform:translateX(var(--rasa-text-shift));opacity:.2}to{transform:translateX(0);opacity:1}}@keyframes txUp{from{transform:translateY(calc(var(--rasa-text-shift)*-1));opacity:.2}to{transform:translateY(0);opacity:1}}@keyframes txDown{from{transform:translateY(var(--rasa-text-shift));opacity:.2}to{transform:translateY(0);opacity:1}}@keyframes txFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(var(--rasa-text-shift)*-.45))}}@keyframes txPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}@keyframes txZoom{from{transform:scale(.8);opacity:.4}to{transform:scale(1.08);opacity:1}}@keyframes txShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}@keyframes txGlow{from{text-shadow:0 0 1px var(--rasa-text-glow);filter:brightness(.85)}to{text-shadow:0 0 8px var(--rasa-text-glow),0 0 18px var(--rasa-text-glow);filter:brightness(1.5)}}@keyframes txBlink{0%,100%{opacity:1}50%{opacity:.2}}@keyframes txSwing{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}@keyframes txType{from{max-width:0}to{max-width:100%}}@keyframes txWave{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes txShimmer{from{background-position:100% 0}to{background-position:-120% 0}}
+@media(prefers-reduced-motion:reduce){.rasa-design-text{animation:none!important}.rasa-design-text .tx-char{animation:none!important}}
+
+.color-spectrum .swatch{min-width:0}
+@media(prefers-reduced-motion:reduce){.ad[class*="card-"]{animation:none!important}}
+</style>
 </body></html>
