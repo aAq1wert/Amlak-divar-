@@ -2694,9 +2694,9 @@ function renderBusinessDirectory(){
       if(window.rasaBusinessFeaturedTimer)return;
       window.rasaBusinessFeaturedTimer=setInterval(()=>showFeatured(featuredIndex+1),Math.max(5,Math.min(30,Number(featuredDisplaySettings.interval)||10))*1000);
     };
+    const canHoverFeatured=!!(window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches);
     if(!featuredRoot.dataset.pauseBound){
       featuredRoot.dataset.pauseBound='1';
-      const canHoverFeatured=window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches;
       const pauseFeaturedTimer=()=>{if(canHoverFeatured&&featuredDisplaySettings.pauseOnHover&&window.rasaBusinessFeaturedTimer){clearInterval(window.rasaBusinessFeaturedTimer);window.rasaBusinessFeaturedTimer=null;}};
       const resumeFeaturedTimer=()=>{if(canHoverFeatured&&featuredDisplaySettings.pauseOnHover&&featuredDisplaySettings.enabled!==false)startFeaturedTimer();};
       featuredRoot.addEventListener('pointerenter',pauseFeaturedTimer);
