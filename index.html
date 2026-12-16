@@ -1356,6 +1356,68 @@ body.business-register-page-open{overflow:hidden!important}
   color:#f5e8c5!important;
   animation:none!important;
 }
+
+<style id="rasa-featured-description-layout-root-fix-20261216">
+/* رفع علت اصلی متن عمودی: حذف کامل اثر تایپوگرافی درون‌خطی طرح اختصاصی از پاراگراف توضیحات */
+#business-market #businessFeaturedCards .business-card-featured .business-card-content{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  direction:rtl!important;
+  writing-mode:horizontal-tb!important;
+  text-orientation:mixed!important;
+}
+#business-market #businessFeaturedCards .business-card-featured .business-card-content > p.business-featured-description{
+  display:block!important;
+  position:relative!important;
+  inset:auto!important;
+  float:none!important;
+  clear:both!important;
+  flex:0 0 auto!important;
+  align-self:stretch!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:100%!important;
+  max-width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:8px 0!important;
+  padding:0!important;
+  direction:rtl!important;
+  unicode-bidi:normal!important;
+  writing-mode:horizontal-tb!important;
+  text-orientation:mixed!important;
+  transform:none!important;
+  rotate:none!important;
+  scale:none!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  text-align:right!important;
+  text-indent:0!important;
+  letter-spacing:normal!important;
+  word-spacing:normal!important;
+  font-family:Vazirmatn,Tahoma,Arial,sans-serif!important;
+  font-size:14px!important;
+  font-style:normal!important;
+  font-weight:500!important;
+  line-height:2!important;
+  color:#292522!important;
+  animation:none!important;
+}
+@media(max-width:600px){
+ #business-market #businessFeaturedCards .business-card-featured .business-card-content > p.business-featured-description{
+   width:100%!important;min-width:100%!important;max-width:100%!important;
+   font-size:14px!important;line-height:1.9!important;
+ }
+}
+</style>
 </style>
 
 </head>
@@ -2536,7 +2598,7 @@ function businessDirectoryCardMarkup(b,featured){
  const ctaText=design?design.cta:'تماس';
  const ctaStyle=design?' style="background:var(--rasa-design-cta);color:var(--rasa-design-cta-text)"':'';
  const price=design&&!design.hidePrice?'<div class="rasa-design-price rasa-design-text" style="color:var(--rasa-design-price)">'+esc(design.price)+'</div>':'';
- return '<article data-business-id="'+esc(b.id||'')+'" class="business-card '+(featured?'business-card-featured':'business-card-compact')+(design?' rasa-designed-featured card-'+design.cardMotion:'')+'"'+styleAttr+'>'+badge+'<div class="business-card-media"'+photoStyle+'>'+photos+'</div><div class="business-card-content"><h3'+titleStyle+'>'+esc(title)+'</h3><span class="business-category-chip">'+esc(b.category)+'</span>'+(description?'<p class="business-featured-description"'+(design?' style="'+design.descStyle+'"':'')+'>'+esc(description)+'</p>':'')+price+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+businessWorkingHoursMarkup(b)+(featured&&b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+(design?.hideCta?'':'<a class="business-call rasa-design-cta rasa-design-text'+(design?.ctaFx||'')+'" href="tel:'+esc(b.phone)+'"'+ctaStyle+'>'+esc(ctaText)+'</a>')+repostButton+'</div></article>';
+ return '<article data-business-id="'+esc(b.id||'')+'" class="business-card '+(featured?'business-card-featured':'business-card-compact')+(design?' rasa-designed-featured card-'+design.cardMotion:'')+'"'+styleAttr+'>'+badge+'<div class="business-card-media"'+photoStyle+'>'+photos+'</div><div class="business-card-content"><h3'+titleStyle+'>'+esc(title)+'</h3><span class="business-category-chip">'+esc(b.category)+'</span>'+(description?'<p class="business-featured-description">'+esc(description)+'</p>':'')+price+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+businessWorkingHoursMarkup(b)+(featured&&b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+(design?.hideCta?'':'<a class="business-call rasa-design-cta rasa-design-text'+(design?.ctaFx||'')+'" href="tel:'+esc(b.phone)+'"'+ctaStyle+'>'+esc(ctaText)+'</a>')+repostButton+'</div></article>';
 }
  const BUSINESS_DEMO_ADS = [
   {name:'رستوران سنتی بهشت',category:'رستوران و کافه',area:'یزد',description:'فضایی دلنشین برای تجربه غذاهای سنتی و ایرانی.',image:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=640&q=80'},
