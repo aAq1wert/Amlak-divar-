@@ -1707,7 +1707,71 @@ function applyFeaturedDisplaySettings(){
  #business-market .business-featured-slide .business-card-featured .business-call{background:${s.buttonBackgroundColor||s.badgeColor}!important;color:${s.buttonTextColor||"#171108"}!important;border-color:${s.buttonBackgroundColor||s.badgeColor}!important}
  #business-market .business-featured-slide .business-card-featured .business-featured-badge{background:${s.badgeColor}!important;color:${s.badgeTextColor||"#171108"}!important}
  #business-market .business-featured-slide .business-card-featured .business-card-media{background:${s.mediaBackgroundColor||"#090909"}!important}
-\n #business-market .business-featured-slides .business-featured-slide[data-frame-motion="pulse"]{animation:rasaDualFramePulse ${frameSpeed}s ease-in-out infinite!important}\n #business-market .business-featured-slides .business-featured-slide[data-frame-motion="cycle"]{animation:rasaDualFrameCycle ${frameSpeed}s linear infinite!important}\n #business-market .business-featured-slides .business-featured-slide[data-frame-motion="rainbow"]{animation:rasaDualFrameRainbow ${frameSpeed*2}s linear infinite!important}\n #business-market .business-featured-slides .business-featured-slide[data-frame-motion="none"]{animation:none!important}\n #business-market .business-featured-slides .business-featured-slide .business-card-featured{border-color:${inner}!important}\n @keyframes rasaDualFramePulse{0%,100%{border-color:${outer};box-shadow:0 0 ${glow*.5}px ${outer}88}50%{border-color:${inner};box-shadow:0 0 ${glow*1.7}px ${inner}}}\n @keyframes rasaDualFrameCycle{0%,100%{border-color:${outer};filter:drop-shadow(0 0 ${glow*.2}px ${outer})}50%{border-color:${inner};filter:drop-shadow(0 0 ${glow}px ${inner})}}\n @keyframes rasaDualFrameRainbow{to{filter:hue-rotate(360deg)}}\n
+\n #business-market .business-featured-slides .business-featured-slide[data-frame-motion="pulse"]{animation:rasaDualFramePulse ${frameSpeed}s ease-in-out infinite!important}\n #business-market .business-featured-slides .business-featured-slide[data-frame-motion="cycle"]{animation:rasaDualFrameCycle ${frameSpeed}s linear infinite!important}\n #business-market .business-featured-slides .business-featured-slide[data-frame-motion="rainbow"]{animation:rasaDualFrameRainbow ${frameSpeed*2}s linear infinite!important}\n #business-market .business-featured-slides .business-featured-slide[data-frame-motion="none"]{animation:none!important}\n #business-market .business-featured-slides .business-featured-slide .business-card-featured{border-color:${inner}!important}\n @keyframes rasaDualFramePulse{0%,100%{border-color:${outer};box-shadow:0 0 ${glow*.5}px ${outer}88}50%{border-color:${inner};box-shadow:0 0 ${glow*1.7}px ${inner}}}\n @keyframes rasaDualFrameCycle{0%,100%{border-color:${outer};filter:drop-shadow(0 0 ${glow*.2}px ${outer})}50%{border-color:${inner};filter:drop-shadow(0 0 ${glow}px ${inner})}}\n @keyframes rasaDualFrameRainbow{to{filter:hue-rotate(360deg)}}
+ 
+ /* خوانایی قطعی عنوان و متن در کارت منتخب؛ این قواعد پس از تنظیمات زنده اعمال می‌شوند */
+ #business-market .business-featured-slide>.business-featured-frame>.business-featured-front,
+ #business-market .business-featured-slide>.business-featured-frame>.business-featured-back{width:100%;min-width:0;box-sizing:border-box}
+ #business-market .business-featured-slide .business-card-featured{
+   display:grid!important;grid-template-columns:minmax(0,34%) minmax(0,1fr)!important;
+   align-items:center!important;gap:12px!important;width:100%!important;min-width:0!important;
+   height:auto!important;min-height:205px!important;max-height:none!important;
+   padding:14px!important;box-sizing:border-box!important;overflow:hidden!important;
+ }
+ #business-market .business-featured-slide .business-card-content{
+   display:flex!important;flex-direction:column!important;align-items:stretch!important;
+   justify-content:center!important;width:100%!important;min-width:0!important;max-width:100%!important;
+   padding:12px 8px!important;margin:0!important;box-sizing:border-box!important;
+   direction:rtl!important;text-align:right!important;overflow:visible!important;
+ }
+ #business-market .business-featured-slide .business-card-content h3{
+   display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+   white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+   overflow-wrap:anywhere!important;word-break:normal!important;line-height:1.9!important;
+   font-size:clamp(15px,2.2vw,21px)!important;margin:0 0 8px!important;
+ }
+ #business-market .business-featured-slide .business-card-content p{
+   display:block!important;width:100%!important;max-width:100%!important;max-height:none!important;
+   white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+   overflow-wrap:anywhere!important;line-height:1.9!important;-webkit-line-clamp:unset!important;
+ }
+ #business-market .business-featured-slide .business-card-content .business-meta,
+ #business-market .business-featured-slide .business-card-content .business-category-chip{
+   white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important;
+ }
+ #business-market .business-featured-slide .business-card-media{width:100%!important;min-width:0!important;height:170px!important;min-height:130px!important}
+ /* ورق‌خوردن واقعی دوطرفه: روی پشت کارت نیز نسخه کامل همان آگهی دیده می‌شود */
+ #business-market .business-featured-slide>.business-featured-frame{
+   position:relative!important;display:grid!important;transform-style:preserve-3d!important;
+   perspective:1400px!important;overflow:visible!important;
+ }
+ #business-market .business-featured-front{grid-area:1/1;position:relative!important;z-index:2;backface-visibility:hidden!important;transform:rotateY(0deg);min-width:0}
+ #business-market .business-featured-back{
+   grid-area:1/1;position:absolute!important;inset:10px!important;z-index:1;
+   transform:rotateY(180deg);transform-style:preserve-3d!important;
+   backface-visibility:hidden!important;pointer-events:none!important;overflow:hidden!important;
+   border-radius:14px!important;
+ }
+ #business-market .business-featured-back .business-card-featured{height:100%!important;min-height:205px!important}
+ #business-market .business-featured-slide.is-entering[data-entry-effect="page"]>.business-featured-frame{
+   animation:rasaFeaturedPageBoth 1.25s cubic-bezier(.2,.72,.25,1) both!important;
+   transform-origin:right center!important;transform-style:preserve-3d!important;
+ }
+ @keyframes rasaFeaturedPageBoth{
+   0%{transform:perspective(1400px) rotateY(-180deg)}
+   45%{transform:perspective(1400px) rotateY(-92deg)}
+   100%{transform:perspective(1400px) rotateY(0deg)}
+ }
+ @media(max-width:600px){
+   #business-market .business-featured-slide .business-card-featured{
+     grid-template-columns:minmax(0,30%) minmax(0,1fr)!important;gap:9px!important;
+     min-height:170px!important;padding:9px!important;
+   }
+   #business-market .business-featured-slide .business-card-content{padding:9px 5px!important}
+   #business-market .business-featured-slide .business-card-content h3{font-size:clamp(14px,4vw,17px)!important;line-height:1.9!important}
+   #business-market .business-featured-slide .business-card-media{height:140px!important;min-height:110px!important}
+ }
+\n
 
  /* کادر بزرگ جایگاه و قاب داخلی روی خود اسلاید قرار دارند؛ همراه همان آگهی حرکت می‌کنند */
  #business-market .business-featured-slides>.business-featured-slide{
@@ -1837,7 +1901,7 @@ function renderBusinessDirectory(){
       const imgs=Array.isArray(b.image_urls)?b.image_urls.filter(url=>typeof url==='string'&&url.startsWith('http')).slice(0,5):[];
       cardHtml='<article class="business-card business-card-featured" data-business-id="'+safe(b.id)+'"><span class="business-featured-badge">★ آگهی منتخب</span>'+(imgs.length?'<div class="business-card-media"><div class="business-card-gallery">'+imgs.map(url=>'<img src="'+safe(url)+'" alt="'+safe(b.business_name)+'" loading="lazy">').join('')+'</div></div>':'')+'<div class="business-card-content"><h3>'+safe(b.business_name)+'</h3><span class="business-category-chip">'+safe(b.category)+'</span>'+(b.description?'<p>'+safe(b.description)+'</p>':'')+'<div class="business-meta">'+(b.area?'📍 '+safe(b.area):'')+'</div>'+(b.address?'<p>نشانی: '+safe(b.address)+'</p>':'')+'<a class="business-call" href="tel:'+safe(b.phone)+'">تماس</a></div></article>';
     }
-    return '<div class="business-featured-slide" data-featured-slide="'+i+'" data-glow-mode="'+(featuredDisplaySettings.glowMode||'both')+'" data-frame-motion="'+(featuredDisplaySettings.frameMotion||'cycle')+'" '+(motion!=='none'?'data-card-motion="'+motion+'"':'')+'><div class="business-featured-frame">'+cardHtml+'</div></div>';
+    return '<div class="business-featured-slide" data-featured-slide="'+i+'" data-glow-mode="'+(featuredDisplaySettings.glowMode||'both')+'" data-frame-motion="'+(featuredDisplaySettings.frameMotion||'cycle')+'" '+(motion!=='none'?'data-card-motion="'+motion+'"':'')+'><div class="business-featured-frame"><div class="business-featured-front">'+cardHtml+'</div><div class="business-featured-back" aria-hidden="true">'+cardHtml+'</div></div></div>';
   }).join('');
   featuredRoot.innerHTML=featuredCycle.length?'<div class="business-featured-slides">'+slides+'</div>':'<div class="empty">هنوز کسب‌وکاری به‌عنوان آگهی منتخب انتخاب نشده است. پس از تأیید کسب‌وکار، از پنل مدیریت آن را منتخب کن.</div>';
   const slideTrack=featuredRoot.querySelector('.business-featured-slides');
