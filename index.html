@@ -2272,6 +2272,58 @@ function applyFeaturedDisplaySettings(){
    #business-market #businessFeaturedCards .business-featured-front .business-card-content p{font-size:12px!important}
  }
 
+
+ /* چیدمان نهایی منتخب: فقط یک کارت واقعی، بدون پشتِ تکراری و فضای خالی */
+ #business-market .business-featured-section{
+   height:350px!important;min-height:350px!important;max-height:350px!important;flex:0 0 350px!important;
+   padding:7px!important;overflow:hidden!important;box-sizing:border-box!important;
+ }
+ #business-market #businessFeaturedCards .business-featured-slide{
+   display:block!important;position:relative!important;width:100%!important;height:100%!important;
+   min-height:0!important;max-height:100%!important;flex:0 0 100%!important;padding:0!important;
+   transform:none!important;overflow:hidden!important;box-sizing:border-box!important;
+ }
+ #business-market #businessFeaturedCards .business-featured-frame,
+ #business-market #businessFeaturedCards .business-featured-front{
+   display:block!important;position:relative!important;inset:auto!important;width:100%!important;height:100%!important;
+   min-height:0!important;max-height:100%!important;transform:none!important;overflow:hidden!important;
+   box-sizing:border-box!important;
+ }
+ #business-market #businessFeaturedCards .business-featured-back{display:none!important}
+ #business-market #businessFeaturedCards .business-featured-front>.business-card-featured{
+   display:grid!important;grid-template-columns:minmax(0,40%) minmax(0,1fr)!important;
+   direction:rtl!important;width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;
+   padding:8px!important;gap:10px!important;overflow:hidden!important;box-sizing:border-box!important;
+ }
+ #business-market #businessFeaturedCards .business-featured-front .business-card-media{
+   display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;
+   overflow:hidden!important;border-radius:12px!important;
+ }
+ #business-market #businessFeaturedCards .business-featured-front .business-card-content{
+   display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:stretch!important;
+   width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-height:100%!important;
+   padding:10px!important;gap:6px!important;overflow-y:auto!important;overflow-x:hidden!important;
+   direction:rtl!important;text-align:right!important;box-sizing:border-box!important;
+ }
+ #business-market #businessFeaturedCards .business-featured-front .business-card-content h3{
+   display:block!important;font-size:clamp(18px,4.5vw,25px)!important;line-height:1.6!important;
+   color:#ffe2a0!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+ }
+ #business-market #businessFeaturedCards .business-featured-front .business-card-content p{
+   display:block!important;font-size:clamp(13px,3.2vw,16px)!important;line-height:1.85!important;
+   color:#f4ead5!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+   -webkit-line-clamp:unset!important;
+ }
+ @media(max-width:600px){
+   #business-market .business-featured-section{height:340px!important;min-height:340px!important;max-height:340px!important;flex-basis:340px!important}
+   #business-market #businessFeaturedCards .business-featured-front>.business-card-featured{
+     grid-template-columns:minmax(0,38%) minmax(0,1fr)!important;gap:7px!important;padding:6px!important;
+   }
+   #business-market #businessFeaturedCards .business-featured-front .business-card-content{padding:7px!important;gap:5px!important}
+   #business-market #businessFeaturedCards .business-featured-front .business-card-content h3{font-size:18px!important}
+   #business-market #businessFeaturedCards .business-featured-front .business-card-content p{font-size:12px!important}
+ }
+
  `;
  section.dataset.glowMode='none';section.dataset.glowSpeed=String(speed);root.querySelectorAll('.business-featured-slide').forEach(slide=>{slide.dataset.glowMode=s.glowMode||'both';slide.dataset.glowSpeed=String(speed);slide.dataset.frameMotion=frameAnim});
 }
@@ -2346,7 +2398,7 @@ function businessDirectoryCardMarkup(b,featured){
  const ctaText=design?design.cta:'تماس';
  const ctaStyle=design?' style="background:var(--rasa-design-cta);color:var(--rasa-design-cta-text)"':'';
  const price=design&&!design.hidePrice?'<div class="rasa-design-price rasa-design-text" style="color:var(--rasa-design-price)">'+esc(design.price)+'</div>':'';
- return '<article data-business-id="'+esc(b.id||'')+'" class="business-card '+(featured?'business-card-featured':'business-card-compact')+(design?' rasa-designed-featured card-'+design.cardMotion:'')+'"'+styleAttr+'>'+badge+'<div class="business-card-media"'+photoStyle+'>'+photos+'</div><div class="business-card-content"><h3'+titleStyle+'>'+esc(title)+'</h3><span class="business-category-chip">'+esc(b.category)+'</span>'+(description&&!design?.hideDescription?'<p'+descStyle+'>'+esc(description)+'</p>':'')+price+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+businessWorkingHoursMarkup(b)+(featured&&b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+(design?.hideCta?'':'<a class="business-call rasa-design-cta rasa-design-text'+design.ctaFx+'" href="tel:'+esc(b.phone)+'"'+ctaStyle+'>'+esc(ctaText)+'</a>')+repostButton+'</div></article>';
+ return '<article data-business-id="'+esc(b.id||'')+'" class="business-card '+(featured?'business-card-featured':'business-card-compact')+(design?' rasa-designed-featured card-'+design.cardMotion:'')+'"'+styleAttr+'>'+badge+'<div class="business-card-media"'+photoStyle+'>'+photos+'</div><div class="business-card-content"><h3'+titleStyle+'>'+esc(title)+'</h3><span class="business-category-chip">'+esc(b.category)+'</span>'+(description?'<p'+descStyle+'>'+esc(description)+'</p>':'')+price+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+businessWorkingHoursMarkup(b)+(featured&&b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+(design?.hideCta?'':'<a class="business-call rasa-design-cta rasa-design-text'+design.ctaFx+'" href="tel:'+esc(b.phone)+'"'+ctaStyle+'>'+esc(ctaText)+'</a>')+repostButton+'</div></article>';
 }
  const BUSINESS_DEMO_ADS = [
   {name:'رستوران سنتی بهشت',category:'رستوران و کافه',area:'یزد',description:'فضایی دلنشین برای تجربه غذاهای سنتی و ایرانی.',image:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=640&q=80'},
@@ -2406,7 +2458,7 @@ function renderBusinessDirectory(){
       const imgs=Array.isArray(b.image_urls)?b.image_urls.filter(url=>typeof url==='string'&&url.startsWith('http')).slice(0,5):[];
       cardHtml='<article class="business-card business-card-featured" data-business-id="'+safe(b.id)+'"><span class="business-featured-badge">★ آگهی منتخب</span>'+(imgs.length?'<div class="business-card-media"><div class="business-card-gallery">'+imgs.map(url=>'<img src="'+safe(url)+'" alt="'+safe(b.business_name)+'" loading="lazy">').join('')+'</div></div>':'')+'<div class="business-card-content"><h3>'+safe(b.business_name)+'</h3><span class="business-category-chip">'+safe(b.category)+'</span>'+(b.description?'<p>'+safe(b.description)+'</p>':'')+'<div class="business-meta">'+(b.area?'📍 '+safe(b.area):'')+'</div>'+(b.address?'<p>نشانی: '+safe(b.address)+'</p>':'')+'<a class="business-call" href="tel:'+safe(b.phone)+'">تماس</a></div></article>';
     }
-    return '<div class="business-featured-slide" data-featured-slide="'+i+'" data-glow-mode="'+(featuredDisplaySettings.glowMode||'both')+'" data-frame-motion="'+(featuredDisplaySettings.frameMotion||'cycle')+'" '+(motion!=='none'?'data-card-motion="'+motion+'"':'')+'><div class="business-featured-frame"><div class="business-featured-front">'+cardHtml+'</div><div class="business-featured-back" aria-hidden="true">'+cardHtml+'</div></div></div>';
+    return '<div class="business-featured-slide" data-featured-slide="'+i+'" data-glow-mode="'+(featuredDisplaySettings.glowMode||'both')+'" data-frame-motion="'+(featuredDisplaySettings.frameMotion||'cycle')+'" '+(motion!=='none'?'data-card-motion="'+motion+'"':'')+'><div class="business-featured-frame"><div class="business-featured-front">'+cardHtml+'</div></div></div>';
   }).join('');
   featuredRoot.innerHTML=featuredCycle.length?'<div class="business-featured-slides">'+slides+'</div>':'<div class="empty">هنوز کسب‌وکاری به‌عنوان آگهی منتخب انتخاب نشده است. پس از تأیید کسب‌وکار، از پنل مدیریت آن را منتخب کن.</div>';
   const slideTrack=featuredRoot.querySelector('.business-featured-slides');
