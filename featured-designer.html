@@ -168,6 +168,30 @@
 
 .color-spectrum .swatch{min-width:0}
 @media(prefers-reduced-motion:reduce){.ad[class*="card-"]{animation:none!important}}
+
+/* Refined compact luxury workspace */
+:root{--gold:#c9a45a;--panel:#17181c;--line:#303137}
+body{background:linear-gradient(145deg,#111216 0%,#0d0e11 100%);line-height:1.65}
+.app{max-width:1320px;padding:12px}
+.top{margin-bottom:10px;padding:4px 2px}
+.brand{font-size:17px;letter-spacing:.2px}.brand small{font-size:10px;margin-top:2px}
+.actions{gap:6px}.btn{padding:8px 11px;border-radius:8px;font-size:12px}
+.workspace{gap:12px;grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr)}
+.panel,.stage{padding:12px;border-radius:13px}
+.tabs{gap:5px;padding-bottom:7px;margin-bottom:8px}
+.tab{padding:7px 10px;font-size:11px;border-radius:8px}
+.section-title{font-size:13px;margin-bottom:8px}
+.field{margin:8px 0}.field label{font-size:11px;margin-bottom:5px}
+.field input[type=text],.field input[type=number],.field select{padding:8px;font-size:12px;border-radius:8px}
+.control-card{padding:10px!important;margin:9px 0!important;border-radius:10px!important}
+.muted,.studio-subtitle{font-size:10px;line-height:1.65}
+.preview-wrap{padding:9px;border-radius:11px}
+.ad{min-height:250px;padding:9px}
+.stage{top:8px}
+.badge-option,.emblem-option,.shape-option{border-radius:9px!important}
+@media(max-width:850px){.app{padding:9px}.workspace{grid-template-columns:1fr}.stage{position:static;order:-1}.ad{min-height:210px}}
+@media(max-width:520px){.top{align-items:flex-start}.brand{font-size:15px}.actions{width:100%}.actions .btn{flex:1;text-align:center;padding:8px 6px;font-size:10px}.panel,.stage{padding:9px}.tab{font-size:10px;padding:7px 9px}.ad{min-height:190px}.field{margin:7px 0}}
+
 </style></head>
 <body><main class="app">
 <header class="top"><div class="brand">RASA DESIGN STUDIO<small>استودیوی طراحی اختصاصی آگهی منتخب رسا ملک</small></div><div class="actions"><a class="btn" href="./featured-manager.html" style="text-decoration:none">پنل مدیریت آگهی‌های منتخب</a><button class="btn" id="undo">↶ بازگشت</button><button class="btn" id="redo">↷ تکرار</button><button class="btn" id="reset">بازنشانی</button><button class="btn gold" id="save">ذخیره طراحی</button></div></header>
