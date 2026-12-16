@@ -5440,3 +5440,37 @@ footer a{color:#e4c77e}
   }
 }
 </style>
+
+
+<style id="rasa-featured-image-size-gentle-v6">
+/* افزایش جزئی و کنترل‌شده عکس؛ بدون تغییر ارتفاع یا قاب کلی کارت */
+#business-market .business-featured-track .business-card-featured{
+  grid-template-columns:202px minmax(0,1fr)!important;
+}
+#business-market .business-featured-track .business-card-featured > .business-card-media{
+  width:202px!important;min-width:202px!important;
+  height:100%!important;min-height:176px!important;max-height:none!important;
+  overflow:hidden!important;box-sizing:border-box!important;
+}
+#business-market .business-featured-track .business-card-featured > .business-card-media img,
+#business-market .business-featured-track .business-card-featured > .business-card-media .business-card-gallery,
+#business-market .business-featured-track .business-card-featured > .business-card-media .business-card-gallery img{
+  width:100%!important;height:100%!important;min-height:0!important;object-fit:cover!important;
+}
+@media(max-width:600px){
+  #business-market .business-featured-track .business-card-featured{
+    grid-template-columns:196px minmax(0,1fr)!important;
+  }
+  #business-market .business-featured-track .business-card-featured > .business-card-media{
+    width:196px!important;min-width:196px!important;min-height:0!important;
+  }
+}
+@media(max-width:360px){
+  #business-market .business-featured-track .business-card-featured{
+    grid-template-columns:184px minmax(0,1fr)!important;
+  }
+  #business-market .business-featured-track .business-card-featured > .business-card-media{
+    width:184px!important;min-width:184px!important;
+  }
+}
+</style>
