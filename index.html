@@ -2702,7 +2702,8 @@ function renderBusinessDirectory(){
       featuredRoot.addEventListener('pointerenter',pauseFeaturedTimer);
       featuredRoot.addEventListener('pointerleave',resumeFeaturedTimer);
     }
-    if(!featuredDisplaySettings.pauseOnHover||!featuredRoot.matches(':hover'))startFeaturedTimer();
+    // در موبایل :hover ممکن است بعد از لمس روی کارت باقی بماند؛ توقف هنگام هاور فقط برای ماوس واقعی اعمال شود.
+    if(!canHoverFeatured||!featuredDisplaySettings.pauseOnHover||!featuredRoot.matches(':hover'))startFeaturedTimer();
   }
   root.innerHTML=(regular.length||demos.length)?regular.map(b=>businessDirectoryCardMarkup(b,false)).join('')+demos.map(b=>businessDemoCardMarkup(b)).join(''):'<div class="empty">'+(rows.length?'همه آگهی‌های این فهرست در بخش منتخب نمایش داده می‌شوند.':'در این دسته آگهی‌ای پیدا نشد. شما می‌توانید اولین کسب‌وکار را ثبت کنید.')+'</div>';
 }
