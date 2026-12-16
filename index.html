@@ -2686,7 +2686,25 @@ function renderBusinessDirectory(){
     if(!featuredCycle.length||!slideTrack)return;
     featuredIndex=(i+featuredCycle.length)%featuredCycle.length;
     const allSlides=Array.from(slideTrack.querySelectorAll('.business-featured-slide'));
-    allSlides.forEach((slide,j)=>{slide.classList.toggle('is-active',j===featuredIndex);slide.classList.remove('is-entering');});
+    /* نمایش اسلاید با کنترل مستقیم DOM؛ مستقل از تمام CSSهای قدیمی و تنظیمات پویا */
+    slideTrack.style.setProperty('display','block','important');
+    slideTrack.style.setProperty('position','relative','important');
+    slideTrack.style.setProperty('width','100%','important');
+    slideTrack.style.setProperty('height','100%','important');
+    allSlides.forEach((slide,j)=>{
+      const active=j===featuredIndex;
+      slide.classList.toggle('is-active',active);
+      slide.classList.remove('is-entering');
+      slide.style.setProperty('display',active?'block':'none','important');
+      slide.style.setProperty('position','relative','important');
+      slide.style.setProperty('inset','auto','important');
+      slide.style.setProperty('width','100%','important');
+      slide.style.setProperty('min-width','0','important');
+      slide.style.setProperty('height','100%','important');
+      slide.style.setProperty('visibility',active?'visible':'hidden','important');
+      slide.style.setProperty('opacity',active?'1':'0','important');
+      slide.style.setProperty('pointer-events',active?'auto':'none','important');
+    });
     const effect=featuredDisplaySettings.transition||'slide';
     const activeSlide=allSlides[featuredIndex];
     if(activeSlide&&effect!=='none'){
