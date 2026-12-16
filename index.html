@@ -5717,7 +5717,45 @@ footer a{color:#e4c77e}
 #business-market .business-featured-slides>.business-featured-slide>.business-featured-frame>.business-card-featured.rasa-designed-featured .business-card-content p{color:var(--rasa-design-desc,#eee)!important}
 #business-market .business-featured-slides>.business-featured-slide>.business-featured-frame>.business-card-featured.rasa-designed-featured .business-card-media{background:var(--rasa-design-bg,#17191e)!important}
 #business-market .business-featured-slides>.business-featured-slide>.business-featured-frame>.business-card-featured.rasa-designed-featured .business-featured-badge{background:var(--rasa-design-badge,#d6ac43)!important}
-</style></body></html>
+</style>
+<style id="rasa-featured-compact-final-v9">
+/* Final compact featured slot: fixed height, no oversized card rules */
+#business-market .business-featured-section{
+ height:258px!important;min-height:258px!important;max-height:258px!important;
+ flex:0 0 258px!important;padding:6px!important;margin:0!important;
+ overflow:hidden!important;box-sizing:border-box!important;border-radius:14px!important;
+}
+#business-market #businessFeaturedCards.business-featured-track{
+ height:100%!important;min-height:0!important;max-height:100%!important;
+ padding:0!important;margin:0!important;overflow:hidden!important;box-sizing:border-box!important;
+}
+#business-market #businessFeaturedCards .business-featured-slides,
+#business-market #businessFeaturedCards .business-featured-slide,
+#business-market #businessFeaturedCards .business-featured-frame,
+#business-market #businessFeaturedCards .business-featured-front,
+#business-market #businessFeaturedCards .business-featured-front>article.business-card-featured{
+ height:100%!important;min-height:0!important;max-height:100%!important;
+ margin:0!important;overflow:hidden!important;box-sizing:border-box!important;
+}
+#business-market #businessFeaturedCards .business-featured-slide{flex:0 0 100%!important;width:100%!important;min-width:100%!important}
+#business-market #businessFeaturedCards .business-featured-front>article.business-card-featured{
+ width:100%!important;grid-template-columns:minmax(0,38%) minmax(0,1fr)!important;padding:0!important;gap:0!important;
+}
+#business-market #businessFeaturedCards .business-card-media,
+#business-market #businessFeaturedCards .business-card-media img,
+#business-market #businessFeaturedCards .business-card-gallery,
+#business-market #businessFeaturedCards .business-card-gallery img{
+ height:100%!important;min-height:0!important;max-height:100%!important;object-fit:cover!important;
+}
+#business-market #businessFeaturedCards .business-card-content{min-height:0!important;max-height:100%!important;overflow:auto!important}
+@media(max-width:600px){
+ #business-market .business-featured-section{height:218px!important;min-height:218px!important;max-height:218px!important;flex-basis:218px!important}
+}
+@media(max-width:360px){
+ #business-market .business-featured-section{height:210px!important;min-height:210px!important;max-height:210px!important;flex-basis:210px!important}
+}
+</style>
+</body></html>
 
 <style id="rasa-featured-image-size-verified-v5">
 /* آخرین قانون اندازه تصویر؛ برنده تمام اندازه‌های ثابت قبلی */
