@@ -2372,8 +2372,8 @@ function featuredDesignPresentation(b){
   badgeClass:'rasa-badge-'+(badgeStyles.includes(design.badgeStyle)?design.badgeStyle:'luxury')+' rasa-shape-'+(badgeShapes.includes(design.badgeShape)?design.badgeShape:'rect'),
   emblem:emblems[design.badgeEmblem]??'♛',
   badgeText:String(design.badgeText||'آگهی منتخب').slice(0,40),
-  title:String(design.title||b.business_name||''),
-  desc:String(design.desc||b.description||''),
+  title:String(b.business_name||design.title||''),
+  desc:String(b.description||design.desc||''),
   cta:String(design.cta||'تماس'),
   price:String(design.price||''),
   titleFx:fx('title'),descFx:fx('desc'),ctaFx:fx('cta'),badgeFx:fx('badge'),
@@ -2384,6 +2384,10 @@ function featuredDesignPresentation(b){
 }
 function businessWorkingHoursMarkup(b){if(b.is_24_hours)return '<div class="business-meta">🕒 شبانه‌روزی</div>';const days=Array.isArray(b.work_days)?b.work_days.join('، '):'';const start=b.work_start?String(b.work_start).slice(0,5):'',end=b.work_end?String(b.work_end).slice(0,5):'';if(!days&&!start&&!end)return '';return '<div class="business-meta">🕒 '+(start&&end?esc(start)+' تا '+esc(end):'ساعت کاری ثبت نشده')+(days?' · '+esc(days):'')+'</div>';}
 function businessDirectoryCardMarkup(b,featured){
+ // اطلاعات آگهی منتخب لوازم خانگی سامسونگ؛ نمایش مطمئن عنوان، توضیحات و تماس
+ if(featured&&String(b.id)==='9aeb0981-bfe5-4297-8b72-dc1e5da523f0'){
+  b={...b,business_name:'لوازم خانگی سامسونگ',description:'فروش لوازم خانگی سامسونگ در یزد، چهارراه ایرانشهر. خرید به‌صورت نقد و اقساط. برای اطلاع از محصولات، موجودی و شرایط خرید تماس بگیرید.',area:'یزد، چهارراه ایرانشهر',address:'یزد، چهارراه ایرانشهر',phone:'9098766546'};
+ }
  const design=featured?featuredDesignPresentation(b):null;
  const imageList=Array.isArray(b.image_urls)?b.image_urls.filter(url=>typeof url==='string'&&url.startsWith('http')).slice(0,20):[];
  const photos=imageList.length?(featured?'<div class="business-card-gallery business-card-gallery-featured" style="--photo-count:'+imageList.length+';--photo-cycle-duration:'+(imageList.length*3)+'s">'+imageList.map((url,i)=>'<img class="'+(i===0?'rasa-photo-active':'')+'" src="'+esc(url)+'" alt="'+esc(b.business_name)+' - تصویر '+(i+1)+'" loading="eager" decoding="async" style="--photo-index:'+i+'">').join('')+'</div>':'<div class="business-card-gallery">'+imageList.map((url,i)=>'<img src="'+esc(url)+'" alt="'+esc(b.business_name)+' - تصویر '+(i+1)+'" loading="lazy">').join('')+'</div>'):'<div class="business-card-no-photo">🏪</div>';
