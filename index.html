@@ -6037,3 +6037,43 @@ footer a{color:#e4c77e}
   }
 }
 </style>
+
+
+<style id="rasa-featured-compact-final">
+/* کوچک‌سازی جایگاه آگهی منتخب؛ فقط همین بخش */
+#business-market .business-featured-section{
+  padding:8px!important;
+  margin:10px 0 14px!important;
+  border-radius:20px!important;
+}
+#business-market #businessFeaturedCards .business-featured-front>article.business-card-featured{
+  height:300px!important;
+  min-height:300px!important;
+  max-height:300px!important;
+}
+@media(max-width:600px){
+  #business-market #businessFeaturedCards .business-featured-front>article.business-card-featured{
+    height:340px!important;
+    min-height:340px!important;
+    max-height:340px!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    grid-template-rows:minmax(0,1fr)!important;
+  }
+  #business-market #businessFeaturedCards .business-card-content{
+    padding:9px!important;
+  }
+  #business-market #businessFeaturedCards .business-card-content h3{
+    font-size:15px!important;
+  }
+  #business-market #businessFeaturedCards .business-card-content p{
+    font-size:11px!important;
+  }
+}
+@media(max-width:380px){
+  #business-market #businessFeaturedCards .business-featured-front>article.business-card-featured{
+    height:310px!important;
+    min-height:310px!important;
+    max-height:310px!important;
+  }
+}
+</style>
