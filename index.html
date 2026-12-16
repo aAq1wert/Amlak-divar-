@@ -1608,6 +1608,19 @@ function applyFeaturedDisplaySettings(){
  #business-market .business-featured-slide .business-card-featured{width:100%;max-width:none;min-height:145px;max-height:none;box-sizing:border-box;transform-origin:center center}
   @media(max-width:520px){#business-market .business-featured-slide .business-card-featured{grid-template-columns:92px minmax(0,1fr);min-height:132px}}
  `;
+
+ /* طرح اختصاصی استودیو بر تنظیمات عمومی کارت منتخب اولویت دارد. */
+ style.textContent+=`
+ #business-market #businessFeaturedCards .business-featured-slide .business-card-featured.rasa-designed-featured .business-card-content h3.rasa-design-text{color:var(--rasa-text-color,var(--rasa-design-title,#fff))!important}
+ #business-market #businessFeaturedCards .business-featured-slide .business-card-featured.rasa-designed-featured .business-card-content p.rasa-design-text{color:var(--rasa-text-color,var(--rasa-design-desc,#eee))!important}
+ #business-market #businessFeaturedCards .business-featured-slide .business-card-featured.rasa-designed-featured .rasa-design-price.rasa-design-text{color:var(--rasa-text-color,var(--rasa-design-price,#d6ac43))!important}
+ #business-market #businessFeaturedCards .business-featured-slide .business-card-featured.rasa-designed-featured .rasa-design-cta.rasa-design-text{background:var(--rasa-design-cta)!important;color:var(--rasa-text-color,var(--rasa-design-cta-text,#171108))!important}
+ #business-market #businessFeaturedCards .business-featured-slide .business-card-featured.rasa-designed-featured .business-featured-badge.rasa-design-text{background:var(--rasa-design-badge-fill,var(--rasa-design-badge,#d6ac43))!important;color:var(--rasa-badge-text,#171108)!important}
+ #business-market #businessFeaturedCards .business-featured-slide .business-card-featured.rasa-designed-featured .business-featured-badge .business-featured-badge-text{color:var(--rasa-badge-text,#171108)!important}
+ #business-market #businessFeaturedCards .business-featured-slide .business-card-featured.rasa-designed-featured .business-card-content{background:var(--rasa-design-bg,#17191e)!important}
+ #business-market #businessFeaturedCards .business-featured-slide .business-card-featured.rasa-designed-featured{border-color:var(--rasa-design-frame,#d6ac43)!important;background:var(--rasa-design-bg,#17191e)!important}
+ #business-market #businessFeaturedCards .business-featured-slide .business-card-featured.rasa-designed-featured .business-card-media{background:var(--rasa-design-photo-fill,#090909)!important}
+ `;
  section.dataset.glowMode='none';section.dataset.glowSpeed=String(speed);root.querySelectorAll('.business-featured-slide').forEach(slide=>{slide.dataset.glowMode=s.glowMode||'both';slide.dataset.glowSpeed=String(speed);slide.dataset.frameMotion=frameAnim});
 }
 
