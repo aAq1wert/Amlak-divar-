@@ -6534,3 +6534,43 @@ footer a{color:#e4c77e}
  transform:none!important;rotate:none!important;animation:none!important;transition:none!important;
 }
 </style>
+
+<style id="rasa-featured-slider-final-layout-fix-20261216">
+/* رفع قطعی: یک قانون قدیمی در انتهای فایل display:flex را دوباره تحمیل می‌کرد و اسلایدها را کنار هم می‌چید. */
+#business-market .business-featured-section #businessFeaturedCards .business-featured-slides{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr)!important;
+ position:relative!important;
+ width:100%!important;
+ height:100%!important;
+ min-height:0!important;
+ max-height:100%!important;
+ direction:rtl!important;
+ gap:0!important;
+ overflow:hidden!important;
+ transform:none!important;
+}
+#business-market .business-featured-section #businessFeaturedCards .business-featured-slides>.business-featured-slide{
+ grid-area:1/1!important;
+ display:block!important;
+ position:relative!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:100%!important;
+ height:100%!important;
+ margin:0!important;
+ visibility:hidden!important;
+ opacity:0!important;
+ pointer-events:none!important;
+ z-index:0!important;
+ transform:none!important;
+}
+#business-market .business-featured-section #businessFeaturedCards .business-featured-slides>.business-featured-slide.is-active{
+ visibility:visible!important;
+ opacity:1!important;
+ pointer-events:auto!important;
+ z-index:2!important;
+}
+</style>
+
