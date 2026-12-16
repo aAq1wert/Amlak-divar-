@@ -1849,30 +1849,76 @@ function applyFeaturedDisplaySettings(){
 }
 
 function featuredDesignPresentation(b){
- const design=businessFeaturedDesigns.get(String(b.id))?.design;if(!design)return null;
- const colors=design.colors||{},hex=(v,f)=>/^#[0-9a-f]{6}$/i.test(String(v||''))?v:f;
+ const design=businessFeaturedDesigns.get(String(b.id))?.design;
+ if(!design||typeof design!=='object')return null;
+ const colors=design.colors||{},hex=(v,f)=>/^#[0-9a-f]{6}$/i.test(String(v||''))?String(v):f;
  const clamp=(v,min,max,f)=>{const n=Number(v);return Number.isFinite(n)?Math.min(max,Math.max(min,n)):f};
- const typo=design.textStyles||{},fontFamilies={Tahoma:'Tahoma,Arial,sans-serif',Arial:'Arial,sans-serif',Vazirmatn:'Vazirmatn,Tahoma,sans-serif',Georgia:'Georgia,serif','Courier New':'Courier New,monospace'};
- const typoCss=(key,baseSize,baseWeight)=>{const q=typo[key]||{};return {size:clamp(q.size,9,42,baseSize),family:fontFamilies[q.family]||fontFamilies.Tahoma,weight:['400','500','600','700','800','900'].includes(String(q.weight))?String(q.weight):baseWeight,style:q.style==='italic'?'italic':'normal'}};
- const titleType=typoCss('title',20,'700'),descType=typoCss('desc',12,'400');
- const titleStyle='font-size:'+titleType.size+'px;font-family:'+titleType.family+';font-weight:'+titleType.weight+';font-style:'+titleType.style;
- const descStyle=' style="font-size:'+descType.size+'px;font-family:'+descType.family+';font-weight:'+descType.weight+';font-style:'+descType.style+'"'+(design.show?.desc===false?' hidden':'');
- const style=['--rasa-design-frame:'+hex(colors.frame,'#d6ac43'),'--rasa-design-bg:'+hex(colors.bg,'#17191e'),'--rasa-design-title:'+hex(colors.title,'#ffffff'),'--rasa-design-desc:'+hex(colors.desc,'#eeeeee'),'--rasa-design-badge:'+hex(colors.badge,'#d6ac43'),'--rasa-design-glow:'+hex(colors.glow,'#d6ac43'),'--rasa-design-glow-start:'+glowStart,'--rasa-design-glow-end:'+glowEnd,'--rasa-design-crown-glow-start:'+crownStart,'--rasa-design-crown-glow-end:'+crownEnd,'--rasa-design-crown-glow-color:'+hex(colors.crownGlow,'#fff1b8'),'--rasa-design-border:'+clamp(design.border,1,10,3)+'px','--rasa-design-radius:'+clamp(design.radius,0,36,14)+'px','--rasa-design-badge-scale:'+clamp(design.badgeScale,65,150,100)+'%','--rasa-design-badge-rotate:'+clamp(design.badgeRotate,-25,25,0)+'deg','--rasa-design-photo-brightness:'+clamp(design.brightness,40,160,100)+'%','--rasa-design-photo-contrast:'+clamp(design.contrast,40,180,100)+'%','--rasa-card-motion-speed:'+clamp(design.cardMotionSpeed,1,15,5)+'s'].join(';');
- const styles=['luxury','glass','neon','minimal','emerald','obsidian'],shapes=['rect','ribbon','circle','star','shield','hex','corner'];
- const badgeStyle=styles.includes(design.badgeStyle)?design.badgeStyle:'luxury',badgeShape=shapes.includes(design.badgeShape)?design.badgeShape:'rect';
+ const gradients=design.gradients||{};
+ const gradient=(key,fallback)=>{const g=gradients[key];return g&&g.enabled&&/^#[0-9a-f]{6}$/i.test(String(g.start||''))&&/^#[0-9a-f]{6}$/i.test(String(g.end||''))?'linear-gradient('+clamp(g.angle,0,360,90)+'deg,'+g.start+','+g.end+')':fallback};
+ const fontFamilies={Tahoma:'Tahoma,Arial,sans-serif',Arial:'Arial,sans-serif',Vazirmatn:'Vazirmatn,Tahoma,sans-serif',Georgia:'Georgia,serif','Courier New':'Courier New,monospace'};
+ const typo=design.textStyles||{};
+ const type=(key,size,weight)=>{const q=typo[key]||{};return 'font-size:'+clamp(q.size,9,42,size)+'px;font-family:'+(fontFamilies[q.family]||fontFamilies.Tahoma)+';font-weight:'+(['400','500','600','700','800','900'].includes(String(q.weight))?q.weight:weight)+';font-style:'+(q.style==='italic'?'italic':'normal')};
+ const frame=hex(colors.frame,'#d6ac43'),bg=gradient('bg',hex(colors.bg,'#17191e'));
+ const style=[
+  '--rasa-design-frame:'+frame,
+  '--rasa-design-frame-fill:'+gradient('frame',frame),
+  '--rasa-design-bg:'+bg,
+  '--rasa-design-title:'+hex(colors.title,'#ffffff'),
+  '--rasa-design-desc:'+hex(colors.desc,'#eeeeee'),
+  '--rasa-design-badge:'+hex(colors.badge,'#d6ac43'),
+  '--rasa-design-badge-fill:'+gradient('badge',hex(colors.badge,'#d6ac43')),
+  '--rasa-design-glow:'+hex(colors.glow,'#d6ac43'),
+  '--rasa-design-price:'+hex(colors.price,'#d6ac43'),
+  '--rasa-design-cta:'+gradient('cta',hex(colors.cta,'#d6ac43')),
+  '--rasa-design-cta-text:'+hex(colors.ctaText,'#171108'),
+  '--rasa-design-rule:'+gradient('rule',hex(colors.rule,frame)),
+  '--rasa-design-photo-fill:'+gradient('photo',hex(colors.photo,'#252525')),
+  '--rasa-design-border:'+clamp(design.border,0,12,3)+'px',
+  '--rasa-design-radius:'+clamp(design.radius,0,40,14)+'px',
+  '--rasa-design-photo-brightness:'+clamp(design.brightness,40,160,100)+'%',
+  '--rasa-design-photo-contrast:'+clamp(design.contrast,40,180,100)+'%',
+  '--rasa-design-photo-height:'+clamp(design.photoHeight,80,420,180)+'px',
+  '--rasa-design-photo-zoom:'+clamp(design.zoom,50,180,100)/100,
+  '--rasa-card-motion-speed:'+clamp(design.cardMotionSpeed,1,15,5)+'s'
+ ].join(';');
+ const motions=['fade','slide','zoom','float','pulse','spin','orbit','flip','roll','swing','bounce','elastic','shake','tilt','blur','glow','rainbow','spiral','zoomspin'];
+ const motion=motions.includes(design.cardMotion)?design.cardMotion:'none';
+ const badgeStyles=['luxury','glass','neon','minimal','emerald','obsidian'],badgeShapes=['rect','ribbon','circle','star','shield','hex','corner'];
  const emblems={crown:'♛',crown2:'♕',laurel:'❧',medal:'✥',diamond:'◆',star:'✦',none:''};
- const cardMotions=['fade','slide','zoom','float','pulse','spin','orbit','flip','roll','swing','bounce','elastic','shake','tilt','blur','glow','rainbow','spiral','zoomspin'];const cardMotion=cardMotions.includes(design.cardMotion)?design.cardMotion:'none';return {style,titleStyle,cardMotion,descSize:descType.size,descFamily:descType.family,descWeight:descType.weight,descStyle:descType.style,badgeClass:'rasa-badge-'+badgeStyle+' rasa-shape-'+badgeShape,badgeText:String(design.badgeText||'آگهی منتخب').slice(0,40),emblem:emblems[design.badgeEmblem]??'♛',hideDescription:design.show?.desc===false,hidePhoto:design.show?.photo===false};
+ const fx=(key)=>{const q=(design.textFx||{})[key]||{};const e=String(q.effect||'none').replace(/[^a-z0-9-]/gi,'');return e&&e!=='none'?' rasa-textfx-'+e:''};
+ return {
+  raw:design,style,titleStyle:type('title',20,'700')+';color:'+hex(colors.title,'#ffffff'),
+  descStyle:type('desc',12,'400')+';color:'+hex(colors.desc,'#eeeeee'),
+  badgeClass:'rasa-badge-'+(badgeStyles.includes(design.badgeStyle)?design.badgeStyle:'luxury')+' rasa-shape-'+(badgeShapes.includes(design.badgeShape)?design.badgeShape:'rect'),
+  emblem:emblems[design.badgeEmblem]??'♛',
+  badgeText:String(design.badgeText||'آگهی منتخب').slice(0,40),
+  title:String(design.title||b.business_name||''),
+  desc:String(design.desc||b.description||''),
+  cta:String(design.cta||'تماس'),
+  price:String(design.price||''),
+  titleFx:fx('title'),descFx:fx('desc'),ctaFx:fx('cta'),badgeFx:fx('badge'),
+  hideDescription:design.show?.desc===false,hidePhoto:design.show?.photo===false,
+  hideBadge:design.show?.badge===false,hideCta:design.show?.cta===false,
+  hidePrice:design.show?.price===false||!design.price
+ };
 }
 function businessWorkingHoursMarkup(b){if(b.is_24_hours)return '<div class="business-meta">🕒 شبانه‌روزی</div>';const days=Array.isArray(b.work_days)?b.work_days.join('، '):'';const start=b.work_start?String(b.work_start).slice(0,5):'',end=b.work_end?String(b.work_end).slice(0,5):'';if(!days&&!start&&!end)return '';return '<div class="business-meta">🕒 '+(start&&end?esc(start)+' تا '+esc(end):'ساعت کاری ثبت نشده')+(days?' · '+esc(days):'')+'</div>';}
 function businessDirectoryCardMarkup(b,featured){
  const design=featured?featuredDesignPresentation(b):null;
  const imageList=Array.isArray(b.image_urls)?b.image_urls.filter(url=>typeof url==='string'&&url.startsWith('http')).slice(0,20):[];
  const photos=imageList.length?(featured?'<div class="business-card-gallery business-card-gallery-featured" style="--photo-count:'+imageList.length+';--photo-cycle-duration:'+(imageList.length*3)+'s">'+imageList.map((url,i)=>'<img class="'+(i===0?'rasa-photo-active':'')+'" src="'+esc(url)+'" alt="'+esc(b.business_name)+' - تصویر '+(i+1)+'" loading="eager" decoding="async" style="--photo-index:'+i+'">').join('')+'</div>':'<div class="business-card-gallery">'+imageList.map((url,i)=>'<img src="'+esc(url)+'" alt="'+esc(b.business_name)+' - تصویر '+(i+1)+'" loading="lazy">').join('')+'</div>'):'<div class="business-card-no-photo">🏪</div>';
- const textHtml=(key,value)=>design?.textFx?.[key]?.effect==='wave'?Array.from(String(value||'')).map((ch,i)=>'<span class="tx-char" style="--tx-i:'+i+'">'+(ch===' '?'&nbsp;':esc(ch))+'</span>').join(''):esc(value||'');
- const repostButton=featured?'':businessDirectoryRepostButton(b),styleAttr=design?' style="'+design.style+'"':'',descStyle=design?' style="font-size:'+design.descSize+'px;font-family:'+design.descFamily+';font-weight:'+design.descWeight+';font-style:'+design.descStyle+'"'+(design.hideDescription?' hidden':''):'';
- const badge=featured?'<span class="business-featured-badge '+(design?design.badgeClass:'')+'" aria-label="آگهی منتخب"><span class="business-featured-crown" aria-hidden="true">'+(design?esc(design.emblem):'♛')+'</span><span class="business-featured-badge-text">'+(design?esc(design.badgeText):'★ آگهی منتخب')+'</span></span>':'';
- const photoStyle=design&&design.hidePhoto?' style="display:none"':'',descHidden=design&&design.hideDescription?' hidden':'';
- return '<article data-business-id="'+esc(b.id||'')+'" class="business-card '+(featured?'business-card-featured':'business-card-compact')+(design?' rasa-designed-featured card-'+design.cardMotion:'')+'"'+styleAttr+'>'+badge+'<div class="business-card-media"'+photoStyle+'>'+photos+'</div><div class="business-card-content"><h3'+(design?' style="'+design.titleStyle+'"':'')+'>'+esc(b.business_name)+'</h3><span class="business-category-chip">'+esc(b.category)+'</span>'+(b.description?'<p'+(design?descStyle:'')+'>'+esc(b.description)+'</p>':'')+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+businessWorkingHoursMarkup(b)+(featured&&b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+'<a class="business-call" href="tel:'+esc(b.phone)+'">تماس</a>'+repostButton+'</div></article>';
+ const repostButton=featured?'':businessDirectoryRepostButton(b);
+ const styleAttr=design?' style="'+design.style+'"':'';
+ const badge=featured&&design&&!design.hideBadge?'<span class="business-featured-badge '+design.badgeClass+design.badgeFx+'" aria-label="آگهی منتخب"><span class="business-featured-crown" aria-hidden="true">'+esc(design.emblem)+'</span><span class="business-featured-badge-text">'+esc(design.badgeText)+'</span></span>':(featured?'<span class="business-featured-badge">★ آگهی منتخب</span>':'');
+ const photoStyle=design&&design.hidePhoto?' style="display:none"':'';
+ const title=design?design.title:(b.business_name||'');
+ const description=design?design.desc:(b.description||'');
+ const titleStyle=design?' style="'+design.titleStyle+'"':'';
+ const descStyle=design?' style="'+design.descStyle+'"':'';
+ const ctaText=design?design.cta:'تماس';
+ const ctaStyle=design?' style="background:var(--rasa-design-cta);color:var(--rasa-design-cta-text)"':'';
+ const price=design&&!design.hidePrice?'<div class="rasa-design-price" style="color:var(--rasa-design-price)">'+esc(design.price)+'</div>':'';
+ return '<article data-business-id="'+esc(b.id||'')+'" class="business-card '+(featured?'business-card-featured':'business-card-compact')+(design?' rasa-designed-featured card-'+design.raw.cardMotion:'')+'"'+styleAttr+'>'+badge+'<div class="business-card-media"'+photoStyle+'>'+photos+'</div><div class="business-card-content"><h3'+titleStyle+'>'+esc(title)+'</h3><span class="business-category-chip">'+esc(b.category)+'</span>'+(description&&!design?.hideDescription?'<p'+descStyle+'>'+esc(description)+'</p>':'')+price+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+businessWorkingHoursMarkup(b)+(featured&&b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+(design?.hideCta?'':'<a class="business-call rasa-design-cta" href="tel:'+esc(b.phone)+'"'+ctaStyle+'>'+esc(ctaText)+'</a>')+repostButton+'</div></article>';
 }
  const BUSINESS_DEMO_ADS = [
   {name:'رستوران سنتی بهشت',category:'رستوران و کافه',area:'یزد',description:'فضایی دلنشین برای تجربه غذاهای سنتی و ایرانی.',image:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=640&q=80'},
