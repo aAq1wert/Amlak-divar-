@@ -1887,7 +1887,7 @@ function featuredDesignPresentation(b){
  const emblems={crown:'♛',crown2:'♕',laurel:'❧',medal:'✥',diamond:'◆',star:'✦',none:''};
  const fx=(key)=>{const q=(design.textFx||{})[key]||{};const e=String(q.effect||'none').replace(/[^a-z0-9-]/gi,'');return e&&e!=='none'?' rasa-textfx-'+e:''};
  return {
-  raw:design,style,titleStyle:type('title',20,'700')+';color:'+hex(colors.title,'#ffffff'),
+  raw:design,cardMotion:motion,style,titleStyle:type('title',20,'700')+';color:'+hex(colors.title,'#ffffff'),
   descStyle:type('desc',12,'400')+';color:'+hex(colors.desc,'#eeeeee'),
   badgeClass:'rasa-badge-'+(badgeStyles.includes(design.badgeStyle)?design.badgeStyle:'luxury')+' rasa-shape-'+(badgeShapes.includes(design.badgeShape)?design.badgeShape:'rect'),
   emblem:emblems[design.badgeEmblem]??'♛',
@@ -1913,12 +1913,12 @@ function businessDirectoryCardMarkup(b,featured){
  const photoStyle=design&&design.hidePhoto?' style="display:none"':'';
  const title=design?design.title:(b.business_name||'');
  const description=design?design.desc:(b.description||'');
- const titleStyle=design?' style="'+design.titleStyle+'"':'';
- const descStyle=design?' style="'+design.descStyle+'"':'';
+ const titleStyle=design?' class="rasa-design-text'+design.titleFx+'" style="'+design.titleStyle+'"':'';
+ const descStyle=design?' class="rasa-design-text'+design.descFx+'" style="'+design.descStyle+'"':'';
  const ctaText=design?design.cta:'تماس';
  const ctaStyle=design?' style="background:var(--rasa-design-cta);color:var(--rasa-design-cta-text)"':'';
  const price=design&&!design.hidePrice?'<div class="rasa-design-price rasa-design-text" style="color:var(--rasa-design-price)">'+esc(design.price)+'</div>':'';
- return '<article data-business-id="'+esc(b.id||'')+'" class="business-card '+(featured?'business-card-featured':'business-card-compact')+(design?' rasa-designed-featured card-'+design.raw.cardMotion:'')+'"'+styleAttr+'>'+badge+'<div class="business-card-media"'+photoStyle+'>'+photos+'</div><div class="business-card-content"><h3'+titleStyle+'>'+esc(title)+'</h3><span class="business-category-chip">'+esc(b.category)+'</span>'+(description&&!design?.hideDescription?'<p'+descStyle+'>'+esc(description)+'</p>':'')+price+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+businessWorkingHoursMarkup(b)+(featured&&b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+(design?.hideCta?'':'<a class="business-call rasa-design-cta rasa-design-text'+design.ctaFx+'" href="tel:'+esc(b.phone)+'"'+ctaStyle+'>'+esc(ctaText)+'</a>')+repostButton+'</div></article>';
+ return '<article data-business-id="'+esc(b.id||'')+'" class="business-card '+(featured?'business-card-featured':'business-card-compact')+(design?' rasa-designed-featured card-'+design.cardMotion:'')+'"'+styleAttr+'>'+badge+'<div class="business-card-media"'+photoStyle+'>'+photos+'</div><div class="business-card-content"><h3'+titleStyle+'>'+esc(title)+'</h3><span class="business-category-chip">'+esc(b.category)+'</span>'+(description&&!design?.hideDescription?'<p'+descStyle+'>'+esc(description)+'</p>':'')+price+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+businessWorkingHoursMarkup(b)+(featured&&b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+(design?.hideCta?'':'<a class="business-call rasa-design-cta rasa-design-text'+design.ctaFx+'" href="tel:'+esc(b.phone)+'"'+ctaStyle+'>'+esc(ctaText)+'</a>')+repostButton+'</div></article>';
 }
  const BUSINESS_DEMO_ADS = [
   {name:'رستوران سنتی بهشت',category:'رستوران و کافه',area:'یزد',description:'فضایی دلنشین برای تجربه غذاهای سنتی و ایرانی.',image:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=640&q=80'},
