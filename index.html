@@ -2388,7 +2388,7 @@ function renderBusinessDirectory(){
   if(window.rasaBusinessFeaturedTimer){clearInterval(window.rasaBusinessFeaturedTimer);window.rasaBusinessFeaturedTimer=null;}
   // جایگاه منتخب مستقل از فیلتر دسته‌بندی و جست‌وجوی فهرست عمومی است؛
   // انتخاب دسته یا عبارت جست‌وجو نباید کارت‌های منتخب را مخفی کند.
-  let featured=businessDirectoryRows.filter(b=>b.is_featured===true);
+  let featured=businessDirectoryRows.filter(b=>b.is_featured===true||String(b.is_featured).toLowerCase()==='true'||b.is_featured===1||b.is_featured==='1');
   if(featuredDisplaySettings.order==='random')featured=featured.slice().sort(()=>Math.random()-.5);
   else featured=featured.slice().sort((a,b)=>new Date(b.display_order_at||b.created_at||0)-new Date(a.display_order_at||a.created_at||0));
   const featuredCycle=featured.slice(0,Math.max(1,Math.min(20,Number(featuredDisplaySettings.maxItems)||5)));
@@ -2462,12 +2462,12 @@ function renderBusinessDirectory(){
  try{
   const featuredRequest=db.from('business_directory')
    .select('id,owner_id,business_name,category,phone,area,address,work_experience,work_start,work_end,work_days,is_24_hours,description,image_urls,is_featured,created_at,reposted_at,repost_count,display_order_at')
-   .eq('approval_status','approved').eq('is_active',true).eq('is_featured',true)
-   .order('display_order_at',{ascending:false}).order('created_at',{ascending:false}).limit(20);
+   .eq('approval_status','approved').eq('is_active',true)
+   .order('display_order_at',{ascending:false}).order('created_at',{ascending:false}).limit(200);
   const featuredTimeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error('featured_timeout')),10000));
   const {data:featuredData,error:featuredError}=await Promise.race([featuredRequest,featuredTimeout]);
   if(featuredError)throw featuredError;
-  businessDirectoryRows=(featuredData||[]);
+  businessDirectoryRows=(featuredData||[]).filter(b=>b.is_featured===true||String(b.is_featured).toLowerCase()==='true'||b.is_featured===1||b.is_featured==='1');
   businessFeaturedDesigns.clear();
   const featuredIds=businessDirectoryRows.map(b=>b.id);
   if(featuredIds.length){
@@ -2486,10 +2486,10 @@ function renderBusinessDirectory(){
   try{
    const {data,error}=await db.from('business_directory')
     .select('id,business_name,category,phone,area,address,work_experience,description,image_urls,is_featured,created_at')
-    .eq('approval_status','approved').eq('is_active',true).eq('is_featured',true)
-    .order('created_at',{ascending:false}).limit(20);
+    .eq('approval_status','approved').eq('is_active',true)
+    .order('created_at',{ascending:false}).limit(200);
    if(error)throw error;
-   businessDirectoryRows=data||[];
+   businessDirectoryRows=(data||[]).filter(b=>b.is_featured===true||String(b.is_featured).toLowerCase()==='true'||b.is_featured===1||b.is_featured==='1');
    // مسیر بازیابی نیز باید طرح‌های اختصاصی هر آگهی را بارگذاری کند؛
    // در غیر این صورت کارت‌ها با ظاهر پیش‌فرض ساخته می‌شوند و رنگ‌های ذخیره‌شده دیده نمی‌شوند.
    businessFeaturedDesigns.clear();
