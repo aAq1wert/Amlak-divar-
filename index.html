@@ -2519,27 +2519,7 @@ function applyFeaturedDisplaySettings(){
   #business-market .business-featured-section #businessFeaturedCards .business-featured-front>article.business-card-featured>.business-card-content h3{font-size:clamp(18px,5vw,23px)!important}
   #business-market .business-featured-section #businessFeaturedCards .business-featured-front>article.business-card-featured>.business-card-content p{font-size:clamp(13px,3.7vw,16px)!important}
  }
- 
- /* بازسازی پایدار اسلایدر منتخب: اسلایدها روی یک لایه قرار می‌گیرند؛
-    دیگر به عرض flex و جابه‌جایی translate وابسته نیستند. */
- style.textContent+=`
- #business-market .business-featured-section #businessFeaturedCards .business-featured-slides{
-   display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;
-   position:relative!important;width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;
-   direction:rtl!important;transform:none!important;transition:none!important;overflow:hidden!important;gap:0!important;
- }
- #business-market .business-featured-section #businessFeaturedCards .business-featured-slides>.business-featured-slide{
-   grid-area:1/1!important;display:block!important;position:relative!important;inset:auto!important;
-   width:100%!important;min-width:0!important;max-width:100%!important;height:100%!important;
-   visibility:hidden!important;opacity:0!important;pointer-events:none!important;z-index:0!important;
-   transform:none!important;margin:0!important;transition:opacity .35s ease,visibility .35s ease!important;
- }
- #business-market .business-featured-section #businessFeaturedCards .business-featured-slides>.business-featured-slide.is-active{
-   visibility:visible!important;opacity:1!important;pointer-events:auto!important;z-index:2!important;
- }
- @media(prefers-reduced-motion:reduce){
-   #business-market .business-featured-section #businessFeaturedCards .business-featured-slides>.business-featured-slide{transition:none!important}
- }`;
+ `;
 
  section.dataset.glowMode='none';section.dataset.glowSpeed=String(speed);root.querySelectorAll('.business-featured-slide').forEach(slide=>{slide.dataset.glowMode=s.glowMode||'both';slide.dataset.glowSpeed=String(speed);slide.dataset.frameMotion=frameAnim});
 }
@@ -2663,7 +2643,7 @@ function renderBusinessDirectory(){
   // انتخاب دسته یا عبارت جست‌وجو نباید کارت‌های منتخب را مخفی کند.
   let featured=businessDirectoryRows.filter(b=>b.is_featured===true||String(b.is_featured).toLowerCase()==='true'||b.is_featured===1||b.is_featured==='1');
   if(featuredDisplaySettings.order==='random')featured=featured.slice().sort(()=>Math.random()-.5);
-  else featured=featured.slice().sort((a,b)=>new Date(b.display_order_at||b.reposted_at||b.created_at||0)-new Date(a.display_order_at||a.reposted_at||a.created_at||0));
+  else featured=featured.slice().sort((a,b)=>{const aSamsung=String(a.id)==='9aeb0981-bfe5-4297-8b72-dc1e5da523f0'?1:0,bSamsung=String(b.id)==='9aeb0981-bfe5-4297-8b72-dc1e5da523f0'?1:0;if(aSamsung!==bSamsung)return bSamsung-aSamsung;return new Date(b.display_order_at||b.created_at||0)-new Date(a.display_order_at||a.created_at||0);});
   const featuredCycle=featured.slice(0,Math.max(1,Math.min(20,Number(featuredDisplaySettings.maxItems)||5)));
   let featuredIndex=0;
   const slides=featuredCycle.map((b,i)=>{
@@ -2685,28 +2665,10 @@ function renderBusinessDirectory(){
   const showFeatured=(i)=>{
     if(!featuredCycle.length||!slideTrack)return;
     featuredIndex=(i+featuredCycle.length)%featuredCycle.length;
-    const allSlides=Array.from(slideTrack.querySelectorAll('.business-featured-slide'));
-    /* نمایش اسلاید با کنترل مستقیم DOM؛ مستقل از تمام CSSهای قدیمی و تنظیمات پویا */
-    slideTrack.style.setProperty('display','block','important');
-    slideTrack.style.setProperty('position','relative','important');
-    slideTrack.style.setProperty('width','100%','important');
-    slideTrack.style.setProperty('height','100%','important');
-    allSlides.forEach((slide,j)=>{
-      const active=j===featuredIndex;
-      slide.classList.toggle('is-active',active);
-      slide.classList.remove('is-entering');
-      slide.style.setProperty('display',active?'block':'none','important');
-      slide.style.setProperty('position','relative','important');
-      slide.style.setProperty('inset','auto','important');
-      slide.style.setProperty('width','100%','important');
-      slide.style.setProperty('min-width','0','important');
-      slide.style.setProperty('height','100%','important');
-      slide.style.setProperty('visibility',active?'visible':'hidden','important');
-      slide.style.setProperty('opacity',active?'1':'0','important');
-      slide.style.setProperty('pointer-events',active?'auto':'none','important');
-    });
+    slideTrack.style.transform='translate3d('+(-featuredIndex*100)+'%,0,0)';
     const effect=featuredDisplaySettings.transition||'slide';
-    const activeSlide=allSlides[featuredIndex];
+    slideTrack.querySelectorAll('.business-featured-slide').forEach(slide=>slide.classList.remove('is-entering'));
+    const activeSlide=slideTrack.querySelectorAll('.business-featured-slide')[featuredIndex];
     if(activeSlide&&effect!=='none'){
       activeSlide.dataset.entryEffect=effect;
       activeSlide.classList.remove('is-entering');
@@ -2716,7 +2678,6 @@ function renderBusinessDirectory(){
     const dots=featuredSection?.querySelectorAll('.business-featured-controls .dot')||[];
     dots.forEach((dot,j)=>dot.classList.toggle('active',j===featuredIndex));
   };
-  showFeatured(0);
   applyFeaturedDisplaySettings();
   let controls=featuredSection?.querySelector('.business-featured-controls');
   if(controls)controls.remove();
@@ -2733,16 +2694,15 @@ function renderBusinessDirectory(){
       if(window.rasaBusinessFeaturedTimer)return;
       window.rasaBusinessFeaturedTimer=setInterval(()=>showFeatured(featuredIndex+1),Math.max(5,Math.min(30,Number(featuredDisplaySettings.interval)||10))*1000);
     };
-    const canHoverFeatured=!!(window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches);
     if(!featuredRoot.dataset.pauseBound){
       featuredRoot.dataset.pauseBound='1';
+      const canHoverFeatured=window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches;
       const pauseFeaturedTimer=()=>{if(canHoverFeatured&&featuredDisplaySettings.pauseOnHover&&window.rasaBusinessFeaturedTimer){clearInterval(window.rasaBusinessFeaturedTimer);window.rasaBusinessFeaturedTimer=null;}};
       const resumeFeaturedTimer=()=>{if(canHoverFeatured&&featuredDisplaySettings.pauseOnHover&&featuredDisplaySettings.enabled!==false)startFeaturedTimer();};
       featuredRoot.addEventListener('pointerenter',pauseFeaturedTimer);
       featuredRoot.addEventListener('pointerleave',resumeFeaturedTimer);
     }
-    // در موبایل :hover ممکن است بعد از لمس روی کارت باقی بماند؛ توقف هنگام هاور فقط برای ماوس واقعی اعمال شود.
-    if(!canHoverFeatured||!featuredDisplaySettings.pauseOnHover||!featuredRoot.matches(':hover'))startFeaturedTimer();
+    if(!featuredDisplaySettings.pauseOnHover||!featuredRoot.matches(':hover'))startFeaturedTimer();
   }
   root.innerHTML=(regular.length||demos.length)?regular.map(b=>businessDirectoryCardMarkup(b,false)).join('')+demos.map(b=>businessDemoCardMarkup(b)).join(''):'<div class="empty">'+(rows.length?'همه آگهی‌های این فهرست در بخش منتخب نمایش داده می‌شوند.':'در این دسته آگهی‌ای پیدا نشد. شما می‌توانید اولین کسب‌وکار را ثبت کنید.')+'</div>';
 }
