@@ -6008,3 +6008,32 @@ footer a{color:#e4c77e}
   #business-market .business-featured-section:hover{box-shadow:0 18px 42px #000c,inset 0 0 0 1px #ffe2a055,0 0 30px #d89c2733!important}
 }
 </style>
+
+
+<style id="rasa-featured-balanced-size-v2">
+/* اندازه متعادل جایگاه منتخب؛ فقط همین بخش */
+#business-market .business-featured-section{
+  max-width:100%!important;
+  padding:10px!important;
+  margin:14px 0 18px!important;
+}
+#business-market #businessFeaturedCards .business-featured-front>article.business-card-featured{
+  height:360px!important;
+  min-height:340px!important;
+  max-height:360px!important;
+}
+@media(max-width:600px){
+  #business-market #businessFeaturedCards .business-featured-front>article.business-card-featured{
+    height:420px!important;
+    min-height:420px!important;
+    max-height:420px!important;
+    grid-template-rows:minmax(0,55%) minmax(0,45%)!important;
+  }
+}
+@media(max-width:360px){
+  #business-market #businessFeaturedCards .business-featured-front>article.business-card-featured{
+    height:400px!important;min-height:400px!important;max-height:400px!important;
+    grid-template-rows:minmax(0,53%) minmax(0,47%)!important;
+  }
+}
+</style>
