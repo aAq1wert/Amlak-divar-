@@ -5406,3 +5406,37 @@ footer a{color:#e4c77e}
 #business-market .business-featured-slides>.business-featured-slide>.business-featured-frame>.business-card-featured.rasa-designed-featured .business-card-media{background:var(--rasa-design-bg,#17191e)!important}
 #business-market .business-featured-slides>.business-featured-slide>.business-featured-frame>.business-card-featured.rasa-designed-featured .business-featured-badge{background:var(--rasa-design-badge,#d6ac43)!important}
 </style></body></html>
+
+<style id="rasa-featured-image-size-verified-v5">
+/* آخرین قانون اندازه تصویر؛ برنده تمام اندازه‌های ثابت قبلی */
+#business-market .business-featured-track .business-card-featured{
+  grid-template-columns:188px minmax(0,1fr)!important;
+}
+#business-market .business-featured-track .business-card-featured > .business-card-media{
+  width:188px!important;min-width:188px!important;
+  height:100%!important;min-height:176px!important;max-height:none!important;
+  box-sizing:border-box!important;overflow:hidden!important;
+}
+#business-market .business-featured-track .business-card-featured > .business-card-media img,
+#business-market .business-featured-track .business-card-featured > .business-card-media .business-card-gallery,
+#business-market .business-featured-track .business-card-featured > .business-card-media .business-card-gallery img{
+  width:100%!important;height:100%!important;min-height:0!important;object-fit:cover!important;
+}
+@media(max-width:600px){
+  #business-market .business-featured-track .business-card-featured{
+    grid-template-columns:184px minmax(0,1fr)!important;
+  }
+  #business-market .business-featured-track .business-card-featured > .business-card-media{
+    width:184px!important;min-width:184px!important;
+    height:100%!important;min-height:0!important;max-height:none!important;
+  }
+}
+@media(max-width:360px){
+  #business-market .business-featured-track .business-card-featured{
+    grid-template-columns:172px minmax(0,1fr)!important;
+  }
+  #business-market .business-featured-track .business-card-featured > .business-card-media{
+    width:172px!important;min-width:172px!important;
+  }
+}
+</style>
