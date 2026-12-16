@@ -2933,7 +2933,7 @@ businessDirectoryCardMarkup=function(b,featured){
  const line=design&&!design.hideLine?'<div class="rasa-design-rule"></div>':'';
  const price=design&&!design.hidePrice&&design.price?'<div'+fx('price').replace('class="','class="rasa-design-price ')+'>'+textHtml('price',design.price)+'</div>':'';
  const cta=design?(design.hideCta?'':'<a'+fx('cta').replace('class="','class="business-call rasa-design-cta ')+' href="tel:'+esc(b.phone)+'">'+textHtml('cta',design.cta)+'</a>'):'<a class="business-call" href="tel:'+esc(b.phone)+'">تماس</a>';
- const desc=description?(isSamsungFeatured?'<p class="business-featured-description rasa-samsung-description">'+esc(description)+'</p>':'<p'+(design?fx('desc')+(design.hideDescription?' hidden':''):'')+'>'+textHtml('desc',description)+'</p>'):'';
+ const desc=description?(isSamsungFeatured?'<div class="business-featured-description rasa-samsung-description" dir="rtl">'+esc(description)+'</div>':'<p'+(design?fx('desc')+(design.hideDescription?' hidden':''):'')+'>'+textHtml('desc',description)+'</p>'):';
  const titleHtml='<h3'+(design?fx('title'):'')+'>'+textHtml('title',title)+'</h3>';
  const cardMotion=design&&design.cardMotion&&design.cardMotion!=='none'?' card-'+design.cardMotion:'';
  return '<article data-business-id="'+esc(b.id||'')+'" class="business-card '+(featured?'business-card-featured':'business-card-compact')+(design?' rasa-designed-featured rasa-frame-'+esc(design.frameMotion)+' rasa-crown-'+esc(design.crownMotion)+cardMotion:'')+'"'+styleAttr+'>'+badge+'<div class="business-card-media"'+photoStyle+'>'+photos+'</div><div class="business-card-content">'+titleHtml+'<span class="business-category-chip">'+esc(b.category)+'</span>'+line+desc+price+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+businessWorkingHoursMarkup(b)+(featured&&b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+cta+repostButton+'</div></article>';
@@ -6487,6 +6487,21 @@ footer a{color:#e4c77e}
 </style>
 
 <style id="rasa-samsung-description-final-20261216">
+<style id="rasa-samsung-description-div-fix-20261216">
+#business-market #businessFeaturedCards .business-featured-front .business-card-content > div.rasa-samsung-description{
+ display:block!important;position:static!important;float:none!important;clear:both!important;
+ flex:0 0 auto!important;align-self:stretch!important;box-sizing:border-box!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;
+ max-height:none!important;margin:7px 0!important;padding:0!important;
+ direction:rtl!important;unicode-bidi:plaintext!important;writing-mode:horizontal-tb!important;
+ text-orientation:mixed!important;text-align:right!important;white-space:normal!important;
+ word-break:normal!important;overflow-wrap:break-word!important;letter-spacing:normal!important;
+ word-spacing:normal!important;line-height:1.9!important;font-family:Tahoma,Arial,sans-serif!important;
+ font-size:14px!important;font-weight:500!important;color:#f4ead5!important;
+ transform:none!important;rotate:none!important;animation:none!important;transition:none!important;
+}
+</style>
+
 #business-market #businessFeaturedCards .business-card-content .rasa-samsung-description{
  display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
  direction:rtl!important;text-align:right!important;white-space:normal!important;
