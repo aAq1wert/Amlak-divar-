@@ -984,6 +984,135 @@ body.business-register-page-open{overflow:hidden!important}
 #business-market .business-featured-slides>.business-featured-slide.is-entering[data-entry-effect="door"]{animation:rasaEntryDoor 1.05s ease both!important;transform-origin:right center!important;}
 @media(prefers-reduced-motion:reduce){.business-featured-slide.is-entering{animation:none!important}}
 </style>
+<style id="rasa-featured-card-readable-layout-v1">
+/* کارت منتخب: فضای کافی برای عنوان و متن کامل، بدون بریدگی یا سه‌نقطه */
+#business-market .business-featured-section{
+  min-height:0!important;
+  max-height:none!important;
+  height:auto!important;
+  overflow:visible!important;
+  padding:12px!important;
+}
+#business-market .business-featured-slides{
+  min-height:0!important;
+  align-items:stretch!important;
+}
+#business-market .business-featured-slides>.business-featured-slide{
+  min-height:0!important;
+  height:auto!important;
+  padding:10px!important;
+  overflow:visible!important;
+}
+#business-market .business-featured-slide>.business-featured-frame{
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+  border-radius:18px!important;
+}
+#business-market .business-featured-slide .business-card-featured{
+  display:grid!important;
+  grid-template-columns:minmax(118px, min(30%, 190px)) minmax(0,1fr)!important;
+  align-items:center!important;
+  gap:clamp(10px,2vw,18px)!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:190px!important;
+  height:auto!important;
+  max-height:none!important;
+  padding:clamp(12px,2vw,18px)!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+#business-market .business-featured-slide .business-card-media{
+  width:100%!important;
+  min-width:0!important;
+  height:160px!important;
+  min-height:120px!important;
+  overflow:hidden!important;
+  border-radius:13px!important;
+}
+#business-market .business-featured-slide .business-card-content{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:center!important;
+  gap:5px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  overflow:visible!important;
+  text-align:right!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
+#business-market .business-featured-slide .business-card-content h3{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:0 0 5px!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  line-height:1.75!important;
+  font-size:clamp(15px,2.1vw,21px)!important;
+  font-weight:900!important;
+}
+#business-market .business-featured-slide .business-card-content p{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  max-height:none!important;
+  margin:4px 0!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  overflow-wrap:anywhere!important;
+  line-height:1.9!important;
+  font-size:clamp(12px,1.35vw,14px)!important;
+}
+#business-market .business-featured-slide .business-card-content .business-meta,
+#business-market .business-featured-slide .business-card-content .business-category-chip{
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  overflow-wrap:anywhere!important;
+  line-height:1.8!important;
+}
+#business-market .business-featured-slide .business-card-content .business-call{
+  align-self:flex-start!important;
+  margin-top:7px!important;
+  min-width:105px!important;
+  text-align:center!important;
+}
+@media(max-width:600px){
+  #business-market .business-featured-section{padding:8px!important}
+  #business-market .business-featured-slides>.business-featured-slide{padding:6px!important}
+  #business-market .business-featured-slide .business-card-featured{
+    grid-template-columns: minmax(86px,29%) minmax(0,1fr)!important;
+    gap:9px!important;
+    min-height:150px!important;
+    padding:9px!important;
+  }
+  #business-market .business-featured-slide .business-card-media{
+    height:132px!important;
+    min-height:100px!important;
+  }
+  #business-market .business-featured-slide .business-card-content h3{
+    font-size:clamp(14px,4vw,17px)!important;
+    line-height:1.8!important;
+  }
+  #business-market .business-featured-slide .business-card-content p{
+    font-size:11px!important;
+    line-height:1.85!important;
+  }
+  #business-market .business-featured-slide .business-card-content .business-meta{
+    font-size:10px!important;
+  }
+}
+</style>
 </head>
 <body>
 <div id="rasaSafetyNotice" class="rasa-safety-overlay" role="dialog" aria-modal="true" aria-labelledby="rasaSafetyTitle" aria-describedby="rasaSafetyText">
