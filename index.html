@@ -1771,19 +1771,20 @@ function applyFeaturedDisplaySettings(){
  const glow=s.glowMode==='none'?0:Math.round((Number(s.glow)||0)*.24),speed=Math.max(1,Number(s.glowSpeed)||4),frameSpeed=Math.max(1,Number(s.frameMotionSpeed)||4),outer=s.outerFrameColor||s.frameColor,inner=s.innerFrameColor||s.glowColor,frameAnim=s.frameMotion||'cycle';
  const sizeFactor=({'compact':.88,'standard':1,'large':1.08,'extra-large':1.16}[s.cardSize]||1),featuredScale=Math.min(1.28,Math.max(.72,(Number(s.cardScale)||100)/100*sizeFactor));
  style.textContent=`
- #business-market .business-featured-section{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:8px!important;max-height:none!important;overflow:visible!important}
- /* افزایش اندازه قاب بیرونی و کارت منتخب؛ کنترل‌شده برای دسکتاپ و موبایل */
- #business-market .business-featured-slides{min-height:260px!important;align-items:stretch!important}
- #business-market .business-featured-slides>.business-featured-slide{min-height:250px!important;height:auto!important;padding:12px!important;box-sizing:border-box!important}
- #business-market .business-featured-slides>.business-featured-slide>.business-featured-frame{width:100%!important;min-height:224px!important;height:auto!important;box-sizing:border-box!important}
- #business-market .business-featured-slide .business-card-featured{min-height:210px!important;height:auto!important;box-sizing:border-box!important}
- #business-market .business-featured-slide .business-card-media{height:180px!important;min-height:150px!important}
+ #business-market .business-featured-section{height:218px!important;min-height:218px!important;max-height:218px!important;flex:0 0 218px!important;border:1px solid #b68b3b!important;border-radius:16px!important;background:linear-gradient(145deg,#211b10,#090909)!important;box-shadow:0 8px 22px #0008!important;padding:6px!important;overflow:hidden!important;box-sizing:border-box!important}
+ /* ابعاد ثابت و جمع‌وجور؛ تنظیمات زنده دیگر اجازه بزرگ‌شدن ناخواسته نمی‌دهد */
+ #business-market .business-featured-slides{height:100%!important;min-height:0!important;max-height:100%!important;align-items:stretch!important}
+ #business-market .business-featured-slides>.business-featured-slide{height:100%!important;min-height:0!important;max-height:100%!important;padding:0!important;box-sizing:border-box!important;overflow:hidden!important}
+ #business-market .business-featured-slides>.business-featured-slide>.business-featured-frame{width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;padding:0!important;box-sizing:border-box!important;overflow:hidden!important}
+ #business-market .business-featured-slide .business-card-featured{width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;box-sizing:border-box!important;overflow:hidden!important}
+ #business-market .business-featured-slide .business-card-media{height:100%!important;min-height:0!important;max-height:100%!important}
  @media(max-width:600px){
-  #business-market .business-featured-slides{min-height:225px!important}
-  #business-market .business-featured-slides>.business-featured-slide{min-height:218px!important;padding:9px!important}
-  #business-market .business-featured-slides>.business-featured-slide>.business-featured-frame{min-height:198px!important}
-  #business-market .business-featured-slide .business-card-featured{min-height:184px!important}
-  #business-market .business-featured-slide .business-card-media{height:156px!important;min-height:130px!important}
+  #business-market .business-featured-section{height:218px!important;min-height:218px!important;max-height:218px!important;flex-basis:218px!important}
+  #business-market .business-featured-slides{height:100%!important;min-height:0!important}
+  #business-market .business-featured-slides>.business-featured-slide{height:100%!important;min-height:0!important;padding:0!important}
+  #business-market .business-featured-slides>.business-featured-slide>.business-featured-frame{height:100%!important;min-height:0!important}
+  #business-market .business-featured-slide .business-card-featured{height:100%!important;min-height:0!important}
+  #business-market .business-featured-slide .business-card-media{height:100%!important;min-height:0!important}
  }
  #business-market #businessFeaturedCards{width:100%;overflow:hidden!important;position:relative!important}
  #business-market .business-featured-slides .business-featured-slide{border:${Math.max(1,Number(s.borderWidth)||2)}px solid ${outer}!important;border-radius:${Math.max(0,Number(s.radius)||0)}px!important;background:${s.backgroundColor}!important;box-shadow:0 0 ${glow}px ${s.glowColor}88,0 8px 24px #0008!important;overflow:visible!important;position:relative}
