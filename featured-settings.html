@@ -59,6 +59,45 @@
 @media(prefers-reduced-motion:reduce){.business-featured-slide.is-entering>.business-featured-frame{animation:none!important}.preview.is-animating{animation:none!important}}
 
 .preview{transform-origin:top center;transform-style:preserve-3d;backface-visibility:hidden}.preview.is-animating[data-entry-effect="page"]{animation:rasaEntryPage 1.05s cubic-bezier(.2,.75,.25,1) both;transform-origin:right center}.preview.is-animating[data-entry-effect="spin360"]{animation:rasaEntrySpin360 1.15s ease both}.preview.is-animating[data-entry-effect="cube"]{animation:rasaEntryCube 1.05s ease both}.preview.is-animating[data-entry-effect="door"]{animation:rasaEntryDoor 1.05s ease both}
+
+/* Refined compact luxury settings */
+:root{--gold:#c9a45a;--line:#34343a}
+body{background:linear-gradient(145deg,#111216,#0c0d10 75%);line-height:1.65}
+.wrap{max-width:1120px;padding:12px}
+.top{margin-bottom:10px}
+.brand{font-size:17px;letter-spacing:.2px}.brand small{font-size:10px;margin-top:2px}
+.actions{gap:6px}.btn{padding:8px 11px;border-radius:8px;font-size:12px}
+.panel{padding:12px;margin:9px 0;border-radius:13px;box-shadow:0 8px 20px #0005}
+.layout{gap:11px;grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr)}
+.section{padding:10px;margin:9px 0;border-radius:11px}
+.section h3{font-size:13px;margin-bottom:8px}
+.grid{gap:7px}
+.field{margin:6px 0}.field label{font-size:11px;margin-bottom:4px}
+.field input:not([type=checkbox]),.field select{padding:8px;font-size:12px;border-radius:8px}
+.field input[type=color]{height:38px;border-radius:7px}
+.color-row{grid-template-columns:54px minmax(0,1fr);gap:6px}
+.color-row input[type=text]{padding:7px;font-size:11px}
+.checks{gap:6px}.checks label{font-size:11px}
+.preset{padding:7px 9px;font-size:10px}
+.preview-wrap{top:8px}.preview{padding:10px;border-radius:12px}
+.preview-media{height:112px;font-size:38px}
+.preview h3{font-size:15px}.preview p{font-size:11px}
+.footer-actions{gap:7px;margin-top:10px}
+.muted,.hint{font-size:10px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.preview-wrap{position:static;order:-1}}
+@media(max-width:560px){
+ .wrap{padding:8px}.top{align-items:flex-start}.brand{font-size:15px}
+ .actions{width:100%}.actions .btn{flex:1;text-align:center;padding:8px 6px;font-size:10px}
+ .panel{padding:9px}.section{padding:9px;margin:7px 0}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .grid .grid{grid-template-columns:1fr}
+ .color-row{grid-template-columns:46px minmax(0,1fr)}
+ .field input[type=color]{height:34px}
+ .checks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .preview-media{height:94px}
+ .footer-actions .btn{flex:1}
+}
+
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand">RASA MALAK · FEATURED MOTION STUDIO<small>استودیوی تنظیم ظاهر، رنگ، نور و گردش آگهی‌های منتخب</small></div><div class="actions"><a class="btn" href="./featured-manager.html">بازگشت به مدیریت آگهی‌ها</a><a class="btn" href="./index.html">مشاهده سایت</a></div></header>
