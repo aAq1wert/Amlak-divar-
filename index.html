@@ -1194,7 +1194,7 @@ body.business-register-page-open{overflow:hidden!important}
   <div class="business-fullscreen-heading"><strong>🏪 بازار مشاغل رَسا</strong><div class="business-fullscreen-meta">
     <span class="business-clock"><span aria-hidden="true">🕒</span><span id="businessTehranClock">۰۰:۰۰:۰۰</span></span>
     <span class="business-clock-date" id="businessTehranDate">در حال دریافت تاریخ…</span>
-    <span class="business-visit-counter">👁 بازدید سایت <b id="businessVisitCount">۲٬۳۴۷</b></span><div class="rasa-featured-voice-top" dir="rtl"><button type="button" id="rasaFeaturedVoiceToggle" aria-label="فعال‌سازی صدای آگهی منتخب" title="روشن یا خاموش کردن صدای آگهی منتخب" aria-pressed="false">🔇</button><button type="button" id="rasaFeaturedVoiceSettings" aria-label="تنظیم بلندی صدا" title="تنظیم بلندی صدا" aria-expanded="false">⚙</button><div id="rasaFeaturedVoicePopover" hidden><label for="rasaFeaturedVoiceVolume">بلندی صدا <b id="rasaFeaturedVoiceVolumeValue">۱۰۰٪</b></label><input id="rasaFeaturedVoiceVolume" type="range" min="0" max="1" step="0.05" value="1"><span id="rasaFeaturedVoiceStatus" aria-live="polite">گوینده خاموش است</span></div></div>
+    <span class="business-visit-counter">👁 بازدید سایت <b id="businessVisitCount">۱۳٬۵۶۵</b></span><div class="rasa-featured-voice-top" dir="rtl"><button type="button" id="rasaFeaturedVoiceToggle" aria-label="فعال‌سازی صدای آگهی منتخب" title="روشن یا خاموش کردن صدای آگهی منتخب" aria-pressed="false">🔇</button><button type="button" id="rasaFeaturedVoiceSettings" aria-label="تنظیم بلندی صدا" title="تنظیم بلندی صدا" aria-expanded="false">⚙</button><div id="rasaFeaturedVoicePopover" hidden><label for="rasaFeaturedVoiceVolume">بلندی صدا <b id="rasaFeaturedVoiceVolumeValue">۱۰۰٪</b></label><input id="rasaFeaturedVoiceVolume" type="range" min="0" max="1" step="0.05" value="1"><span id="rasaFeaturedVoiceStatus" aria-live="polite">گوینده خاموش است</span></div></div>
   </div></div>
   <button type="button" class="btn light small" id="businessMarketClose">✕ بازگشت به صفحه اصلی</button>
 </div>
@@ -1408,16 +1408,31 @@ setInterval(updateIranClock,1000);
 
 /* هر بار که سایت بارگذاری شود، شمارنده Supabase یک واحد زیاد می‌شود. */
 async function updateVisitCounter(){
-  const els=[$('visitCount'),$('businessVisitCount')].filter(Boolean);
-  if(!db||!els.length)return;
+  const el=$('visitCount');
+  if(!db||!el)return;
   try{
     const {data,error}=await db.rpc('count_site_visit');
     if(error)throw error;
     const total=Number(data);
-    if(Number.isFinite(total))els.forEach(el=>el.textContent=total.toLocaleString('fa-IR'));
+    if(Number.isFinite(total))el.textContent=total.toLocaleString('fa-IR');
   }catch(error){
     console.error('خطا در شمارنده بازدید:',error);
-    els.forEach(el=>el.textContent='۲٬۳۴۷');
+    el.textContent='۲٬۳۴۷';
+  }
+}
+/* شمارنده مستقل بازدید بازار مشاغل؛ اولین ورود از ۱۳٬۵۶۵ آغاز می‌شود. */
+async function updateBusinessMarketVisitCounter(){
+  const el=$('businessVisitCount');
+  if(!el)return;
+  if(!db){el.textContent='۱۳٬۵۶۵';return;}
+  try{
+    const {data,error}=await db.rpc('count_business_market_visit');
+    if(error)throw error;
+    const total=Number(data);
+    if(Number.isFinite(total))el.textContent=total.toLocaleString('fa-IR');
+  }catch(error){
+    console.error('خطا در شمارنده بازار مشاغل:',error);
+    el.textContent='۱۳٬۵۶۵';
   }
 }
 const faNum=s=>String(s??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
@@ -2506,6 +2521,7 @@ loadBusinessDirectory();
  let lastFocus=null;
  function openBusinessMarket(event){
   if(event){event.preventDefault();lastFocus=event.currentTarget;}
+  updateBusinessMarketVisitCounter();
   page.classList.add('business-fullscreen-open');
   page.setAttribute('aria-hidden','false');
   document.body.classList.add('business-market-page-open');
