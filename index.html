@@ -5415,4 +5415,27 @@ footer a{color:#e4c77e}
 #business-market .business-featured-frame.rasa-featured-frame-motion-spin{animation:rasaDesignFrameSpin var(--rasa-frame-speed,4s) linear infinite}
 #business-market .business-featured-frame.rasa-featured-frame-motion-both{animation:rasaDesignFramePulse var(--rasa-frame-speed,4s) ease-in-out infinite}
 @keyframes rasaDesignFrameSpin{to{transform:rotate(360deg)}}
-</style></body></html>
+</style>
+<style id="rasa-featured-card-fill-frame">
+/* کارت منتخب تا لبه داخلی قاب بیرونی؛ حذف فاصله‌های ناخواسته در دسکتاپ و موبایل */
+#business-market .business-featured-slides>.business-featured-slide{
+  padding:0!important;box-sizing:border-box!important;min-width:0!important;
+}
+#business-market .business-featured-slides>.business-featured-slide>.business-featured-frame{
+  width:100%!important;min-width:0!important;box-sizing:border-box!important;
+  padding:0!important;gap:0!important;align-items:stretch!important;
+}
+#business-market .business-featured-slide>.business-featured-frame>.business-featured-front,
+#business-market .business-featured-slide>.business-featured-frame>.business-featured-back{
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  margin:0!important;padding:0!important;box-sizing:border-box!important;
+}
+#business-market .business-featured-slide>.business-featured-frame>.business-featured-back{
+  inset:0!important;
+}
+#business-market .business-featured-slide .business-card-featured{
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  margin:0!important;box-sizing:border-box!important;
+}
+</style>
+</body></html>
