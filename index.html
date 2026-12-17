@@ -4021,6 +4021,7 @@ html body .nav > button:hover{
     event.stopImmediatePropagation();
     if(openTrigger){
       lastBusinessMarketTrigger=openTrigger;
+      if(typeof updateBusinessMarketVisitCounter==='function')updateBusinessMarketVisitCounter();
       page.classList.add('business-fullscreen-open');
       page.setAttribute('aria-hidden','false');
       document.body.classList.add('business-market-page-open');
