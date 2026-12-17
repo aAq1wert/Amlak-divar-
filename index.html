@@ -5484,15 +5484,34 @@ footer a{color:#e4c77e}
 /* فقط کارت داخلی آگهی منتخب: پر کردن فضای داخل قاب موجود؛ قاب و گردش بدون تغییر */
 #business-market #businessFeaturedCards .business-featured-slide>.business-featured-frame{
   position:relative!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1fr)!important;
+  align-items:stretch!important;
   box-sizing:border-box!important;
 }
-#business-market #businessFeaturedCards .business-featured-slide>.business-featured-frame>.business-featured-front,
+#business-market #businessFeaturedCards .business-featured-slide>.business-featured-frame>.business-featured-front{
+  grid-area:1/1!important;
+  position:relative!important;
+  inset:auto!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1fr)!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:100%!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+}
 #business-market #businessFeaturedCards .business-featured-slide>.business-featured-frame>.business-featured-back{
   position:absolute!important;
-  inset:10px!important;
-  width:auto!important;
-  height:auto!important;
-  min-height:0!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:100%!important;
   max-height:none!important;
   margin:0!important;
   padding:0!important;
@@ -5504,7 +5523,7 @@ footer a{color:#e4c77e}
   display:grid!important;
   width:100%!important;
   height:100%!important;
-  min-height:0!important;
+  min-height:100%!important;
   max-height:none!important;
   margin:0!important;
   box-sizing:border-box!important;
@@ -5533,12 +5552,6 @@ footer a{color:#e4c77e}
   max-height:100%!important;
   box-sizing:border-box!important;
   overflow:auto!important;
-}
-@media(max-width:600px){
-  #business-market #businessFeaturedCards .business-featured-slide>.business-featured-frame>.business-featured-front,
-  #business-market #businessFeaturedCards .business-featured-slide>.business-featured-frame>.business-featured-back{
-    inset:7px!important;
-  }
 }
 </style>
 
