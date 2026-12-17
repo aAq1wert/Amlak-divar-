@@ -2005,9 +2005,27 @@ function applyFeaturedDisplaySettings(){
  #business-market #businessFeaturedCards .business-card-featured{display:grid!important;width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;padding:0!important;margin:0!important;transform:none!important;box-sizing:border-box!important;align-self:stretch!important;overflow:hidden!important}
  #business-market #businessFeaturedCards .business-card-media{height:100%!important;min-height:0!important;max-height:100%!important}
  @media(max-width:600px){#business-market .business-featured-section{height:290px!important;min-height:290px!important;max-height:290px!important;padding:0!important}#business-market #businessFeaturedCards .business-featured-slide,#business-market #businessFeaturedCards .business-featured-frame,#business-market #businessFeaturedCards .business-featured-front,#business-market #businessFeaturedCards .business-featured-back,#business-market #businessFeaturedCards .business-card-featured{padding:0!important}}
- #business-market #businessFeaturedCards .business-featured-front{position:relative!important;width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;padding:0!important;margin:0!important;overflow:hidden!important;box-sizing:border-box!important}
- #business-market #businessFeaturedCards .business-featured-front>.business-card-featured{position:absolute!important;inset:0!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;transform:none!important;box-sizing:border-box!important}
- #business-market #businessFeaturedCards .business-featured-back>.business-card-featured{position:absolute!important;inset:0!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;transform:none!important;box-sizing:border-box!important}
+ /* رفع علت ناپدیدشدن آگهی: کارت از جریان عادی خارج نشود و ارتفاع آن مستقل از زنجیره 100% باشد */
+ #business-market .business-featured-section{height:auto!important;min-height:260px!important;max-height:none!important;overflow:hidden!important}
+ #business-market #businessFeaturedCards{height:auto!important;min-height:250px!important;max-height:none!important;overflow:hidden!important}
+ #business-market #businessFeaturedCards .business-featured-slides{display:flex!important;align-items:stretch!important;height:auto!important;min-height:250px!important;max-height:none!important}
+ #business-market #businessFeaturedCards .business-featured-slide{display:block!important;position:relative!important;flex:0 0 100%!important;height:auto!important;min-height:250px!important;max-height:none!important;overflow:hidden!important;padding:6px!important}
+ #business-market #businessFeaturedCards .business-featured-frame{display:block!important;position:relative!important;width:100%!important;height:auto!important;min-height:238px!important;max-height:none!important;overflow:hidden!important;padding:6px!important}
+ #business-market #businessFeaturedCards .business-featured-front{display:block!important;position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:226px!important;max-height:none!important;overflow:hidden!important}
+ #business-market #businessFeaturedCards .business-featured-back{display:none!important}
+ #business-market #businessFeaturedCards .business-featured-front>.business-card-featured{display:grid!important;position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:226px!important;max-height:none!important;margin:0!important;padding:10px!important;transform:none!important;box-sizing:border-box!important;overflow:hidden!important}
+ #business-market #businessFeaturedCards .business-featured-front .business-card-media{height:190px!important;min-height:130px!important;max-height:190px!important}
+ @media(max-width:600px){
+  #business-market .business-featured-section{min-height:230px!important}
+  #business-market #businessFeaturedCards{min-height:220px!important}
+  #business-market #businessFeaturedCards .business-featured-slides,
+  #business-market #businessFeaturedCards .business-featured-slide{min-height:220px!important}
+  #business-market #businessFeaturedCards .business-featured-frame{min-height:208px!important;padding:5px!important}
+  #business-market #businessFeaturedCards .business-featured-front,
+  #business-market #businessFeaturedCards .business-featured-front>.business-card-featured{min-height:198px!important}
+  #business-market #businessFeaturedCards .business-featured-front>.business-card-featured{padding:7px!important}
+  #business-market #businessFeaturedCards .business-featured-front .business-card-media{height:160px!important;min-height:110px!important;max-height:160px!important}
+ }
  `;
  section.dataset.glowMode='none';section.dataset.glowSpeed=String(speed);root.querySelectorAll('.business-featured-slide').forEach(slide=>{slide.dataset.glowMode=s.glowMode||'both';slide.dataset.glowSpeed=String(speed);slide.dataset.frameMotion=frameAnim});
 }
