@@ -13,7 +13,7 @@
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const db=window.supabase.createClient('https://wbujwfjryikfvojlcuvz.supabase.co','sb_publishable_IpAHSbNGBvWqalQ66HBRiw_-4IxRkds');
+const db=window.supabase.createClient('https://ovzvcwycxthjmupimiln.supabase.co','sb_publishable_MZfrNDPiL83VHjSgkZkF3g_PwZfgcbf');
 const $=id=>document.getElementById(id);let rows=[];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function draw(){const q=$('search').value.trim().toLowerCase();const filtered=rows.filter(b=>(b.business_name+' '+b.category).toLowerCase().includes(q));$('list').innerHTML=filtered.length?filtered.map(b=>{const pics=Array.isArray(b.image_urls)?b.image_urls.filter(x=>typeof x==='string'&&x.startsWith('http')):[];return '<article class="card"><div class="cover">'+(pics.length?'<img loading="lazy" src="'+esc(pics[0])+'" alt="'+esc(b.business_name)+'">':'بدون تصویر')+'</div><div class="body"><h3>'+esc(b.business_name)+'</h3><div class="meta">'+esc(b.category)+' · '+esc(b.area||'محدوده ثبت نشده')+'</div><div class="meta">تعداد عکس‌های ثبت‌شده: '+pics.length+'</div><span class="tag '+(b.is_featured?'':'gray')+'">'+(b.is_featured?'منتشرشده در جایگاه منتخب':'در انتظار طراحی و انتشار')+'</span><div class="actions"><a class="btn gold" href="./featured-designer.html?business_id='+encodeURIComponent(b.id)+'">'+(b.is_featured?'ویرایش طرح آگهی':'طراحی و انتشار آگهی')+'</a>'+(b.is_featured?'<button class="btn" data-toggle="'+esc(b.id)+'">خروج از منتخب</button>':'')+'</div></div></article>'}).join(''):'<div class="empty">آگهی تأییدشده‌ای با این جست‌وجو پیدا نشد.</div>';}
