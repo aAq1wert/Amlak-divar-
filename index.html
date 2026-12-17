@@ -1651,7 +1651,7 @@ function applyFeaturedDisplaySettings(){
  let style=document.getElementById('rasa-featured-live-settings');
  if(!style){style=document.createElement('style');style.id='rasa-featured-live-settings';document.head.appendChild(style);}
  const glow=s.glowMode==='none'?0:Math.round((Number(s.glow)||0)*.24),speed=Math.max(1,Number(s.glowSpeed)||4),frameSpeed=Math.max(1,Number(s.frameMotionSpeed)||4),outer=s.outerFrameColor||s.frameColor,inner=s.innerFrameColor||s.glowColor,frameAnim=s.frameMotion||'cycle';
- const sizeFactor=({'compact':.88,'standard':1,'large':1.08,'extra-large':1.16}[s.cardSize]||1),featuredScale=Math.min(1.28,Math.max(.72,(Number(s.cardScale)||100)/100*sizeFactor));
+ const sizeFactor=({'compact':.88,'standard':1,'large':1.08,'extra-large':1.16}[s.cardSize]||1),featuredScale=Math.min(1.28,Math.max(.72,((Number(s.cardScale)||100)/100*1.04)*sizeFactor));
  style.textContent=`
  #business-market .business-featured-section{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:8px!important;max-height:none!important;overflow:hidden!important}\n #business-market #businessFeaturedCards{width:100%;overflow:hidden!important;position:relative!important}
  #business-market .business-featured-slides .business-featured-slide{border:${Math.max(1,Number(s.borderWidth)||2)}px solid ${outer}!important;border-radius:${Math.max(0,Number(s.radius)||0)}px!important;background:${s.backgroundColor}!important;box-shadow:0 0 ${glow}px ${s.glowColor}88,0 8px 24px #0008!important;overflow:visible!important;position:relative}
@@ -1660,7 +1660,7 @@ function applyFeaturedDisplaySettings(){
  #business-market .business-featured-slides .business-featured-slide[data-glow-mode="both"]{animation:rasaFeaturedFrameGlow ${speed}s linear infinite,rasaFeaturedFramePulse ${Math.max(1,speed/2)}s ease-in-out infinite}
  @keyframes rasaFeaturedFrameGlow{0%,100%{border-color:${s.frameColor};box-shadow:0 0 ${glow}px ${s.glowColor}88}50%{border-color:${s.glowColor};box-shadow:0 0 ${glow*1.6}px ${s.glowColor}}}
  @keyframes rasaFeaturedFramePulse{0%,100%{box-shadow:0 0 ${glow*.45}px ${s.glowColor}66}50%{box-shadow:0 0 ${glow*1.5}px ${s.glowColor}}}
- #business-market .business-featured-track .business-card-featured{border:${Math.max(1,Number(s.borderWidth)||2)}px solid ${inner}!important;border-radius:${Math.max(0,Number(s.radius)||0)}px!important;background:${s.backgroundColor}!important;color:${s.textColor}!important;box-shadow:0 0 ${glow}px ${s.glowColor}99,0 8px 22px #0009!important;transform:scale(${Math.min(1.12,Math.max(.8,(Number(s.cardScale)||100)/100))})}
+ #business-market .business-featured-track .business-card-featured{border:${Math.max(1,Number(s.borderWidth)||2)}px solid ${inner}!important;border-radius:${Math.max(0,Number(s.radius)||0)}px!important;background:${s.backgroundColor}!important;color:${s.textColor}!important;box-shadow:0 0 ${glow}px ${s.glowColor}99,0 8px 22px #0009!important;transform:scale(${Math.min(1.12,Math.max(.8,((Number(s.cardScale)||100)/100*1.04)))})}
  #business-market .business-featured-slide[data-card-motion="fade"] .business-featured-frame{animation:rasaFeaturedFade .8s ease-in-out infinite alternate}
  #business-market .business-featured-slide[data-card-motion="slide"] .business-featured-frame{animation:rasaFeaturedSlide 2s ease-in-out infinite alternate}
  #business-market .business-featured-slide[data-card-motion="zoom"] .business-featured-frame{animation:rasaFeaturedZoom 2.5s ease-in-out infinite alternate}
@@ -1706,8 +1706,8 @@ function applyFeaturedDisplaySettings(){
  #business-market .business-featured-track.rasa-motion-slide .business-card-featured{animation:rasaFeaturedSlide .45s ease both}
  #business-market .business-featured-track.rasa-motion-zoom .business-card-featured{animation:rasaFeaturedZoom .45s ease both}
  @keyframes rasaFeaturedFade{from{opacity:0}to{opacity:1}}
- @keyframes rasaFeaturedSlide{from{opacity:0;transform:translateX(26px) scale(${Math.min(1.12,Math.max(.8,(Number(s.cardScale)||100)/100))})}to{opacity:1;transform:scale(${Math.min(1.12,Math.max(.8,(Number(s.cardScale)||100)/100))})}}
- @keyframes rasaFeaturedZoom{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(${Math.min(1.12,Math.max(.8,(Number(s.cardScale)||100)/100))})}}
+ @keyframes rasaFeaturedSlide{from{opacity:0;transform:translateX(26px) scale(${Math.min(1.12,Math.max(.8,((Number(s.cardScale)||100)/100*1.04)))})}to{opacity:1;transform:scale(${Math.min(1.12,Math.max(.8,((Number(s.cardScale)||100)/100*1.04)))})}}
+ @keyframes rasaFeaturedZoom{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(${Math.min(1.12,Math.max(.8,((Number(s.cardScale)||100)/100*1.04)))})}}
  `;
  style.textContent+=`
  #business-market .business-featured-slides>.business-featured-slide{--rasa-featured-size-scale:${featuredScale};}
