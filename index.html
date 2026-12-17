@@ -1998,7 +1998,7 @@ function featuredDesignPresentation(b){
   '--rasa-design-photo-contrast:'+clamp(design.contrast,40,180,100)+'%',
   '--rasa-design-photo-height:'+clamp(design.photoHeight,80,420,180)+'px',
   '--rasa-design-photo-zoom:'+clamp(design.zoom,50,180,100)/100,
-  '--rasa-card-motion-speed:'+clamp(design.cardMotionSpeed,1,15,5)+'s'
+  '--rasa-card-motion-speed:'+clamp(design.cardMotionSpeed,1,15,5)+'s','--rasa-frame-speed:'+clamp(design.frameSpeed,1,15,4)+'s'
  ].join(';');
  const motions=['fade','slide','zoom','float','pulse','spin','orbit','flip','roll','swing','bounce','elastic','shake','tilt','blur','glow','rainbow','spiral','zoomspin'];
  const motion=motions.includes(design.cardMotion)?design.cardMotion:'none';
@@ -5404,13 +5404,15 @@ footer a{color:#e4c77e}
 @media(prefers-reduced-motion:reduce){.business-featured-slide.is-entering>.business-featured-frame{animation:none!important}}
 </style>
 <style id="rasa-featured-design-final-priority">
-#business-market .business-featured-slides>.business-featured-slide>.business-featured-frame>.business-card-featured.rasa-designed-featured .business-card-content{background:var(--rasa-design-bg,#17191e)!important;color:var(--rasa-design-desc,#eee)!important}
-#business-market .business-featured-slides>.business-featured-slide>.business-featured-frame>.business-card-featured.rasa-designed-featured .business-card-content h3{color:var(--rasa-text-color,var(--rasa-design-title,#fff))!important}
-#business-market .business-featured-slides>.business-featured-slide>.business-featured-frame>.business-card-featured.rasa-designed-featured .business-card-content p{color:var(--rasa-text-color,var(--rasa-design-desc,#eee))!important}
-#business-market .business-featured-slides>.business-featured-slide>.business-featured-frame>.business-card-featured.rasa-designed-featured .business-card-media{background:var(--rasa-design-photo-fill,#252525)!important}
-#business-market .business-featured-slides>.business-featured-slide>.business-featured-frame>.business-card-featured.rasa-designed-featured .business-featured-badge{background:var(--rasa-design-badge-fill,var(--rasa-design-badge,#d6ac43))!important;color:var(--rasa-badge-text,#171108)!important}
-#business-market .business-featured-slides>.business-featured-slide>.business-featured-frame>.business-card-featured.rasa-designed-featured .business-featured-badge-text{color:var(--rasa-badge-text,#171108)!important}
+/* کارت داخل front/back قرار دارد؛ انتخابگرها باید از wrapper عبور کنند. */
+#business-market .business-featured-slides .business-featured-frame .business-card-featured.rasa-designed-featured .business-card-content{background:var(--rasa-design-bg,#17191e)!important;color:var(--rasa-design-desc,#eee)!important}
+#business-market .business-featured-slides .business-featured-frame .business-card-featured.rasa-designed-featured .business-card-content h3{color:var(--rasa-design-title,#fff)!important}
+#business-market .business-featured-slides .business-featured-frame .business-card-featured.rasa-designed-featured .business-card-content p{color:var(--rasa-design-desc,#eee)!important}
+#business-market .business-featured-slides .business-featured-frame .business-card-featured.rasa-designed-featured .business-card-media{background:var(--rasa-design-photo-fill,#252525)!important}
+#business-market .business-featured-slides .business-featured-frame .business-card-featured.rasa-designed-featured .business-featured-badge{background:var(--rasa-design-badge-fill,var(--rasa-design-badge,#d6ac43))!important;color:var(--rasa-badge-text,#171108)!important}
+#business-market .business-featured-slides .business-featured-frame .business-card-featured.rasa-designed-featured .business-featured-badge-text{color:var(--rasa-badge-text,#171108)!important}
 #business-market .business-featured-frame.rasa-featured-frame-motion-pulse{animation:rasaDesignFramePulse var(--rasa-frame-speed,4s) ease-in-out infinite}
-#business-market .business-featured-frame.rasa-featured-frame-motion-spin{animation:rasaDesignFramePulse var(--rasa-frame-speed,4s) linear infinite}
+#business-market .business-featured-frame.rasa-featured-frame-motion-spin{animation:rasaDesignFrameSpin var(--rasa-frame-speed,4s) linear infinite}
 #business-market .business-featured-frame.rasa-featured-frame-motion-both{animation:rasaDesignFramePulse var(--rasa-frame-speed,4s) ease-in-out infinite}
+@keyframes rasaDesignFrameSpin{to{transform:rotate(360deg)}}
 </style></body></html>
