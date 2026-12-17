@@ -5479,4 +5479,67 @@ footer a{color:#e4c77e}
 #business-market .business-featured-frame.rasa-featured-frame-motion-both{animation:rasaDesignFramePulse var(--rasa-frame-speed,4s) ease-in-out infinite}
 @keyframes rasaDesignFrameSpin{to{transform:rotate(360deg)}}
 </style>
+
+<style id="rasa-featured-inner-card-fill-frame-v1">
+/* فقط کارت داخلی آگهی منتخب: پر کردن فضای داخل قاب موجود؛ قاب و گردش بدون تغییر */
+#business-market #businessFeaturedCards .business-featured-slide>.business-featured-frame{
+  position:relative!important;
+  box-sizing:border-box!important;
+}
+#business-market #businessFeaturedCards .business-featured-slide>.business-featured-frame>.business-featured-front,
+#business-market #businessFeaturedCards .business-featured-slide>.business-featured-frame>.business-featured-back{
+  position:absolute!important;
+  inset:10px!important;
+  width:auto!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+}
+#business-market #businessFeaturedCards .business-featured-slide>.business-featured-frame>.business-featured-front>.business-card-featured,
+#business-market #businessFeaturedCards .business-featured-slide>.business-featured-frame>.business-featured-back>.business-card-featured{
+  display:grid!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+  align-self:stretch!important;
+}
+#business-market #businessFeaturedCards .business-featured-slide>.business-featured-frame .business-card-featured>.business-card-media{
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:none!important;
+  align-self:stretch!important;
+  overflow:hidden!important;
+}
+#business-market #businessFeaturedCards .business-featured-slide>.business-featured-frame .business-card-featured>.business-card-media .business-card-gallery,
+#business-market #businessFeaturedCards .business-featured-slide>.business-featured-frame .business-card-featured>.business-card-media img{
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:none!important;
+  object-fit:cover!important;
+}
+#business-market #businessFeaturedCards .business-featured-slide>.business-featured-frame .business-card-featured>.business-card-content{
+  min-width:0!important;
+  min-height:0!important;
+  height:100%!important;
+  max-height:100%!important;
+  box-sizing:border-box!important;
+  overflow:auto!important;
+}
+@media(max-width:600px){
+  #business-market #businessFeaturedCards .business-featured-slide>.business-featured-frame>.business-featured-front,
+  #business-market #businessFeaturedCards .business-featured-slide>.business-featured-frame>.business-featured-back{
+    inset:7px!important;
+  }
+}
+</style>
+
 </body></html>
