@@ -1,4 +1,4 @@
-const CACHE_NAME = "rasa-melk-shell-v57";
+const CACHE_NAME = "rasa-melk-shell-v58";
 const APP_SHELL = [
   "./",
   "./manifest.webmanifest",
@@ -19,7 +19,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+        keys.filter((key) => key.startsWith("rasa-melk-shell-") && key !== CACHE_NAME).map((key) => caches.delete(key))
       ))
       .then(() => self.clients.claim())
   );
