@@ -1986,7 +1986,7 @@ function featuredDesignPresentation(b){
   '--rasa-design-desc:'+hex(colors.desc,'#eeeeee'),
   '--rasa-design-badge:'+hex(colors.badge,'#d6ac43'),
   '--rasa-design-badge-fill:'+gradient('badge',hex(colors.badge,'#d6ac43')),
-  '--rasa-design-glow:'+hex(colors.glow,'#d6ac43'),
+  '--rasa-design-glow:'+hex(colors.glow,'#d6ac43'),'--rasa-design-glow-start:'+hex((design.gradients||{}).glow?.start,hex(colors.glow,'#d6ac43')),'--rasa-design-glow-end:'+hex((design.gradients||{}).glow?.end,hex(colors.glow,'#d6ac43')),'--rasa-design-crown-glow-color:'+hex(colors.crownGlow,'#fff1b8'),'--rasa-design-crown-glow-start:'+hex((design.gradients||{}).crownGlow?.start,hex(colors.crownGlow,'#fff1b8')),'--rasa-design-crown-glow-end:'+hex((design.gradients||{}).crownGlow?.end,hex(colors.crownGlow,'#fff1b8')),
   '--rasa-design-price:'+hex(colors.price,'#d6ac43'),
   '--rasa-design-cta:'+gradient('cta',hex(colors.cta,'#d6ac43')),
   '--rasa-design-cta-text:'+hex(colors.ctaText,'#171108'),
@@ -2097,7 +2097,7 @@ function renderBusinessDirectory(){
       const imgs=Array.isArray(b.image_urls)?b.image_urls.filter(url=>typeof url==='string'&&url.startsWith('http')).slice(0,5):[];
       cardHtml='<article class="business-card business-card-featured" data-business-id="'+safe(b.id)+'"><span class="business-featured-badge">★ آگهی منتخب</span>'+(imgs.length?'<div class="business-card-media"><div class="business-card-gallery">'+imgs.map(url=>'<img src="'+safe(url)+'" alt="'+safe(b.business_name)+'" loading="lazy">').join('')+'</div></div>':'')+'<div class="business-card-content"><h3>'+safe(b.business_name)+'</h3><span class="business-category-chip">'+safe(b.category)+'</span>'+(b.description?'<p>'+safe(b.description)+'</p>':'')+'<div class="business-meta">'+(b.area?'📍 '+safe(b.area):'')+'</div>'+(b.address?'<p>نشانی: '+safe(b.address)+'</p>':'')+'<a class="business-call" href="tel:'+safe(b.phone)+'">تماس</a></div></article>';
     }
-    return '<div class="business-featured-slide" data-featured-slide="'+i+'" data-glow-mode="'+(featuredDisplaySettings.glowMode||'both')+'" data-frame-motion="'+(featuredDisplaySettings.frameMotion||'cycle')+'" '+(motion!=='none'?'data-card-motion="'+motion+'"':'')+'><div class="business-featured-frame"><div class="business-featured-front">'+cardHtml+'</div><div class="business-featured-back" aria-hidden="true">'+cardHtml+'</div></div></div>';
+    return '<div class="business-featured-slide" data-featured-slide="'+i+'" data-glow-mode="'+(featuredDisplaySettings.glowMode||'both')+'" data-frame-motion="'+(featuredDisplaySettings.frameMotion||'cycle')+'" '+(motion!=='none'?'data-card-motion="'+motion+'"':'')+'><div class="business-featured-frame rasa-featured-frame-motion-'+(design?.frameMotion||'none')+'"><div class="business-featured-front">'+cardHtml+'</div><div class="business-featured-back" aria-hidden="true">'+cardHtml+'</div></div></div>';
   }).join('');
   featuredRoot.innerHTML=featuredCycle.length?'<div class="business-featured-slides">'+slides+'</div>':'<div class="empty">هنوز کسب‌وکاری به‌عنوان آگهی منتخب انتخاب نشده است. پس از تأیید کسب‌وکار، از پنل مدیریت آن را منتخب کن.</div>';
   const slideTrack=featuredRoot.querySelector('.business-featured-slides');
@@ -2372,7 +2372,7 @@ businessDirectoryCardMarkup=function(b,featured){
  const desc=description?'<p'+(design?fx('desc')+(design.hideDescription?' hidden':''):'')+'>'+textHtml('desc',description)+'</p>':'';
  const titleHtml='<h3'+(design?fx('title'):'')+'>'+textHtml('title',title)+'</h3>';
  const cardMotion=design&&design.cardMotion&&design.cardMotion!=='none'?' card-'+design.cardMotion:'';
- return '<article data-business-id="'+esc(b.id||'')+'" class="business-card '+(featured?'business-card-featured':'business-card-compact')+(design?' rasa-designed-featured rasa-frame-'+esc(design.frameMotion)+' rasa-crown-'+esc(design.crownMotion)+cardMotion:'')+'"'+styleAttr+'>'+badge+'<div class="business-card-media"'+photoStyle+'>'+photos+'</div><div class="business-card-content">'+titleHtml+'<span class="business-category-chip">'+esc(b.category)+'</span>'+line+desc+price+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+businessWorkingHoursMarkup(b)+(featured&&b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+cta+repostButton+'</div></article>';
+ return '<article data-business-id="'+esc(b.id||'')+'" class="business-card '+(featured?'business-card-featured':'business-card-compact')+(design?' rasa-designed-featured rasa-crown-'+esc(design.crownMotion)+cardMotion:'')+'"'+styleAttr+'>'+badge+'<div class="business-card-media"'+photoStyle+'>'+photos+'</div><div class="business-card-content">'+titleHtml+'<span class="business-category-chip">'+esc(b.category)+'</span>'+line+desc+price+'<div class="business-meta">'+(b.area?'📍 '+esc(b.area):'')+(b.work_experience?' · سابقه '+esc(b.work_experience):'')+'</div>'+businessWorkingHoursMarkup(b)+(featured&&b.address?'<p>نشانی: '+esc(b.address)+'</p>':'')+cta+repostButton+'</div></article>';
 };
 renderBusinessCategoryOptions();
 loadBusinessDirectory();
@@ -5405,8 +5405,12 @@ footer a{color:#e4c77e}
 </style>
 <style id="rasa-featured-design-final-priority">
 #business-market .business-featured-slides>.business-featured-slide>.business-featured-frame>.business-card-featured.rasa-designed-featured .business-card-content{background:var(--rasa-design-bg,#17191e)!important;color:var(--rasa-design-desc,#eee)!important}
-#business-market .business-featured-slides>.business-featured-slide>.business-featured-frame>.business-card-featured.rasa-designed-featured .business-card-content h3{color:var(--rasa-design-title,#fff)!important}
-#business-market .business-featured-slides>.business-featured-slide>.business-featured-frame>.business-card-featured.rasa-designed-featured .business-card-content p{color:var(--rasa-design-desc,#eee)!important}
-#business-market .business-featured-slides>.business-featured-slide>.business-featured-frame>.business-card-featured.rasa-designed-featured .business-card-media{background:var(--rasa-design-bg,#17191e)!important}
-#business-market .business-featured-slides>.business-featured-slide>.business-featured-frame>.business-card-featured.rasa-designed-featured .business-featured-badge{background:var(--rasa-design-badge,#d6ac43)!important}
+#business-market .business-featured-slides>.business-featured-slide>.business-featured-frame>.business-card-featured.rasa-designed-featured .business-card-content h3{color:var(--rasa-text-color,var(--rasa-design-title,#fff))!important}
+#business-market .business-featured-slides>.business-featured-slide>.business-featured-frame>.business-card-featured.rasa-designed-featured .business-card-content p{color:var(--rasa-text-color,var(--rasa-design-desc,#eee))!important}
+#business-market .business-featured-slides>.business-featured-slide>.business-featured-frame>.business-card-featured.rasa-designed-featured .business-card-media{background:var(--rasa-design-photo-fill,#252525)!important}
+#business-market .business-featured-slides>.business-featured-slide>.business-featured-frame>.business-card-featured.rasa-designed-featured .business-featured-badge{background:var(--rasa-design-badge-fill,var(--rasa-design-badge,#d6ac43))!important;color:var(--rasa-badge-text,#171108)!important}
+#business-market .business-featured-slides>.business-featured-slide>.business-featured-frame>.business-card-featured.rasa-designed-featured .business-featured-badge-text{color:var(--rasa-badge-text,#171108)!important}
+#business-market .business-featured-frame.rasa-featured-frame-motion-pulse{animation:rasaDesignFramePulse var(--rasa-frame-speed,4s) ease-in-out infinite}
+#business-market .business-featured-frame.rasa-featured-frame-motion-spin{animation:rasaDesignFramePulse var(--rasa-frame-speed,4s) linear infinite}
+#business-market .business-featured-frame.rasa-featured-frame-motion-both{animation:rasaDesignFramePulse var(--rasa-frame-speed,4s) ease-in-out infinite}
 </style></body></html>
