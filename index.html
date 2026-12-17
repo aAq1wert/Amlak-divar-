@@ -2255,7 +2255,7 @@ $('businessRegisterForm').addEventListener('submit',async e=>{
   form.reset();clearBusinessPhotos();
   msg.textContent='درخواست کسب‌وکار شما با موفقیت ثبت شد و در صف بررسی مدیر قرار گرفت. پس از تأیید مدیر، آگهی در بازار مشاغل رسا ملک منتشر می‌شود.';
  }catch(error){
-  if(uploaded?.paths?.length)await businessDb.storage.from('business-photos').remove(uploaded.paths);
+  if(uploaded?.paths?.length){try{await businessDb.storage.from('business-photos').remove(uploaded.paths)}catch(cleanupError){console.warn('پاک‌سازی تصاویر موقت انجام نشد:',cleanupError)}}
   msg.textContent='ثبت درخواست انجام نشد: '+(error?.message||'خطای نامشخص')+'؛ لطفاً اتصال اینترنت و مجوز ثبت را بررسی کنید.';
  }finally{btn.disabled=false}
 });
