@@ -2008,11 +2008,6 @@ function applyFeaturedDisplaySettings(){
  #business-market #businessFeaturedCards .business-featured-front{position:relative!important;width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;padding:0!important;margin:0!important;overflow:hidden!important;box-sizing:border-box!important}
  #business-market #businessFeaturedCards .business-featured-front>.business-card-featured{position:absolute!important;inset:0!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;transform:none!important;box-sizing:border-box!important}
  #business-market #businessFeaturedCards .business-featured-back>.business-card-featured{position:absolute!important;inset:0!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;transform:none!important;box-sizing:border-box!important}
- /* بزرگ‌کردن کنترل‌شده خود کارت داخل قاب؛ قاب طلایی بیرونی ثابت می‌ماند */
- #business-market #businessFeaturedCards .business-featured-frame{overflow:visible!important}
- #business-market #businessFeaturedCards .business-featured-front,#business-market #businessFeaturedCards .business-featured-back{overflow:visible!important}
- #business-market #businessFeaturedCards .business-featured-front>.business-card-featured,#business-market #businessFeaturedCards .business-featured-back>.business-card-featured{inset:-3px!important;width:auto!important;height:auto!important}
- #business-market #businessFeaturedCards .business-featured-slide{overflow:hidden!important}
  `;
  section.dataset.glowMode='none';section.dataset.glowSpeed=String(speed);root.querySelectorAll('.business-featured-slide').forEach(slide=>{slide.dataset.glowMode=s.glowMode||'both';slide.dataset.glowSpeed=String(speed);slide.dataset.frameMotion=frameAnim});
 }
