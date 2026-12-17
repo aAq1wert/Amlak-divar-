@@ -2027,50 +2027,63 @@ function applyFeaturedDisplaySettings(){
   #business-market #businessFeaturedCards .business-featured-front .business-card-media{height:160px!important;min-height:110px!important;max-height:160px!important}
  }
  `;
- /* قانون نهایی و مرجع اندازه؛ پس از تمام قوانین قبلیِ طراحی تزریق می‌شود */
+ /* چیدمان پایدار اسلایدر منتخب: فقط یک کارت در قاب دیده شود و کارت‌ها افقی جابه‌جا شوند */
  style.textContent+=`
  #business-market .business-featured-section{
-   box-sizing:border-box!important;width:100%!important;height:370px!important;min-height:370px!important;max-height:370px!important;
-   padding:0!important;margin:0!important;overflow:hidden!important;display:block!important;
+   width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+   padding:8px!important;margin:0!important;overflow:hidden!important;box-sizing:border-box!important;
  }
  #business-market #businessFeaturedCards{
-   box-sizing:border-box!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;
-   padding:0!important;margin:0!important;overflow:hidden!important;
+   display:block!important;position:relative!important;width:100%!important;height:auto!important;
+   min-height:0!important;max-height:none!important;padding:0!important;margin:0!important;
+   overflow:hidden!important;box-sizing:border-box!important;
  }
- #business-market #businessFeaturedCards .business-featured-slides{
-   display:flex!important;align-items:stretch!important;width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;
-   padding:0!important;margin:0!important;overflow:hidden!important;
+ #business-market #businessFeaturedCards>.business-featured-slides{
+   display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch!important;
+   direction:ltr!important;width:100%!important;height:auto!important;min-height:0!important;
+   padding:0!important;margin:0!important;transition:transform .65s cubic-bezier(.22,.75,.25,1)!important;
+   will-change:transform!important;box-sizing:border-box!important;
  }
  #business-market #businessFeaturedCards .business-featured-slide{
-   display:block!important;position:relative!important;flex:0 0 100%!important;width:100%!important;min-width:100%!important;
-   height:100%!important;min-height:0!important;max-height:100%!important;padding:0!important;margin:0!important;
-   box-sizing:border-box!important;overflow:hidden!important;
+   display:block!important;position:relative!important;flex:0 0 100%!important;
+   width:100%!important;min-width:100%!important;max-width:100%!important;
+   height:auto!important;min-height:260px!important;max-height:none!important;
+   padding:6px!important;margin:0!important;overflow:hidden!important;box-sizing:border-box!important;
  }
  #business-market #businessFeaturedCards .business-featured-frame,
  #business-market #businessFeaturedCards .business-featured-front{
-   display:block!important;position:relative!important;inset:auto!important;box-sizing:border-box!important;
-   width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;
-   padding:0!important;margin:0!important;overflow:hidden!important;
+   display:block!important;position:relative!important;width:100%!important;height:auto!important;
+   min-height:248px!important;max-height:none!important;padding:0!important;margin:0!important;
+   overflow:hidden!important;box-sizing:border-box!important;
  }
  #business-market #businessFeaturedCards .business-featured-back{display:none!important}
  #business-market #businessFeaturedCards .business-featured-front>.business-card-featured{
-   display:grid!important;position:relative!important;box-sizing:border-box!important;
-   grid-template-columns:minmax(0,36%) minmax(0,1fr)!important;align-items:stretch!important;gap:3px!important;
-   width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;
-   padding:0!important;margin:0!important;transform:none!important;overflow:hidden!important;
+   display:grid!important;position:relative!important;grid-template-columns:minmax(0,36%) minmax(0,1fr)!important;
+   align-items:stretch!important;gap:8px!important;width:100%!important;height:auto!important;
+   min-height:248px!important;max-height:none!important;padding:10px!important;margin:0!important;
+   transform:none!important;overflow:hidden!important;box-sizing:border-box!important;
  }
  #business-market #businessFeaturedCards .business-featured-front>.business-card-featured>.business-card-media{
-   width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;overflow:hidden!important;
+   width:100%!important;height:220px!important;min-height:160px!important;max-height:220px!important;overflow:hidden!important;
  }
  #business-market #businessFeaturedCards .business-featured-front>.business-card-featured>.business-card-media img{
    display:block!important;width:100%!important;height:100%!important;max-height:100%!important;object-fit:cover!important;
  }
  #business-market #businessFeaturedCards .business-featured-front>.business-card-featured>.business-card-content{
-   min-width:0!important;min-height:0!important;height:100%!important;max-height:100%!important;padding:5px!important;overflow:auto!important;
+   min-width:0!important;min-height:0!important;height:auto!important;max-height:none!important;padding:5px!important;overflow:auto!important;
  }
  @media(max-width:600px){
-   #business-market .business-featured-section{height:340px!important;min-height:340px!important;max-height:340px!important}
-   #business-market #businessFeaturedCards .business-featured-front>.business-card-featured{grid-template-columns:minmax(0,34%) minmax(0,1fr)!important;gap:2px!important}
+   #business-market .business-featured-slide{min-height:230px!important}
+   #business-market #businessFeaturedCards .business-featured-slide{min-height:230px!important;padding:5px!important}
+   #business-market #businessFeaturedCards .business-featured-frame,
+   #business-market #businessFeaturedCards .business-featured-front,
+   #business-market #businessFeaturedCards .business-featured-front>.business-card-featured{min-height:220px!important}
+   #business-market #businessFeaturedCards .business-featured-front>.business-card-featured{
+     grid-template-columns:minmax(0,34%) minmax(0,1fr)!important;gap:6px!important;padding:7px!important;
+   }
+   #business-market #businessFeaturedCards .business-featured-front>.business-card-featured>.business-card-media{
+     height:195px!important;min-height:150px!important;max-height:195px!important;
+   }
  }
  `;
  section.dataset.glowMode='none';section.dataset.glowSpeed=String(speed);root.querySelectorAll('.business-featured-slide').forEach(slide=>{slide.dataset.glowMode=s.glowMode||'both';slide.dataset.glowSpeed=String(speed);slide.dataset.frameMotion=frameAnim});
