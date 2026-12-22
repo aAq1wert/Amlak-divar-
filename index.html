@@ -1532,7 +1532,10 @@ const DEMO_RENTALS = [
  {id:'demo-rent-20',type:'اجاره',property_type:'آپارتمان',title:'آپارتمان دوخوابه با تراس در بلوار جمهوری',province:'یزد',city:'یزد',area:'بلوار جمهوری',area_size:108,rooms:2,deposit:600000000,rent:11500000,description:'آگهی نمونه نمایشی رسا ملک؛ اطلاعات و مبالغ فرضی هستند و برای معرفی ملک واقعی ثبت نشده‌اند.',image_urls:['https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80'],is_demo:true}
 ];
 
-<style id="rasa-demo-rentals-style">.rasa-demo-label{display:inline-flex;align-items:center;width:max-content;margin-top:7px;padding:3px 9px;border:1px solid #d6b45c;border-radius:20px;background:#fff8e6;color:#805d12;font-size:11px;font-weight:800}.rasa-rental-demo{cursor:default!important}</style>
+const demoRentalsStyle=document.createElement('style');
+demoRentalsStyle.id='rasa-demo-rentals-style';
+demoRentalsStyle.textContent='.rasa-demo-label{display:inline-flex;align-items:center;width:max-content;margin-top:7px;padding:3px 9px;border:1px solid #d6b45c;border-radius:20px;background:#fff8e6;color:#805d12;font-size:11px;font-weight:800}.rasa-rental-demo{cursor:default!important}';
+document.head.appendChild(demoRentalsStyle);
 function rentalListHTML(a){
  const pics=imagesOf(a),loc=[a.province,a.city,a.area].filter(Boolean).join('، ');
  const cover=pics.length?'<img loading="lazy" src="'+esc(pics[0])+'" alt="'+esc(a.title||'تصویر ملک')+'">':'<div class="rasa-list-noimg">🏠</div>';
