@@ -1387,9 +1387,11 @@ const $=id=>document.getElementById(id);
 const configured=SUPABASE_KEY!=='PASTE_WBUJ_PUBLIC_OR_ANON_KEY_HERE' && !!SUPABASE_KEY.trim();
 const db=configured && window.supabase ? window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY) : null;
 // پایگاه داده مستقل بازار مشاغل و حساب کاربران
-const BUSINESS_SUPABASE_URL='https://ovzvcwycxthjmupimiln.supabase.co';
-const BUSINESS_SUPABASE_KEY='sb_publishable_MZfrNDPiL83VHjSgkZkF3g_PwZfgcbf';
-const businessDb=window.supabase?.createClient(BUSINESS_SUPABASE_URL,BUSINESS_SUPABASE_KEY) || null;
+// بازار مشاغل و پنل مدیر از همان پروژه و همان کلاینت Supabase استفاده می‌کنند؛
+// ساخت کلاینت دوم با کلید ذخیره‌سازی احراز هویت یکسان، نشست ورود را دچار تداخل می‌کرد.
+const BUSINESS_SUPABASE_URL=SUPABASE_URL;
+const BUSINESS_SUPABASE_KEY=SUPABASE_KEY;
+const businessDb=db;
 window.rasaSupabaseClient=db;
 let allAds=[],adminUser=null;const compareIds=new Set();let myRentalRepostStatus=new Map();
 
@@ -1681,7 +1683,7 @@ async function refreshMyBusinessRepostStatus(){
 const businessFeaturedDesigns=new Map();
 let featuredDisplaySettings={enabled:true,interval:10,transition:'slide',frameColor:'#d6ac43',outerFrameColor:'#d6ac43',innerFrameColor:'#f5d27c',frameMotion:'cycle',frameMotionSpeed:4,glowColor:'#f5d27c',backgroundColor:'#211b10',textColor:'#fff0c8',badgeColor:'#d6ac43',shadowColor:'#f5d27c',mediaBackgroundColor:'#090909',badgeTextColor:'#171108',buttonTextColor:'#171108',buttonBackgroundColor:'#d6ac43',categoryBackgroundColor:'#42351e',categoryColor:'#f3d48b',metaColor:'#c9bea8',descriptionColor:'#d0c4aa',titleColor:'#fff0c8',radius:16,borderWidth:2,glow:70,glowMode:'both',glowSpeed:4,cardScale:100,showArrows:true,showDots:true,pauseOnHover:true,maxItems:5,order:'newest'};
 async function loadFeaturedDisplaySettings(){
- if(!db)return;
+ if(!businessDb)return;
  try{const {data,error}=await businessDb.from('featured_display_settings').select('settings').eq('id',true).maybeSingle();if(error)throw error;if(data?.settings)featuredDisplaySettings={...featuredDisplaySettings,...data.settings};}
  catch(error){console.warn('تنظیمات گردش آگهی منتخب بارگذاری نشد؛ حالت پیش‌فرض فعال است:',error.message);}
 }
@@ -2309,7 +2311,7 @@ function renderBusinessDirectory(){
  const root=$('businessDirectoryCards');if(!root)return;
  businessDirectoryRows=[];
  renderBusinessDirectory();
- if(!db){$('businessMarketStatus').textContent='اتصال پایگاه داده برقرار نیست';return}
+ if(!businessDb){$('businessMarketStatus').textContent='اتصال پایگاه داده برقرار نیست';return}
  $('businessMarketStatus').textContent='در حال دریافت آگهی‌های منتخب…';
  // مرحله اول: آگهی‌های منتخب مستقل از فهرست عمومی دریافت و فوراً نمایش داده شوند.
  try{
